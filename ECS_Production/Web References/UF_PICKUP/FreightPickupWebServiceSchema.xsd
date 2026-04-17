@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsd:schema xmlns:common="http://www.ups.com/XMLSchema/XOLTWS/Common/v1.0" xmlns:fpu="http://www.ups.com/XMLSchema/XOLTWS/FreightPickup/v1.0" elementFormDefault="qualified" targetNamespace="http://www.ups.com/XMLSchema/XOLTWS/FreightPickup/v1.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:import schemaLocation="common.xsd" namespace="http://www.ups.com/XMLSchema/XOLTWS/Common/v1.0" />
+  <xsd:element name="FreightPickupRequest">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element ref="common:Request" />
+        <xsd:element minOccurs="0" name="PickupRequestConfirmationNumber" type="xsd:string" />
+        <xsd:element minOccurs="0" name="DestinationPostalCode" type="xsd:string" />
+        <xsd:element name="DestinationCountryCode" type="xsd:string" />
+        <xsd:element name="Requester" type="fpu:RequesterType" />
+        <xsd:element name="ShipFrom" type="fpu:ShipFromType" />
+        <xsd:element name="ShipTo" type="fpu:ShipToType" />
+        <xsd:element name="PickupDate" type="xsd:string" />
+        <xsd:element name="EarliestTimeReady" type="xsd:string" />
+        <xsd:element name="LatestTimeReady" type="xsd:string" />
+        <xsd:element minOccurs="0" name="ShipmentServiceOptions" type="fpu:ShipmentServiceOptionsType" />
+        <xsd:element minOccurs="0" maxOccurs="unbounded" name="ShipmentDetail" type="fpu:ShipmentDetailType" />
+        <xsd:element minOccurs="0" name="ExistingShipmentID" type="fpu:ExistingShipmentIDType" />
+        <xsd:element minOccurs="0" name="POM" type="fpu:POMType" />
+        <xsd:element minOccurs="0" name="PickupInstructions" type="xsd:string" />
+        <xsd:element minOccurs="0" name="AdditionalComments" type="xsd:string" />
+        <xsd:element minOccurs="0" name="HandlingInstructions" type="xsd:string" />
+        <xsd:element minOccurs="0" name="SpecialInstructions" type="xsd:string" />
+        <xsd:element minOccurs="0" name="DeliveryInstructions" type="xsd:string" />
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="FreightCancelPickupRequest">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element ref="common:Request" />
+        <xsd:element name="PickupRequestConfirmationNumber" type="xsd:string" />
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="FreightPickupResponse">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element ref="common:Response" />
+        <xsd:element name="PickupRequestConfirmationNumber" type="xsd:string" />
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="FreightCancelPickupResponse">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element ref="common:Response" />
+        <xsd:element name="FreightCancelStatus" type="fpu:CancelStatusCodeDescriptionType" />
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:complexType name="RequesterType">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="ThirdPartyIndicator" type="xsd:string" />
+      <xsd:element name="AttentionName" type="xsd:string" />
+      <xsd:element name="EMailAddress" type="xsd:string" />
+      <xsd:element name="Name" type="xsd:string" />
+      <xsd:element name="Phone" type="fpu:PhoneType" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="AddressType">
+    <xsd:sequence>
+      <xsd:element maxOccurs="3" name="AddressLine" type="xsd:string" />
+      <xsd:element name="City" type="xsd:string" />
+      <xsd:element name="StateProvinceCode" type="xsd:string" />
+      <xsd:element minOccurs="0" name="PostalCode" type="xsd:string" />
+      <xsd:element name="CountryCode" type="xsd:string" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="PhoneType">
+    <xsd:sequence>
+      <xsd:element name="Number" type="xsd:string" />
+      <xsd:element minOccurs="0" name="Extension" type="xsd:string" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="ShipFromType">
+    <xsd:sequence>
+      <xsd:element name="AttentionName" type="xsd:string" />
+      <xsd:element name="Name" type="xsd:string" />
+      <xsd:element name="Address" type="fpu:AddressType" />
+      <xsd:element name="Phone" type="fpu:PhoneType" />
+      <xsd:element minOccurs="0" name="EMailAddress" type="xsd:string" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="ShipToType">
+    <xsd:sequence>
+      <xsd:element name="AttentionName" type="xsd:string" />
+      <xsd:element name="Address" type="fpu:AddressType" />
+      <xsd:element minOccurs="0" name="Phone" type="fpu:PhoneType" />
+      <xsd:element minOccurs="0" name="EMailAddress" type="xsd:string" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="ShipmentServiceOptionsType">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="FreezableProtectionIndicator" type="xsd:string" />
+      <xsd:element minOccurs="0" name="LimitedAccessPickupIndicator" type="xsd:string" />
+      <xsd:element minOccurs="0" name="LimitedAccessDeliveryIndicator" type="xsd:string" />
+      <xsd:element minOccurs="0" name="ExtremeLengthIndicator" type="xsd:string" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="ShipmentDetailType">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="HazmatIndicator" type="xsd:string" />
+      <xsd:element name="PackagingType" type="fpu:PickupCodeDescriptionType" />
+      <xsd:element name="NumberOfPieces" type="xsd:string" />
+      <xsd:element name="DescriptionOfCommodity" type="xsd:string" />
+      <xsd:element name="Weight" type="fpu:WeightType" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="PickupCodeDescriptionType">
+    <xsd:sequence>
+      <xsd:element name="Code" type="xsd:string" />
+      <xsd:element minOccurs="0" name="Description" type="xsd:string" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="POMType">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="POMNumber" type="xsd:string" />
+      <xsd:element minOccurs="0" name="POMNumberType" type="xsd:string" />
+      <xsd:element minOccurs="0" name="PickupNotifications" type="fpu:PickupNotificationsType" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="PickupNotificationsType">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="CompanyName" type="xsd:string" />
+      <xsd:element minOccurs="0" maxOccurs="5" name="EMailNotification" type="fpu:EMailNotificationType" />
+      <xsd:element minOccurs="0" name="FailedEMail" type="xsd:string" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="WeightType">
+    <xsd:sequence>
+      <xsd:element name="UnitOfMeasurement" type="fpu:UnitOfMeasurementType" />
+      <xsd:element name="Value" type="xsd:string" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="UnitOfMeasurementType">
+    <xsd:sequence>
+      <xsd:element name="Code" type="xsd:string" />
+      <xsd:element minOccurs="0" name="Description" type="xsd:string" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="ExistingShipmentIDType">
+    <xsd:sequence>
+      <xsd:element name="ShipmentNumber" type="xsd:string" />
+      <xsd:element name="BOLID" type="xsd:string" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="EMailNotificationType">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="EMailAddress" type="xsd:string" />
+      <xsd:element minOccurs="0" maxOccurs="4" name="EventType" type="xsd:string" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="CancelStatusCodeDescriptionType">
+    <xsd:sequence>
+      <xsd:element name="Code" type="xsd:string" />
+      <xsd:element name="Description" type="xsd:string" />
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

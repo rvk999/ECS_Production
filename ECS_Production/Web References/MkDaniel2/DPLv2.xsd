@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="DPLv2User">
+    <xs:sequence>
+      <xs:element name="access" type="xs:short" />
+      <xs:element name="cbs" type="xs:boolean" />
+      <xs:element name="childCount" type="xs:int" />
+      <xs:element name="createDate" type="xs:dateTime" />
+      <xs:element name="deactivateDate" type="xs:dateTime" />
+      <xs:element name="description" nillable="true" type="xs:string" />
+      <xs:element name="downloads" type="xs:boolean" />
+      <xs:element name="eccn" type="xs:boolean" />
+      <xs:element name="email" nillable="true" type="xs:string" />
+      <xs:element name="id" type="xs:int" />
+      <xs:element name="keepLog" type="xs:boolean" />
+      <xs:element name="lastName" nillable="true" type="xs:string" />
+      <xs:element name="newSubAccountMask" nillable="true" type="xs:string" />
+      <xs:element name="password" nillable="true" type="xs:string" />
+      <xs:element name="restName" nillable="true" type="xs:string" />
+      <xs:element name="shared" type="xs:boolean" />
+      <xs:element name="username" nillable="true" type="xs:string" />
+      <xs:element name="webService" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DPLv2User" nillable="true" type="tns:DPLv2User" />
+</xs:schema>

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc12="http://www.w3.org/2003/05/soap-encoding" xmlns:tns="http://service.manifest.dhl.com.mx" xmlns:soapenc11="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soap11="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ns1="http://model.manifest.dhl.com.mx" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ns2="http://model.coveragemanifest.dhl.com.mx" xmlns:soap12="http://www.w3.org/2003/05/soap-envelope" targetNamespace="http://service.manifest.dhl.com.mx" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://model.manifest.dhl.com.mx">
+      <xsd:complexType name="ArrayOfShipmentDetailRegistrationRequest">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="ShipmentDetailRegistrationRequest" nillable="true" type="ns1:ShipmentDetailRegistrationRequest" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="ShipmentDetailRegistrationRequest">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="receiver" nillable="true" type="ns2:CompleteReceiver" />
+          <xsd:element minOccurs="0" name="details" nillable="true" type="ns2:CompleteShipmentDetails" />
+          <xsd:element minOccurs="0" name="sender" nillable="true" type="ns2:CompleteSender" />
+        </xsd:sequence>
+      </xsd:complexType>
+    </xsd:schema>
+    <xsd:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://model.coveragemanifest.dhl.com.mx">
+      <xsd:complexType name="CompleteSender">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="senderAddress" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="senderCountryCode" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="senderPostalCode" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="senderBetweenStreets" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="senderState" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="senderCityName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="senderContact" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="senderSuburb" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="senderCompany" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="senderEmail" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="senderPhoneNumber" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="CompleteShipmentDetails">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="generatingApplication" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="multipieceRangeStart" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="pieceQuantity" nillable="true" type="xsd:int" />
+          <xsd:element minOccurs="0" name="shipmentInvoiceReference" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="insuredValueCurrency" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="declaredValue" nillable="true" type="xsd:double" />
+          <xsd:element minOccurs="0" name="accountNumber" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="shipmentWeightUnit" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="awbNumber" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="pieceDetails" nillable="true" type="tns:ArrayOfArrayOfString" />
+          <xsd:element minOccurs="0" name="multipieceRangeEnd" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="shipmentWeight" nillable="true" type="xsd:float" />
+          <xsd:element minOccurs="0" name="generatingApplicationUser" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="declaredValueCurrency" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="dhlProduct" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="insuredValue" nillable="true" type="xsd:double" />
+          <xsd:element minOccurs="0" name="valueAddedServiceList" nillable="true" type="tns:ArrayOfString" />
+          <xsd:element minOccurs="0" name="shipmentDescription" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="shipmentReferences" nillable="true" type="tns:ArrayOfString" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="CompleteReceiver">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="receiverCompany" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="receiverEmail" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="receiverPhoneNumber" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="receiverPostalCode" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="receiverBetweenStreets" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="receiverCityName" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="receiverAddress" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="receiverCountryCode" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="receiverSuburb" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="receiverState" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="receiverContact" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+    </xsd:schema>
+    <xsd:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://service.manifest.dhl.com.mx">
+      <xsd:complexType name="ArrayOfArrayOfString">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="ArrayOfString" nillable="true" type="tns:ArrayOfString" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="ArrayOfString">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="manifest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="ns1:ArrayOfShipmentDetailRegistrationRequest" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="manifestResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="tns:ArrayOfArrayOfString" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="manifestResponse">
+    <wsdl:part name="parameters" element="tns:manifestResponse" />
+  </wsdl:message>
+  <wsdl:message name="manifestRequest">
+    <wsdl:part name="parameters" element="tns:manifest" />
+  </wsdl:message>
+  <wsdl:portType name="ManifestPortType">
+    <wsdl:operation name="manifest">
+      <wsdl:input name="manifestRequest" message="tns:manifestRequest" />
+      <wsdl:output name="manifestResponse" message="tns:manifestResponse" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ManifestHttpBinding" type="tns:ManifestPortType">
+    <wsdlsoap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="manifest">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="manifestRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="manifestResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Manifest">
+    <wsdl:port name="ManifestHttpPort" binding="tns:ManifestHttpBinding">
+      <wsdlsoap:address location="http://201.175.39.6/Manifest/Webservices/Manifest" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

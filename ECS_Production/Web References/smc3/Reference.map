@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DiscoveryClientResultsFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Results>
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.ContractReference" url="file:///C:/SAP/2013_v6/IMC_AllUsers/IMC_DRIVE/ECS_Production/ECS_Production19-jan-18/ECS_Production/Web References/com.smc3.demo/RateWareXL.wsdl" filename="RateWareXL.wsdl" />
+  </Results>
+</DiscoveryClientResultsFile>

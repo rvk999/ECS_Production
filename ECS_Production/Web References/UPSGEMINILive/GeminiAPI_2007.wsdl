@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://www.ups-scs.com/gemini/wsdl" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="http://www.ups-scs.com/gemini/wsdl" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://www.ups-scs.com/gemini/wsdl">
+      <s:element name="GeminiExecute">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InputValue" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GeminiExecuteResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GeminiExecuteResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GeminiExecuteSoapIn">
+    <wsdl:part name="parameters" element="tns:GeminiExecute" />
+  </wsdl:message>
+  <wsdl:message name="GeminiExecuteSoapOut">
+    <wsdl:part name="parameters" element="tns:GeminiExecuteResponse" />
+  </wsdl:message>
+  <wsdl:portType name="GeminiAPISoap">
+    <wsdl:operation name="GeminiExecute">
+      <wsdl:input message="tns:GeminiExecuteSoapIn" />
+      <wsdl:output message="tns:GeminiExecuteSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="GeminiAPISoap" type="tns:GeminiAPISoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GeminiExecute">
+      <soap:operation soapAction="http://www.ups-scs.com/gemini/wsdl/GeminiExecute" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="GeminiAPISoap12" type="tns:GeminiAPISoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GeminiExecute">
+      <soap12:operation soapAction="http://www.ups-scs.com/gemini/wsdl/GeminiExecute" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="GeminiAPI">
+    <wsdl:port name="GeminiAPISoap" binding="tns:GeminiAPISoap">
+      <soap:address location="http://gemini.ups-scs.com/GeminiAPI/GeminiAPI_2007.asmx" />
+    </wsdl:port>
+    <wsdl:port name="GeminiAPISoap12" binding="tns:GeminiAPISoap12">
+      <soap12:address location="http://gemini.ups-scs.com/GeminiAPI/GeminiAPI_2007.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

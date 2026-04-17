@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc12="http://www.w3.org/2003/05/soap-encoding" xmlns:tns="http://webservices.quotation.dhl.com.mx" xmlns:soapenc11="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soap11="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ns1="http://vo.core.quotation.dhl.com.mx" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://www.w3.org/2003/05/soap-envelope" targetNamespace="http://webservices.quotation.dhl.com.mx" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://webservices.quotation.dhl.com.mx">
+      <xsd:complexType name="ArrayOfString">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="quote">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="SenderCountryCode" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="SenderCity" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="SenderPostalCode" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="ReceiverCountryCode" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="ReceiverCity" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="ReceiverPostalCode" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="ProductCode" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="ShipmentWeight" type="xsd:float" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="EncryptedAccount" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="InsuredValue" type="xsd:double" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="InsuredValueCurrency" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="InvoicingCountry" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="PieceQuantity" type="xsd:int" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="ValueAddedServiceList" nillable="true" type="tns:ArrayOfString" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="quoteResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="ns1:CotizacionVO" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="getCurrencyChange">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="countryCode" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="currencyCountryCode" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="anyType2anyTypeMap">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="entry">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element minOccurs="0" maxOccurs="1" name="key" type="xsd:anyType" />
+                <xsd:element minOccurs="0" maxOccurs="1" name="value" type="xsd:anyType" />
+              </xsd:sequence>
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getCurrencyChangeResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="tns:anyType2anyTypeMap" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+    <xsd:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://vo.core.quotation.dhl.com.mx">
+      <xsd:complexType name="CotizacionVO">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="totalCostCurrencyCode" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="transportFeeDiscount" nillable="true" type="xsd:double" />
+          <xsd:element minOccurs="0" name="transportFeeCurrency" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="transportFee" nillable="true" type="xsd:double" />
+          <xsd:element minOccurs="0" name="taxRate" nillable="true" type="xsd:double" />
+          <xsd:element minOccurs="0" name="totalFeeBeforeTax" nillable="true" type="xsd:double" />
+          <xsd:element minOccurs="0" name="extraChargeList" nillable="true" type="ns1:ArrayOfExtraCharge" />
+          <xsd:element minOccurs="0" name="totalFeeAfterTax" nillable="true" type="xsd:double" />
+          <xsd:element minOccurs="0" name="exchangeRates" nillable="true" type="ns1:ArrayOfCurrencyTypeChange" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="ArrayOfExtraCharge">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="ExtraCharge" nillable="true" type="ns1:ExtraCharge" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="ExtraCharge">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="extraChargeDiscount" nillable="true" type="xsd:double" />
+          <xsd:element minOccurs="0" name="extraChargeFee" nillable="true" type="xsd:double" />
+          <xsd:element minOccurs="0" name="extraChargeCurrencyCode" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="extraChargeCode" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="extraChargeDescription" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="ArrayOfCurrencyTypeChange">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="CurrencyTypeChange" nillable="true" type="ns1:CurrencyTypeChange" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="CurrencyTypeChange">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="exchangeRate" nillable="true" type="xsd:double" />
+          <xsd:element minOccurs="0" name="originCurrency" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="targetCurrency" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="quoteRequest">
+    <wsdl:part name="parameters" element="tns:quote" />
+  </wsdl:message>
+  <wsdl:message name="getCurrencyChangeResponse">
+    <wsdl:part name="parameters" element="tns:getCurrencyChangeResponse" />
+  </wsdl:message>
+  <wsdl:message name="getCurrencyChangeRequest">
+    <wsdl:part name="parameters" element="tns:getCurrencyChange" />
+  </wsdl:message>
+  <wsdl:message name="quoteResponse">
+    <wsdl:part name="parameters" element="tns:quoteResponse" />
+  </wsdl:message>
+  <wsdl:portType name="QuotingPortType">
+    <wsdl:operation name="quote">
+      <wsdl:input name="quoteRequest" message="tns:quoteRequest" />
+      <wsdl:output name="quoteResponse" message="tns:quoteResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getCurrencyChange">
+      <wsdl:input name="getCurrencyChangeRequest" message="tns:getCurrencyChangeRequest" />
+      <wsdl:output name="getCurrencyChangeResponse" message="tns:getCurrencyChangeResponse" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="QuotingHttpBinding" type="tns:QuotingPortType">
+    <wsdlsoap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="quote">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="quoteRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="quoteResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getCurrencyChange">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getCurrencyChangeRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getCurrencyChangeResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Quoting">
+    <wsdl:port name="QuotingHttpPort" binding="tns:QuotingHttpBinding">
+      <wsdlsoap:address location="http://201.175.39.6/Quoting/Webservices/Quoting" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

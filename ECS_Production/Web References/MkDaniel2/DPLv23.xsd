@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="https://www.mkdenial.com/contract" elementFormDefault="qualified" targetNamespace="https://www.mkdenial.com/contract" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://www.mkdenial.com/DPLv2.svc?xsd=xsd2" namespace="https://www.mkdenial.com/types" />
+  <xs:import schemaLocation="https://www.mkdenial.com/DPLv2.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Dpl" />
+  <xs:import schemaLocation="https://www.mkdenial.com/DPLv2.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/" />
+  <xs:element name="GetEntry">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="https://www.mkdenial.com/types" minOccurs="0" name="credentials" nillable="true" type="q1:DPLv2Credentials" />
+        <xs:element minOccurs="0" name="idnum" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetEntryResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q2="https://www.mkdenial.com/types" minOccurs="0" name="GetEntryResult" nillable="true" type="q2:DPLv2Entry" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="LastUpdate">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q3="https://www.mkdenial.com/types" minOccurs="0" name="credentials" nillable="true" type="q3:DPLv2Credentials" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="LastUpdateResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="LastUpdateResult" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SearchDpl">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q4="https://www.mkdenial.com/types" minOccurs="0" name="credentials" nillable="true" type="q4:DPLv2Credentials" />
+        <xs:element xmlns:q5="https://www.mkdenial.com/types" minOccurs="0" name="request" nillable="true" type="q5:Search" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SearchDplResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q6="https://www.mkdenial.com/types" minOccurs="0" name="SearchDplResult" nillable="true" type="q6:DPLv2Report" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="LicenseRequired">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q7="https://www.mkdenial.com/types" minOccurs="0" name="credentials" nillable="true" type="q7:DPLv2Credentials" />
+        <xs:element minOccurs="0" name="eccn" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="iso2Country" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="LicenseRequiredResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Dpl" minOccurs="0" name="LicenseRequiredResult" nillable="true" type="q8:LinceseRequiredResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsCountryEmbargoed">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q9="https://www.mkdenial.com/types" minOccurs="0" name="credentials" nillable="true" type="q9:DPLv2Credentials" />
+        <xs:element minOccurs="0" name="iso2Letter" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsCountryEmbargoedResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="IsCountryEmbargoedResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUserDetails">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q10="https://www.mkdenial.com/types" minOccurs="0" name="credentials" nillable="true" type="q10:DPLv2Credentials" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUserDetailsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/" minOccurs="0" name="GetUserDetailsResult" nillable="true" type="q11:DPLv2User" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCodeDetails">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q12="https://www.mkdenial.com/types" minOccurs="0" name="credentials" nillable="true" type="q12:DPLv2Credentials" />
+        <xs:element minOccurs="0" name="code" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCodeDetailsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/Dpl" minOccurs="0" name="GetCodeDetailsResult" nillable="true" type="q13:code" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCountryDetails">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q14="https://www.mkdenial.com/types" minOccurs="0" name="credentials" nillable="true" type="q14:DPLv2Credentials" />
+        <xs:element minOccurs="0" name="countryCode" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCountryDetailsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/Dpl" minOccurs="0" name="GetCountryDetailsResult" nillable="true" type="q15:country" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAliases">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q16="https://www.mkdenial.com/types" minOccurs="0" name="credentials" nillable="true" type="q16:DPLv2Credentials" />
+        <xs:element minOccurs="0" name="IDNUM" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAliasesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q17="https://www.mkdenial.com/types" minOccurs="0" name="GetAliasesResult" nillable="true" type="q17:ArrayOfDPLv2Entry" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="AddDynamicScreeningListEntry">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q18="https://www.mkdenial.com/types" minOccurs="0" name="credentials" nillable="true" type="q18:DPLv2Credentials" />
+        <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Street1" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Street2" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="City" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Region" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ISO2LetterCountryCode" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="UserDefinedCode" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Notes" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="AddDynamicScreeningListEntryResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="AddDynamicScreeningListEntryResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDynamicScreeningListEntry">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q19="https://www.mkdenial.com/types" minOccurs="0" name="credentials" nillable="true" type="q19:DPLv2Credentials" />
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDynamicScreeningListEntryResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/Dpl" minOccurs="0" name="GetDynamicScreeningListEntryResult" nillable="true" type="q20:ArrayOfDynamicScreeningEntity" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ClearMatch">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q21="https://www.mkdenial.com/types" minOccurs="0" name="credentials" nillable="true" type="q21:DPLv2Credentials" />
+        <xs:element minOccurs="0" name="idnum" type="xs:int" />
+        <xs:element minOccurs="0" name="partyName" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="signature" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ClearMatchResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ClearMatchResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GroupFactory">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q22="https://www.mkdenial.com/types" minOccurs="0" name="credentials" nillable="true" type="q22:DPLv2Credentials" />
+        <xs:element xmlns:q23="https://www.mkdenial.com/types" minOccurs="0" name="filterType" type="q23:GroupFilterType" />
+        <xs:element minOccurs="0" name="argument" nillable="true" type="xs:anyType" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GroupFactoryResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q24="https://www.mkdenial.com/types" minOccurs="0" name="GroupFactoryResult" nillable="true" type="q24:Group" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

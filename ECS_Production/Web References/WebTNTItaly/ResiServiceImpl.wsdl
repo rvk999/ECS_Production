@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:intf="http://services.resi.tnt.com" xmlns:wsi="http://ws-i.org/profiles/basic/1.1/xsd" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:impl="http://services.resi.tnt.com" targetNamespace="http://services.resi.tnt.com" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://services.resi.tnt.com">
+      <xsd:element name="getPDFLabelResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="getPDFLabelReturn" nillable="true" type="impl:Document" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="getPDFLabel">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="inputXml" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="Document">
+        <xsd:sequence>
+          <xsd:element name="binaryDocument" type="xsd:base64Binary" />
+          <xsd:element name="documentCorrect" nillable="true" type="xsd:boolean" />
+          <xsd:element name="outputString" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getPDFLabelResponse">
+    <wsdl:part name="parameters" element="impl:getPDFLabelResponse" />
+  </wsdl:message>
+  <wsdl:message name="getPDFLabelRequest">
+    <wsdl:part name="parameters" element="impl:getPDFLabel" />
+  </wsdl:message>
+  <wsdl:portType name="ResiServiceImpl">
+    <wsdl:operation name="getPDFLabel">
+      <wsdl:input name="getPDFLabelRequest" message="impl:getPDFLabelRequest" />
+      <wsdl:output name="getPDFLabelResponse" message="impl:getPDFLabelResponse" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ResiServiceImplSoapBinding" type="impl:ResiServiceImpl">
+    <wsaw:UsingAddressing wsdl:required="false" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" />
+    <wsdlsoap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="getPDFLabel">
+      <wsdlsoap:operation soapAction="getPDFLabel" />
+      <wsdl:input name="getPDFLabelRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getPDFLabelResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ResiServiceImplService">
+    <wsdl:port name="ResiServiceImpl" binding="impl:ResiServiceImplSoapBinding">
+      <wsdlsoap:address location="https://www.mytnt.it/ResiService/services/ResiServiceImpl" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

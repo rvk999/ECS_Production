@@ -1,0 +1,180 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="My" GeneratedClassName="MySettings" UseMySettingsClassName="true">
+  <Profiles />
+  <Settings>
+    <Setting Name="ECS_Production_MKDaniel1_DPLv2" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://www.mkdenial.com/DPLv2.svc</Value>
+    </Setting>
+    <Setting Name="ECS_Production_MexicoDHL_Manifest" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://201.175.39.6/Manifest/Webservices/Manifest</Value>
+    </Setting>
+    <Setting Name="ECS_Production_MexicoDHLQuote_Quoting" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://201.175.39.6/Quoting/Webservices/Quoting</Value>
+    </Setting>
+    <Setting Name="ECS_Production_comLive_smc3_applications_RateWareXL" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://applications.smc3.com/AdminManager/services/RateWareXL</Value>
+    </Setting>
+    <Setting Name="ECS_Production_com_smc3_demo_RateWareXL" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://demo.smc3.com/AdminManager/services/RateWareXL</Value>
+    </Setting>
+    <Setting Name="ECS_Production_Purolator_ShippingService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://webservices.purolator.com/PWS/V1/Shipping/ShippingService.asmx</Value>
+    </Setting>
+    <Setting Name="ECS_Production_Purolator_Documents_ShippingDocumentsService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://webservices.purolator.com/PWS/V1/ShippingDocuments/ShippingDocumentsService.asmx</Value>
+    </Setting>
+    <Setting Name="ECS_Production_Purolator_Tracking_TrackingService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://webservices.purolator.com/PWS/V1/Tracking/TrackingService.asmx</Value>
+    </Setting>
+    <Setting Name="ECS_Production_Purolator_Services_ServiceAvailabilityService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://webservices.purolator.com/PWS/V1/ServiceAvailability/ServiceAvailabilityService.asmx</Value>
+    </Setting>
+    <Setting Name="ECS_Production_Purolator_Estimate_EstimatingService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://webservices.purolator.com/PWS/V1/Estimating/EstimatingService.asmx</Value>
+    </Setting>
+    <Setting Name="ECS_Production_OLDDM_ODRate_v1_0" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://www.odfl.com/wsRate_v1/services/ODRate</Value>
+    </Setting>
+    <Setting Name="ECS_Production_FedEx2010_ShipService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://ws.fedex.com:443/web-services/ship</Value>
+    </Setting>
+    <Setting Name="ECS_Production_ACTQuickRate_RateEstimate" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://www.aaacooper.com/ws/RateEstimate.asmx</Value>
+    </Setting>
+    <Setting Name="ECS_Production_ACTImaging_ActDocumentSearch" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://www.aaacooper.com/ws/ActDocumentSearch.asmx</Value>
+    </Setting>
+    <Setting Name="ECS_Production_Act_Tracking_WsGetTracking" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://wsportal.aaacooper.com:8188/wsportal20/rxsrtr?wsgettrack</Value>
+    </Setting>
+    <Setting Name="ECS_Production_ACT_TrancitTime_wsGetTranTime" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://wsportal.aaacooper.com:8188/wsportal20/wsTranTime</Value>
+    </Setting>
+    <Setting Name="ECS_Production_UPSFreight_RateServices_FreightRateService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://wwwcie.ups.com/webservices/FreightRate</Value>
+    </Setting>
+    <Setting Name="ECS_Production_com_pittohio_www_PaceJet" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://www.pittohio.com/ground/sse/default.asmx</Value>
+    </Setting>
+    <Setting Name="ECS_Production_Purolator_Pickup_PickUpService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://iptv1530ws:8009/PWS/V1/Pickup/PickUpService.asmx</Value>
+    </Setting>
+    <Setting Name="ECS_Production_FedEx2012_ShipService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://ws.fedex.com:443/web-services/ship</Value>
+    </Setting>
+    <Setting Name="ECS_Production_CanadaPostShipment_ShipmentService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://ct.soa-gw.canadapost.ca/rs/soap/shipment</Value>
+    </Setting>
+    <Setting Name="ECS_Production_com_aa_qcorpaa_cgappd135_HandleGetAirwaybill_HandlegetAirwayBillNumberHttpService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://cgappd135.qcorpaa.aa.com:9080/AirWaybillServiceModuleWeb/sca/HandleGetAirwaybill</Value>
+    </Setting>
+    <Setting Name="ECS_Production_ca_dayross_ShipmentServices" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://dayross.ca/public/shipmentservices.asmx</Value>
+    </Setting>
+    <Setting Name="ECS_Production_UPSFRSHIP_FreightShipService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://wwwcie.ups.com/webservices/FreightShip</Value>
+    </Setting>
+    <Setting Name="ECS_Production_UF_PICKUP_FreightPickupService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://wwwcie.ups.com/webservices/FreightPickup</Value>
+    </Setting>
+    <Setting Name="ECS_Production_UPSWSDL_ShipService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://wwwcie.ups.com/webservices/Ship</Value>
+    </Setting>
+    <Setting Name="ECS_Production_com_endicia_www_ELSServicesService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://www.endicia.com/ELS/ELSServices.cfc</Value>
+    </Setting>
+    <Setting Name="ECS_Production_Purolator_Documents_V2_ShippingDocumentsService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://webservices.purolator.com/EWS/V1/ShippingDocuments/ShippingDocumentsService.asmx</Value>
+    </Setting>
+    <Setting Name="ECS_Production_Purolator_Estimate_V2_EstimatingService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://webservices.purolator.com/EWS/V1/Estimating/EstimatingService.asmx</Value>
+    </Setting>
+    <Setting Name="ECS_Production_Purolator_Pickup_V2_PickUpService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://webservices.purolator.com/EWS/V1/PickUp/PickUpService.asmx</Value>
+    </Setting>
+    <Setting Name="ECS_Production_Purolator_V2_ShippingService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://webservices.purolator.com/EWS/V1/Shipping/ShippingService.asmx</Value>
+    </Setting>
+    <Setting Name="ECS_Production_Purolator_Services_V2_ServiceAvailabilityService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://webservices.purolator.com/EWS/V1/ServiceAvailability/ServiceAvailabilityService.asmx</Value>
+    </Setting>
+    <Setting Name="ECS_Production_WebTNTItaly_ResiServiceImplService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://www.mytnt.it/ResiService/services/ResiServiceImpl</Value>
+    </Setting>
+    <Setting Name="ECS_Production_pitthio_PaceJet" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://www.pittohio.com/ground/sse/default.asmx</Value>
+    </Setting>
+    <Setting Name="ECS_Production_smc3_RateWareXL" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://demo.smc3.com/AdminManager/services/RateWareXL</Value>
+    </Setting>
+    <Setting Name="ECS_Production_endicia_ELSServicesService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://www.endicia.com/ELS/ELSServices.cfc</Value>
+    </Setting>
+    <Setting Name="ECS_Production_SmartClose_CloseService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://gateway.fedex.com/web-services/close</Value>
+    </Setting>
+    <Setting Name="ECS_Production_FedExTrack_TrackService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://gateway.fedex.com:443/web-services/track</Value>
+    </Setting>
+    <Setting Name="ECS_Production_DGCLOSE_CloseService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://gateway.fedex.com:443/web-services/close</Value>
+    </Setting>
+    <Setting Name="ECS_Production_com_gls_italy_weblabeling_IlsWebService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://weblabeling.gls-italy.com/IlsWebService.asmx</Value>
+    </Setting>
+    <Setting Name="ECS_Production_glsitaly_IlsWebService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://weblabeling.gls-italy.com/IlsWebService.asmx</Value>
+    </Setting>
+    <Setting Name="ECS_Production_WebReferenceNew_ShipService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://gateway.fedex.com:443/webservices</Value>
+    </Setting>
+    <Setting Name="ECS_Production_FedEx2011_ShipService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://ws.fedex.com:443/web-services/ship</Value>
+    </Setting>
+    <Setting Name="ECS_Production_FEDEX_UPLOAD_UploadDocumentService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://gateway.fedex.com:443/web-services/uploaddocument</Value>
+    </Setting>
+    <Setting Name="ECS_Production_WFEDEX2017_ShipService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://ws.fedex.com:443/web-services/ship</Value>
+    </Setting>
+    <Setting Name="ECS_Production_WebReference_ShipService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://gateway.fedex.com:443/web-services</Value>
+    </Setting>
+    <Setting Name="ECS_Production_AddressValidationReference_AddressValidationService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://gateway.fedex.com:443/web-services</Value>
+    </Setting>
+    <Setting Name="ECS_Production_UPSGEMINILive_GeminiAPI" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://gemini.ups-scs.com/GeminiAPI/GeminiAPI_2007.asmx</Value>
+    </Setting>
+    <Setting Name="ECS_Production_UPSGEMINITest_web" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://gemini.ams1907.com/web.svc</Value>
+    </Setting>
+    <Setting Name="ECS_Production_Purolator_V2_NEW_ShippingService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://webservices.purolator.com/EWS/v2/Shipping/ShippingService.asmx</Value>
+    </Setting>
+    <Setting Name="ECS_Production_Purolator_Services_V2_NEW_ServiceAvailabilityService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://webservices.purolator.com/EWS/V2/ServiceAvailability/ServiceAvailabilityService.asmx</Value>
+    </Setting>
+    <Setting Name="ECS_Production_Purolator_Estimate_V2_NEW_EstimatingService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://webservices.purolator.com/EWS/v2/Estimating/EstimatingService.asmx</Value>
+    </Setting>
+    <Setting Name="ECS_Production_Purolator_Documents_2016_ShippingDocumentsService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://webservices.purolator.com/EWS/V1/ShippingDocuments/ShippingDocumentsService.asmx</Value>
+    </Setting>
+    <Setting Name="ECS_Production_FedExRatesReference_RateService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://ws.fedex.com:443/web-services/rate</Value>
+    </Setting>
+    <Setting Name="ECS_Production_FedEx2019_V25_ShipService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://ws.fedex.com:443/web-services/ship</Value>
+    </Setting>
+    <Setting Name="ECS_Production_FedEx2020_V26_ShipService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://ws.fedex.com:443/web-services/ship</Value>
+    </Setting>
+    <Setting Name="ECS_Production_FEDEX_UPLOAD_V11_UploadDocumentService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://ws.fedex.com:443/web-services/uploaddocument</Value>
+    </Setting>
+    <Setting Name="ECS_Production_FedEx2020RatesReference_V28_RateService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://ws.fedex.com:443/web-services/rate</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

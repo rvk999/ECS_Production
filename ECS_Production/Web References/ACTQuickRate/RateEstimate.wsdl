@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://www.aaacooper.com/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="http://www.aaacooper.com/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://www.aaacooper.com/">
+      <s:element name="GetRateEstimate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="rateEstimateReq" type="tns:RateEstimateRequestVO" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="RateEstimateRequestVO">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ShipperNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OriginCity" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OriginState" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OriginZip" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OriginCountryCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OriginAssCode1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OriginAssCode2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OriginAssCode3" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OriginAssCode4" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DestinationCity" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DestinationState" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DestinationZip" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DestinCountryCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DestinAssCode1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DestinAssCode2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DestinAssCode3" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DestinAssCode4" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DestinPickupAct" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="WhoAmI" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="BillDate" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CODAmount" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CODFee" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FullCoverage" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Discount" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Floor" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PrePaidCollect" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SpecificAssc1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SpecificAssc2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SpecificAssc3" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SpecificAssc4" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="unbounded" form="unqualified" name="Line" type="tns:RateEstimateRequestLine" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="RateEstimateRequestLine">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Weight" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Class" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="HandlingUnits" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="HandlingUnitType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Hazmat" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Accessorial" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Packages" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PackageType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Cube" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Length" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Height" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Width" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetRateEstimateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRateEstimateResult" type="tns:RateEstimateResponseVO" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="RateEstimateResponseVO">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="TotalTransit" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EstimateNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ShipperNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OriginCity" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OriginState" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OriginZip" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OriginCountryCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OriginTerminal" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DestinationCity" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DestinationState" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DestinationZip" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DestinCountryCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DestinTerminal" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="BillDate" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PrePaidCollect" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Tariff" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Discount" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RateBase" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TotalActualWeight" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DetailLineCount" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TotalAsWeight" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TotalCharges" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CODAmount" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Floor" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Line" type="tns:RateEstimateResponseLine" />
+          <s:element minOccurs="0" maxOccurs="1" name="GuaranteedDeliveryFee" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TotalChargesWithGuaranteedDeliveryFee" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="RateEstimateResponseLine">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Class" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Weight" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Charges" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Accessorial" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="HandlingUnits" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="HandlingUnitType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Packages" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PackageType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Rate" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Cube" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Length" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Height" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Width" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="UserCredentialsRateEstimate" type="tns:UserCredentialsRateEstimate" />
+      <s:complexType name="UserCredentialsRateEstimate">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+        </s:sequence>
+        <s:anyAttribute />
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetRateEstimateSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRateEstimate" />
+  </wsdl:message>
+  <wsdl:message name="GetRateEstimateSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRateEstimateResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRateEstimateUserCredentialsRateEstimate">
+    <wsdl:part name="UserCredentialsRateEstimate" element="tns:UserCredentialsRateEstimate" />
+  </wsdl:message>
+  <wsdl:portType name="RateEstimateSoap">
+    <wsdl:operation name="GetRateEstimate">
+      <wsdl:input message="tns:GetRateEstimateSoapIn" />
+      <wsdl:output message="tns:GetRateEstimateSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="RateEstimateSoap" type="tns:RateEstimateSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetRateEstimate">
+      <soap:operation soapAction="http://www.aaacooper.com/GetRateEstimate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetRateEstimateUserCredentialsRateEstimate" part="UserCredentialsRateEstimate" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="RateEstimateSoap12" type="tns:RateEstimateSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetRateEstimate">
+      <soap12:operation soapAction="http://www.aaacooper.com/GetRateEstimate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetRateEstimateUserCredentialsRateEstimate" part="UserCredentialsRateEstimate" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="RateEstimate">
+    <wsdl:port name="RateEstimateSoap" binding="tns:RateEstimateSoap">
+      <soap:address location="http://www.aaacooper.com/ws/RateEstimate.asmx" />
+    </wsdl:port>
+    <wsdl:port name="RateEstimateSoap12" binding="tns:RateEstimateSoap12">
+      <soap12:address location="http://www.aaacooper.com/ws/RateEstimate.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

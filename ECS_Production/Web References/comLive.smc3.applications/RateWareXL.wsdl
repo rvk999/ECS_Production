@@ -1,0 +1,1071 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:tns="http://webservices.smc.com" xmlns:soap11="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap12="http://www.w3.org/2003/05/soap-envelope" xmlns:soapenc11="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soapenc12="http://www.w3.org/2003/05/soap-encoding" xmlns:ns3="http://web.density.smc.com" xmlns:ns2="http://exception.smc.com" xmlns:ns5="http://web.ltl.smc.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ns4="http://datamodule.products.smc.com" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:ns1="http://exception.datamodule.products.smc.com" xmlns:ns6="http://products.smc.com" targetNamespace="http://webservices.smc.com" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://webservices.smc.com">
+      <xsd:element name="isReady">
+        <xsd:complexType />
+      </xsd:element>
+      <xsd:element name="isReadyResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" type="xsd:boolean" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="LTLRateShipmentMultipleOpt">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="LTLRateShipmentMultipleOptDelimitedRequest" nillable="true" type="xsd:base64Binary" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="LTLRateShipmentMultipleOptResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="LTLRateShipmentMultipleOptDelimitedResponse" nillable="true" type="xsd:base64Binary" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="DataModuleException" type="ns1:DataModuleException" />
+      <xsd:element name="RateWareWebServiceException" type="ns2:RateWareWebServiceException" />
+      <xsd:element name="DensityRateShipmentSimple">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="ns3:DensityRateShipmentSimpleRequest" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="DensityRateShipmentSimpleResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="ns3:DensityRateShipmentSimpleResponse" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="DensityRateShipmentMultiple">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="DensityRateShipmentMultipleRequest" nillable="true" type="ns3:ArrayOfDensityRateShipmentRequest" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="DensityRateShipmentMultipleResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="DensityRateShipmentMultipleResponse" nillable="true" type="ns3:ArrayOfDensityRateShipmentResponse" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="DensityRateShipment">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="DensityRateShipmentRequest" nillable="true" type="ns3:DensityRateShipmentRequest" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="DensityRateShipmentResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="DensityRateShipmentResponse" nillable="true" type="ns3:DensityRateShipmentResponse" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="AvailableTariffs">
+        <xsd:complexType />
+      </xsd:element>
+      <xsd:element name="AvailableTariffsResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="ns4:ArrayOfDataModule" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="LTLRateShipment">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="LTLRateShipmentRequest" nillable="true" type="ns5:LTLRateShipmentRequest" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="LTLRateShipmentResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="LTLRateShipmentResponse" nillable="true" type="ns5:LTLRateShipmentResponse" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="DensityRateShipmentMultipleOpt">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="DensityRateShipmentMultipleOptDelimitedRequest" nillable="true" type="xsd:base64Binary" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="DensityRateShipmentMultipleOptResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="DensityRateShipmentMultipleOptDelimitedResponse" nillable="true" type="xsd:base64Binary" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="ArrayOfInt">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="int" type="xsd:int" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="ErrorCodesLookup">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="ErrorCodes" nillable="true" type="tns:ArrayOfInt" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ErrorCodesLookupResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="ErrorCodesLookupResponse" nillable="true" type="ns6:ArrayOfProductError" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="LTLRateShipmentMultiple">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="LTLRateShipmentMultipleRequest" nillable="true" type="ns5:ArrayOfLTLRateShipmentRequest" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="LTLRateShipmentMultipleResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="LTLRateShipmentMultipleResponse" nillable="true" type="ns5:ArrayOfLTLRateShipmentResponse" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="LTLRateShipmentSimple">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="LTLRateShipmentSimpleRequest" nillable="true" type="ns5:LTLRateShipmentSimpleRequest" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="LTLRateShipmentSimpleResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="LTLRateShipmentSimpleResponse" nillable="true" type="ns5:LTLRateShipmentSimpleResponse" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ErrorCodeLookup">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="ErrorCode" type="xsd:int" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ErrorCodeLookupResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="ErrorCodeLookupResponse" nillable="true" type="ns6:ProductError" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="LTLPointList">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="LTLPointListRequest" nillable="true" type="ns5:LTLPointListRequest" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="LTLPointListResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="LTLPointListResponse" nillable="true" type="ns5:LTLPointListResponse" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="AuthenticationToken">
+        <xsd:sequence>
+          <xsd:element name="licenseKey" nillable="true" type="xsd:string" />
+          <xsd:element name="password" nillable="true" type="xsd:string" />
+          <xsd:element name="username" nillable="true" type="xsd:string" />
+          <xsd:any minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+        <xsd:anyAttribute />
+      </xsd:complexType>
+      <xsd:element name="AuthenticationToken" type="tns:AuthenticationToken" />
+    </xsd:schema>
+    <xsd:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://exception.datamodule.products.smc.com">
+      <xsd:complexType name="DataModuleException">
+        <xsd:sequence>
+          <xsd:any minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+        <xsd:anyAttribute />
+      </xsd:complexType>
+    </xsd:schema>
+    <xsd:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://exception.smc.com">
+      <xsd:complexType name="RateWareWebServiceException">
+        <xsd:sequence>
+          <xsd:any minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+        <xsd:anyAttribute />
+      </xsd:complexType>
+    </xsd:schema>
+    <xsd:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://web.density.smc.com">
+      <xsd:complexType name="DensityRateShipmentSimpleRequest">
+        <xsd:sequence>
+          <xsd:element name="destinationCountry" nillable="true" type="xsd:string" />
+          <xsd:element name="destinationPostalCode" nillable="true" type="xsd:string" />
+          <xsd:element name="detailType" nillable="true" type="xsd:string" />
+          <xsd:element name="details" nillable="true" type="ns3:ArrayOfDensityRequestDetail" />
+          <xsd:element name="dimFactor" nillable="true" type="xsd:string" />
+          <xsd:element name="dimFactorUnits" nillable="true" type="xsd:string" />
+          <xsd:element name="originCountry" nillable="true" type="xsd:string" />
+          <xsd:element name="originPostalCode" nillable="true" type="xsd:string" />
+          <xsd:element name="shipmentDateCCYYMMDD" nillable="true" type="xsd:string" />
+          <xsd:element name="shipmentID" nillable="true" type="xsd:string" />
+          <xsd:element name="tariffName" nillable="true" type="xsd:string" />
+          <xsd:element name="useDimMC" nillable="true" type="xsd:string" />
+          <xsd:any minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+        <xsd:anyAttribute />
+      </xsd:complexType>
+      <xsd:complexType name="ArrayOfDensityRequestDetail">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="DensityRequestDetail" nillable="true" type="ns3:DensityRequestDetail" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="DensityRequestDetail">
+        <xsd:sequence>
+          <xsd:element name="cube" nillable="true" type="xsd:string" />
+          <xsd:element name="cubeUnits" nillable="true" type="xsd:string" />
+          <xsd:element name="density" nillable="true" type="xsd:string" />
+          <xsd:element name="densityUnits" nillable="true" type="xsd:string" />
+          <xsd:element name="dimensionUnits" nillable="true" type="xsd:string" />
+          <xsd:element name="height" nillable="true" type="xsd:string" />
+          <xsd:element name="length" nillable="true" type="xsd:string" />
+          <xsd:element name="pieces" nillable="true" type="xsd:string" />
+          <xsd:element name="weight" nillable="true" type="xsd:string" />
+          <xsd:element name="weightUnits" nillable="true" type="xsd:string" />
+          <xsd:element name="width" nillable="true" type="xsd:string" />
+          <xsd:any minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+        <xsd:anyAttribute />
+      </xsd:complexType>
+      <xsd:complexType name="DensityRateShipmentSimpleResponse">
+        <xsd:sequence>
+          <xsd:element name="destinationCountry" nillable="true" type="xsd:string" />
+          <xsd:element name="destinationPostalCode" nillable="true" type="xsd:string" />
+          <xsd:element name="detailType" nillable="true" type="xsd:string" />
+          <xsd:element name="details" nillable="true" type="ns3:ArrayOfDensityResponseDetail" />
+          <xsd:element name="dimFactor" nillable="true" type="xsd:string" />
+          <xsd:element name="dimFactorUnits" nillable="true" type="xsd:string" />
+          <xsd:element name="effectiveDate" nillable="true" type="xsd:string" />
+          <xsd:element name="errorCode" nillable="true" type="xsd:string" />
+          <xsd:element name="originCountry" nillable="true" type="xsd:string" />
+          <xsd:element name="originPostalCode" nillable="true" type="xsd:string" />
+          <xsd:element name="shipmentDateCCYYMMDD" nillable="true" type="xsd:string" />
+          <xsd:element name="shipmentID" nillable="true" type="xsd:string" />
+          <xsd:element name="tariffName" nillable="true" type="xsd:string" />
+          <xsd:element name="totalCharge" nillable="true" type="xsd:string" />
+          <xsd:element name="useDimMC" nillable="true" type="xsd:string" />
+          <xsd:any minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+        <xsd:anyAttribute />
+      </xsd:complexType>
+      <xsd:complexType name="ArrayOfDensityResponseDetail">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="DensityResponseDetail" nillable="true" type="ns3:DensityResponseDetail" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="DensityResponseDetail">
+        <xsd:sequence>
+          <xsd:element name="charge" nillable="true" type="xsd:string" />
+          <xsd:element name="cube" nillable="true" type="xsd:string" />
+          <xsd:element name="cubeUnits" nillable="true" type="xsd:string" />
+          <xsd:element name="density" nillable="true" type="xsd:string" />
+          <xsd:element name="densityUnits" nillable="true" type="xsd:string" />
+          <xsd:element name="dimensionUnits" nillable="true" type="xsd:string" />
+          <xsd:element name="error" nillable="true" type="xsd:string" />
+          <xsd:element name="height" nillable="true" type="xsd:string" />
+          <xsd:element name="length" nillable="true" type="xsd:string" />
+          <xsd:element name="pieces" nillable="true" type="xsd:string" />
+          <xsd:element name="rate" nillable="true" type="xsd:string" />
+          <xsd:element name="usedCube" nillable="true" type="xsd:string" />
+          <xsd:element name="usedDensity" nillable="true" type="xsd:string" />
+          <xsd:element name="usedWeight" nillable="true" type="xsd:string" />
+          <xsd:element name="weight" nillable="true" type="xsd:string" />
+          <xsd:element name="weightUnits" nillable="true" type="xsd:string" />
+          <xsd:element name="width" nillable="true" type="xsd:string" />
+          <xsd:any minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+        <xsd:anyAttribute />
+      </xsd:complexType>
+      <xsd:complexType name="ArrayOfDensityRateShipmentRequest">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="DensityRateShipmentRequest" nillable="true" type="ns3:DensityRateShipmentRequest" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="DensityRateShipmentRequest">
+        <xsd:sequence>
+          <xsd:element name="LTL_Surcharge" nillable="true" type="xsd:string" />
+          <xsd:element name="TL_Surcharge" nillable="true" type="xsd:string" />
+          <xsd:element name="destinationCity" nillable="true" type="xsd:string" />
+          <xsd:element name="destinationCountry" nillable="true" type="xsd:string" />
+          <xsd:element name="destinationPostalCode" nillable="true" type="xsd:string" />
+          <xsd:element name="destinationState" nillable="true" type="xsd:string" />
+          <xsd:element name="detailType" nillable="true" type="xsd:string" />
+          <xsd:element name="details" nillable="true" type="ns3:ArrayOfDensityRequestDetail" />
+          <xsd:element name="dimFactor" nillable="true" type="xsd:string" />
+          <xsd:element name="dimFactorUnits" nillable="true" type="xsd:string" />
+          <xsd:element name="discountApplication" nillable="true" type="xsd:string" />
+          <xsd:element name="mcDiscount" nillable="true" type="xsd:string" />
+          <xsd:element name="orgDestToGateWayPointFlag" nillable="true" type="xsd:string" />
+          <xsd:element name="originCity" nillable="true" type="xsd:string" />
+          <xsd:element name="originCountry" nillable="true" type="xsd:string" />
+          <xsd:element name="originPostalCode" nillable="true" type="xsd:string" />
+          <xsd:element name="originState" nillable="true" type="xsd:string" />
+          <xsd:element name="rateAdjustmentFactor" nillable="true" type="xsd:string" />
+          <xsd:element name="shipmentDateCCYYMMDD" nillable="true" type="xsd:string" />
+          <xsd:element name="shipmentID" nillable="true" type="xsd:string" />
+          <xsd:element name="stopAlternationWeight" nillable="true" type="xsd:string" />
+          <xsd:element name="surchargeApplication" nillable="true" type="xsd:string" />
+          <xsd:element name="tariffName" nillable="true" type="xsd:string" />
+          <xsd:element name="useDimMC" nillable="true" type="xsd:string" />
+          <xsd:element name="useDiscounts" nillable="true" type="xsd:string" />
+          <xsd:element name="useSingleShipmentCharges" nillable="true" type="xsd:string" />
+          <xsd:element name="userMinimumChargeFloor" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_1" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_10" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_11" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_2" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_3" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_4" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_5" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_6" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_7" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_8" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_9" nillable="true" type="xsd:string" />
+          <xsd:any minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+        <xsd:anyAttribute />
+      </xsd:complexType>
+      <xsd:complexType name="ArrayOfDensityRateShipmentResponse">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="DensityRateShipmentResponse" nillable="true" type="ns3:DensityRateShipmentResponse" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="DensityRateShipmentResponse">
+        <xsd:sequence>
+          <xsd:element name="LHGrossCharge" nillable="true" type="xsd:string" />
+          <xsd:element name="LTL_Surcharge" nillable="true" type="xsd:string" />
+          <xsd:element name="RBNO" nillable="true" type="xsd:string" />
+          <xsd:element name="TL_Surcharge" nillable="true" type="xsd:string" />
+          <xsd:element name="absoluteMCFloor" nillable="true" type="xsd:string" />
+          <xsd:element name="actualWgt" nillable="true" type="xsd:string" />
+          <xsd:element name="billedWgt" nillable="true" type="xsd:string" />
+          <xsd:element name="deficitCharge" nillable="true" type="xsd:string" />
+          <xsd:element name="deficitCube" nillable="true" type="xsd:string" />
+          <xsd:element name="deficitRate" nillable="true" type="xsd:string" />
+          <xsd:element name="deficitWeight" nillable="true" type="xsd:string" />
+          <xsd:element name="destinationCity" nillable="true" type="xsd:string" />
+          <xsd:element name="destinationCountry" nillable="true" type="xsd:string" />
+          <xsd:element name="destinationPostalCode" nillable="true" type="xsd:string" />
+          <xsd:element name="destinationState" nillable="true" type="xsd:string" />
+          <xsd:element name="detailType" nillable="true" type="xsd:string" />
+          <xsd:element name="details" nillable="true" type="ns3:ArrayOfDensityResponseDetail" />
+          <xsd:element name="dimFactor" nillable="true" type="xsd:string" />
+          <xsd:element name="dimFactorUnits" nillable="true" type="xsd:string" />
+          <xsd:element name="discountAmount" nillable="true" type="xsd:string" />
+          <xsd:element name="discountApplication" nillable="true" type="xsd:string" />
+          <xsd:element name="discountPctUsed" nillable="true" type="xsd:string" />
+          <xsd:element name="effectiveDate" nillable="true" type="xsd:string" />
+          <xsd:element name="errorCode" nillable="true" type="xsd:string" />
+          <xsd:element name="mcDiscount" nillable="true" type="xsd:string" />
+          <xsd:element name="minimumCharge" nillable="true" type="xsd:string" />
+          <xsd:element name="orgDestToGateWayPointFlag" nillable="true" type="xsd:string" />
+          <xsd:element name="originCity" nillable="true" type="xsd:string" />
+          <xsd:element name="originCountry" nillable="true" type="xsd:string" />
+          <xsd:element name="originPostalCode" nillable="true" type="xsd:string" />
+          <xsd:element name="originState" nillable="true" type="xsd:string" />
+          <xsd:element name="rateAdjustmentFactor" nillable="true" type="xsd:string" />
+          <xsd:element name="rateApplication" nillable="true" type="xsd:string" />
+          <xsd:element name="shipmentDateCCYYMMDD" nillable="true" type="xsd:string" />
+          <xsd:element name="shipmentID" nillable="true" type="xsd:string" />
+          <xsd:element name="stopAlternationWeight" nillable="true" type="xsd:string" />
+          <xsd:element name="suffix" nillable="true" type="xsd:string" />
+          <xsd:element name="surchargeAmount" nillable="true" type="xsd:string" />
+          <xsd:element name="surchargeApplication" nillable="true" type="xsd:string" />
+          <xsd:element name="surchargePercentUsed" nillable="true" type="xsd:string" />
+          <xsd:element name="tariffName" nillable="true" type="xsd:string" />
+          <xsd:element name="tblno" nillable="true" type="xsd:string" />
+          <xsd:element name="totalCharge" nillable="true" type="xsd:string" />
+          <xsd:element name="useDimMC" nillable="true" type="xsd:string" />
+          <xsd:element name="useDiscounts" nillable="true" type="xsd:string" />
+          <xsd:element name="useSingleShipmentCharges" nillable="true" type="xsd:string" />
+          <xsd:element name="userMinimumChargeFloor" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_1" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_10" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_11" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_2" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_3" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_4" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_5" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_6" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_7" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_8" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_9" nillable="true" type="xsd:string" />
+          <xsd:any minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+        <xsd:anyAttribute />
+      </xsd:complexType>
+    </xsd:schema>
+    <xsd:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://datamodule.products.smc.com">
+      <xsd:complexType name="ArrayOfDataModule">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="DataModule" nillable="true" type="ns4:DataModule" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="DataModule">
+        <xsd:sequence>
+          <xsd:element name="description" nillable="true" type="xsd:string" />
+          <xsd:element name="effectiveDate" nillable="true" type="xsd:string" />
+          <xsd:element name="productNumber" nillable="true" type="xsd:string" />
+          <xsd:element name="release" nillable="true" type="xsd:string" />
+          <xsd:element name="tariffName" nillable="true" type="xsd:string" />
+          <xsd:any minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+        <xsd:anyAttribute />
+      </xsd:complexType>
+    </xsd:schema>
+    <xsd:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://web.ltl.smc.com">
+      <xsd:complexType name="LTLRateShipmentRequest">
+        <xsd:sequence>
+          <xsd:element name="LTL_Surcharge" nillable="true" type="xsd:string" />
+          <xsd:element name="TL_Surcharge" nillable="true" type="xsd:string" />
+          <xsd:element name="destinationCity" nillable="true" type="xsd:string" />
+          <xsd:element name="destinationCountry" nillable="true" type="xsd:string" />
+          <xsd:element name="destinationPostalCode" nillable="true" type="xsd:string" />
+          <xsd:element name="destinationState" nillable="true" type="xsd:string" />
+          <xsd:element name="details" nillable="true" type="ns5:ArrayOfLTLRequestDetail" />
+          <xsd:element name="discountApplication" nillable="true" type="xsd:string" />
+          <xsd:element name="mcDiscount" nillable="true" type="xsd:string" />
+          <xsd:element name="orgDestToGateWayPointFlag" nillable="true" type="xsd:string" />
+          <xsd:element name="originCity" nillable="true" type="xsd:string" />
+          <xsd:element name="originCountry" nillable="true" type="xsd:string" />
+          <xsd:element name="originPostalCode" nillable="true" type="xsd:string" />
+          <xsd:element name="originState" nillable="true" type="xsd:string" />
+          <xsd:element name="rateAdjustmentFactor" nillable="true" type="xsd:string" />
+          <xsd:element name="shipmentDateCCYYMMDD" nillable="true" type="xsd:string" />
+          <xsd:element name="shipmentID" nillable="true" type="xsd:string" />
+          <xsd:element name="stopAlternationWeight" nillable="true" type="xsd:string" />
+          <xsd:element name="surchargeApplication" nillable="true" type="xsd:string" />
+          <xsd:element name="tariffName" nillable="true" type="xsd:string" />
+          <xsd:element name="useDiscounts" nillable="true" type="xsd:string" />
+          <xsd:element name="useSingleShipmentCharges" nillable="true" type="xsd:string" />
+          <xsd:element name="userMinimumChargeFloor" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_1" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_10" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_11" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_2" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_3" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_4" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_5" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_6" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_7" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_8" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_9" nillable="true" type="xsd:string" />
+          <xsd:any minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+        <xsd:anyAttribute />
+      </xsd:complexType>
+      <xsd:complexType name="ArrayOfLTLRequestDetail">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="LTLRequestDetail" nillable="true" type="ns5:LTLRequestDetail" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="LTLRequestDetail">
+        <xsd:sequence>
+          <xsd:element name="nmfcClass" nillable="true" type="xsd:string" />
+          <xsd:element name="weight" nillable="true" type="xsd:string" />
+          <xsd:any minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+        <xsd:anyAttribute />
+      </xsd:complexType>
+      <xsd:complexType name="LTLRateShipmentResponse">
+        <xsd:sequence>
+          <xsd:element name="LHGrossCharge" nillable="true" type="xsd:string" />
+          <xsd:element name="LTL_Surcharge" nillable="true" type="xsd:string" />
+          <xsd:element name="RBNO" nillable="true" type="xsd:string" />
+          <xsd:element name="TL_Surcharge" nillable="true" type="xsd:string" />
+          <xsd:element name="absoluteMCFloor" nillable="true" type="xsd:string" />
+          <xsd:element name="actualWgt" nillable="true" type="xsd:string" />
+          <xsd:element name="billedWgt" nillable="true" type="xsd:string" />
+          <xsd:element name="deficitCharge" nillable="true" type="xsd:string" />
+          <xsd:element name="deficitRate" nillable="true" type="xsd:string" />
+          <xsd:element name="deficitWeight" nillable="true" type="xsd:string" />
+          <xsd:element name="destinationCity" nillable="true" type="xsd:string" />
+          <xsd:element name="destinationCountry" nillable="true" type="xsd:string" />
+          <xsd:element name="destinationPostalCode" nillable="true" type="xsd:string" />
+          <xsd:element name="destinationState" nillable="true" type="xsd:string" />
+          <xsd:element name="details" nillable="true" type="ns5:ArrayOfLTLResponseDetail" />
+          <xsd:element name="discountAmount" nillable="true" type="xsd:string" />
+          <xsd:element name="discountApplication" nillable="true" type="xsd:string" />
+          <xsd:element name="discountPctUsed" nillable="true" type="xsd:string" />
+          <xsd:element name="effectiveDate" nillable="true" type="xsd:string" />
+          <xsd:element name="errorCode" nillable="true" type="xsd:string" />
+          <xsd:element name="mcDiscount" nillable="true" type="xsd:string" />
+          <xsd:element name="minimumCharge" nillable="true" type="xsd:string" />
+          <xsd:element name="orgDestToGateWayPointFlag" nillable="true" type="xsd:string" />
+          <xsd:element name="originCity" nillable="true" type="xsd:string" />
+          <xsd:element name="originCountry" nillable="true" type="xsd:string" />
+          <xsd:element name="originPostalCode" nillable="true" type="xsd:string" />
+          <xsd:element name="originState" nillable="true" type="xsd:string" />
+          <xsd:element name="rateAdjustmentFactor" nillable="true" type="xsd:string" />
+          <xsd:element name="rateApplication" nillable="true" type="xsd:string" />
+          <xsd:element name="shipmentDateCCYYMMDD" nillable="true" type="xsd:string" />
+          <xsd:element name="shipmentID" nillable="true" type="xsd:string" />
+          <xsd:element name="stopAlternationWeight" nillable="true" type="xsd:string" />
+          <xsd:element name="suffix" nillable="true" type="xsd:string" />
+          <xsd:element name="surchargeAmount" nillable="true" type="xsd:string" />
+          <xsd:element name="surchargeApplication" nillable="true" type="xsd:string" />
+          <xsd:element name="surchargePercentUsed" nillable="true" type="xsd:string" />
+          <xsd:element name="tariffName" nillable="true" type="xsd:string" />
+          <xsd:element name="tblno" nillable="true" type="xsd:string" />
+          <xsd:element name="totalCharge" nillable="true" type="xsd:string" />
+          <xsd:element name="useDiscounts" nillable="true" type="xsd:string" />
+          <xsd:element name="useSingleShipmentCharges" nillable="true" type="xsd:string" />
+          <xsd:element name="userMinimumChargeFloor" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_1" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_10" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_11" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_2" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_3" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_4" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_5" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_6" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_7" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_8" nillable="true" type="xsd:string" />
+          <xsd:element name="weightBreak_Discount_9" nillable="true" type="xsd:string" />
+          <xsd:any minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+        <xsd:anyAttribute />
+      </xsd:complexType>
+      <xsd:complexType name="ArrayOfLTLResponseDetail">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="LTLResponseDetail" nillable="true" type="ns5:LTLResponseDetail" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="LTLResponseDetail">
+        <xsd:sequence>
+          <xsd:element name="charge" nillable="true" type="xsd:string" />
+          <xsd:element name="error" nillable="true" type="xsd:string" />
+          <xsd:element name="nmfcClass" nillable="true" type="xsd:string" />
+          <xsd:element name="rate" nillable="true" type="xsd:string" />
+          <xsd:element name="weight" nillable="true" type="xsd:string" />
+          <xsd:any minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+        <xsd:anyAttribute />
+      </xsd:complexType>
+      <xsd:complexType name="ArrayOfLTLRateShipmentRequest">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="LTLRateShipmentRequest" nillable="true" type="ns5:LTLRateShipmentRequest" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="ArrayOfLTLRateShipmentResponse">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="LTLRateShipmentResponse" nillable="true" type="ns5:LTLRateShipmentResponse" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="LTLRateShipmentSimpleRequest">
+        <xsd:sequence>
+          <xsd:element name="destinationCountry" nillable="true" type="xsd:string" />
+          <xsd:element name="destinationPostalCode" nillable="true" type="xsd:string" />
+          <xsd:element name="details" nillable="true" type="ns5:ArrayOfLTLRequestDetail" />
+          <xsd:element name="originCountry" nillable="true" type="xsd:string" />
+          <xsd:element name="originPostalCode" nillable="true" type="xsd:string" />
+          <xsd:element name="shipmentDateCCYYMMDD" nillable="true" type="xsd:string" />
+          <xsd:element name="shipmentID" nillable="true" type="xsd:string" />
+          <xsd:element name="tariffName" nillable="true" type="xsd:string" />
+          <xsd:any minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+        <xsd:anyAttribute />
+      </xsd:complexType>
+      <xsd:complexType name="LTLRateShipmentSimpleResponse">
+        <xsd:sequence>
+          <xsd:element name="destinationCountry" nillable="true" type="xsd:string" />
+          <xsd:element name="destinationPostalCode" nillable="true" type="xsd:string" />
+          <xsd:element name="details" nillable="true" type="ns5:ArrayOfLTLResponseDetail" />
+          <xsd:element name="effectiveDate" nillable="true" type="xsd:string" />
+          <xsd:element name="errorCode" nillable="true" type="xsd:string" />
+          <xsd:element name="originCountry" nillable="true" type="xsd:string" />
+          <xsd:element name="originPostalCode" nillable="true" type="xsd:string" />
+          <xsd:element name="shipmentDateCCYYMMDD" nillable="true" type="xsd:string" />
+          <xsd:element name="shipmentID" nillable="true" type="xsd:string" />
+          <xsd:element name="tariffName" nillable="true" type="xsd:string" />
+          <xsd:element name="totalCharge" nillable="true" type="xsd:string" />
+          <xsd:any minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+        <xsd:anyAttribute />
+      </xsd:complexType>
+      <xsd:complexType name="LTLPointListRequest">
+        <xsd:sequence>
+          <xsd:element name="country" nillable="true" type="xsd:string" />
+          <xsd:element name="effectiveDate" nillable="true" type="xsd:string" />
+          <xsd:element name="originDestination" nillable="true" type="xsd:string" />
+          <xsd:element name="pageNumber" nillable="true" type="xsd:string" />
+          <xsd:element name="postalCode" nillable="true" type="xsd:string" />
+          <xsd:element name="provinceStateCode" nillable="true" type="xsd:string" />
+          <xsd:element name="tariffName" nillable="true" type="xsd:string" />
+          <xsd:any minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+        <xsd:anyAttribute />
+      </xsd:complexType>
+      <xsd:complexType name="LTLPointListResponse">
+        <xsd:sequence>
+          <xsd:element name="country" nillable="true" type="xsd:string" />
+          <xsd:element name="details" nillable="true" type="ns5:ArrayOfLTLPointListDetail" />
+          <xsd:element name="effectiveDate" nillable="true" type="xsd:string" />
+          <xsd:element name="errorCode" nillable="true" type="xsd:string" />
+          <xsd:element name="originDestination" nillable="true" type="xsd:string" />
+          <xsd:element name="pageNumber" nillable="true" type="xsd:string" />
+          <xsd:element name="pageSize" nillable="true" type="xsd:string" />
+          <xsd:element name="postalCode" nillable="true" type="xsd:string" />
+          <xsd:element name="provinceStateCode" nillable="true" type="xsd:string" />
+          <xsd:element name="tariffName" nillable="true" type="xsd:string" />
+          <xsd:element name="totalPoints" nillable="true" type="xsd:string" />
+          <xsd:any minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+        <xsd:anyAttribute />
+      </xsd:complexType>
+      <xsd:complexType name="ArrayOfLTLPointListDetail">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="LTLPointListDetail" nillable="true" type="ns5:LTLPointListDetail" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="LTLPointListDetail">
+        <xsd:sequence>
+          <xsd:element name="city" nillable="true" type="xsd:string" />
+          <xsd:element name="country" nillable="true" type="xsd:string" />
+          <xsd:element name="provinceState" nillable="true" type="xsd:string" />
+          <xsd:any minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+        <xsd:anyAttribute />
+      </xsd:complexType>
+    </xsd:schema>
+    <xsd:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://products.smc.com">
+      <xsd:complexType name="ArrayOfProductError">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="ProductError" nillable="true" type="ns6:ProductError" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="ProductError">
+        <xsd:sequence>
+          <xsd:element name="code" type="xsd:int" />
+          <xsd:element name="description" nillable="true" type="xsd:string" />
+          <xsd:element name="resolution" nillable="true" type="xsd:string" />
+          <xsd:any minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+        <xsd:anyAttribute />
+      </xsd:complexType>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="DensityRateShipmentResponse">
+    <wsdl:part name="parameters" element="tns:DensityRateShipmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="DensityRateShipmentRequestHeaders">
+    <wsdl:part name="AuthenticationToken" element="tns:AuthenticationToken" />
+  </wsdl:message>
+  <wsdl:message name="LTLRateShipmentRequestHeaders">
+    <wsdl:part name="AuthenticationToken" element="tns:AuthenticationToken" />
+  </wsdl:message>
+  <wsdl:message name="ErrorCodesLookupRequestHeaders">
+    <wsdl:part name="AuthenticationToken" element="tns:AuthenticationToken" />
+  </wsdl:message>
+  <wsdl:message name="AvailableTariffsRequestHeaders">
+    <wsdl:part name="AuthenticationToken" element="tns:AuthenticationToken" />
+  </wsdl:message>
+  <wsdl:message name="DensityRateShipmentMultipleRequest">
+    <wsdl:part name="parameters" element="tns:DensityRateShipmentMultiple" />
+  </wsdl:message>
+  <wsdl:message name="DensityRateShipmentSimpleRequest">
+    <wsdl:part name="parameters" element="tns:DensityRateShipmentSimple" />
+  </wsdl:message>
+  <wsdl:message name="isReadyResponse">
+    <wsdl:part name="parameters" element="tns:isReadyResponse" />
+  </wsdl:message>
+  <wsdl:message name="LTLRateShipmentResponse">
+    <wsdl:part name="parameters" element="tns:LTLRateShipmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="DensityRateShipmentMultipleOptResponse">
+    <wsdl:part name="parameters" element="tns:DensityRateShipmentMultipleOptResponse" />
+  </wsdl:message>
+  <wsdl:message name="isReadyRequestHeaders">
+    <wsdl:part name="AuthenticationToken" element="tns:AuthenticationToken" />
+  </wsdl:message>
+  <wsdl:message name="LTLRateShipmentMultipleResponse">
+    <wsdl:part name="parameters" element="tns:LTLRateShipmentMultipleResponse" />
+  </wsdl:message>
+  <wsdl:message name="ErrorCodeLookupRequest">
+    <wsdl:part name="parameters" element="tns:ErrorCodeLookup" />
+  </wsdl:message>
+  <wsdl:message name="LTLRateShipmentMultipleOptRequestHeaders">
+    <wsdl:part name="AuthenticationToken" element="tns:AuthenticationToken" />
+  </wsdl:message>
+  <wsdl:message name="DensityRateShipmentSimpleRequestHeaders">
+    <wsdl:part name="AuthenticationToken" element="tns:AuthenticationToken" />
+  </wsdl:message>
+  <wsdl:message name="LTLRateShipmentSimpleRequest">
+    <wsdl:part name="parameters" element="tns:LTLRateShipmentSimple" />
+  </wsdl:message>
+  <wsdl:message name="LTLPointListResponse">
+    <wsdl:part name="parameters" element="tns:LTLPointListResponse" />
+  </wsdl:message>
+  <wsdl:message name="ErrorCodesLookupRequest">
+    <wsdl:part name="parameters" element="tns:ErrorCodesLookup" />
+  </wsdl:message>
+  <wsdl:message name="ErrorCodesLookupResponse">
+    <wsdl:part name="parameters" element="tns:ErrorCodesLookupResponse" />
+  </wsdl:message>
+  <wsdl:message name="DataModuleException">
+    <wsdl:part name="DataModuleException" element="tns:DataModuleException" />
+  </wsdl:message>
+  <wsdl:message name="DensityRateShipmentSimpleResponse">
+    <wsdl:part name="parameters" element="tns:DensityRateShipmentSimpleResponse" />
+  </wsdl:message>
+  <wsdl:message name="LTLRateShipmentRequest">
+    <wsdl:part name="parameters" element="tns:LTLRateShipment" />
+  </wsdl:message>
+  <wsdl:message name="LTLRateShipmentMultipleOptRequest">
+    <wsdl:part name="parameters" element="tns:LTLRateShipmentMultipleOpt" />
+  </wsdl:message>
+  <wsdl:message name="DensityRateShipmentMultipleResponse">
+    <wsdl:part name="parameters" element="tns:DensityRateShipmentMultipleResponse" />
+  </wsdl:message>
+  <wsdl:message name="DensityRateShipmentMultipleOptRequestHeaders">
+    <wsdl:part name="AuthenticationToken" element="tns:AuthenticationToken" />
+  </wsdl:message>
+  <wsdl:message name="isReadyRequest">
+    <wsdl:part name="parameters" element="tns:isReady" />
+  </wsdl:message>
+  <wsdl:message name="ErrorCodeLookupRequestHeaders">
+    <wsdl:part name="AuthenticationToken" element="tns:AuthenticationToken" />
+  </wsdl:message>
+  <wsdl:message name="LTLRateShipmentMultipleRequestHeaders">
+    <wsdl:part name="AuthenticationToken" element="tns:AuthenticationToken" />
+  </wsdl:message>
+  <wsdl:message name="AvailableTariffsRequest">
+    <wsdl:part name="parameters" element="tns:AvailableTariffs" />
+  </wsdl:message>
+  <wsdl:message name="RateWareWebServiceException">
+    <wsdl:part name="RateWareWebServiceException" element="tns:RateWareWebServiceException" />
+  </wsdl:message>
+  <wsdl:message name="AvailableTariffsResponse">
+    <wsdl:part name="parameters" element="tns:AvailableTariffsResponse" />
+  </wsdl:message>
+  <wsdl:message name="DensityRateShipmentMultipleRequestHeaders">
+    <wsdl:part name="AuthenticationToken" element="tns:AuthenticationToken" />
+  </wsdl:message>
+  <wsdl:message name="LTLPointListRequest">
+    <wsdl:part name="parameters" element="tns:LTLPointList" />
+  </wsdl:message>
+  <wsdl:message name="DensityRateShipmentRequest">
+    <wsdl:part name="parameters" element="tns:DensityRateShipment" />
+  </wsdl:message>
+  <wsdl:message name="LTLRateShipmentMultipleRequest">
+    <wsdl:part name="parameters" element="tns:LTLRateShipmentMultiple" />
+  </wsdl:message>
+  <wsdl:message name="LTLRateShipmentSimpleRequestHeaders">
+    <wsdl:part name="AuthenticationToken" element="tns:AuthenticationToken" />
+  </wsdl:message>
+  <wsdl:message name="LTLPointListRequestHeaders">
+    <wsdl:part name="AuthenticationToken" element="tns:AuthenticationToken" />
+  </wsdl:message>
+  <wsdl:message name="LTLRateShipmentMultipleOptResponse">
+    <wsdl:part name="parameters" element="tns:LTLRateShipmentMultipleOptResponse" />
+  </wsdl:message>
+  <wsdl:message name="LTLRateShipmentSimpleResponse">
+    <wsdl:part name="parameters" element="tns:LTLRateShipmentSimpleResponse" />
+  </wsdl:message>
+  <wsdl:message name="DensityRateShipmentMultipleOptRequest">
+    <wsdl:part name="parameters" element="tns:DensityRateShipmentMultipleOpt" />
+  </wsdl:message>
+  <wsdl:message name="ErrorCodeLookupResponse">
+    <wsdl:part name="parameters" element="tns:ErrorCodeLookupResponse" />
+  </wsdl:message>
+  <wsdl:portType name="RateWareXLPortType">
+    <wsdl:operation name="isReady">
+      <wsdl:input name="isReadyRequest" message="tns:isReadyRequest" />
+      <wsdl:output name="isReadyResponse" message="tns:isReadyResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="LTLRateShipmentMultipleOpt">
+      <wsdl:input name="LTLRateShipmentMultipleOptRequest" message="tns:LTLRateShipmentMultipleOptRequest" />
+      <wsdl:output name="LTLRateShipmentMultipleOptResponse" message="tns:LTLRateShipmentMultipleOptResponse" />
+      <wsdl:fault name="DataModuleException" message="tns:DataModuleException" />
+      <wsdl:fault name="RateWareWebServiceException" message="tns:RateWareWebServiceException" />
+    </wsdl:operation>
+    <wsdl:operation name="DensityRateShipmentSimple">
+      <wsdl:input name="DensityRateShipmentSimpleRequest" message="tns:DensityRateShipmentSimpleRequest" />
+      <wsdl:output name="DensityRateShipmentSimpleResponse" message="tns:DensityRateShipmentSimpleResponse" />
+      <wsdl:fault name="DataModuleException" message="tns:DataModuleException" />
+      <wsdl:fault name="RateWareWebServiceException" message="tns:RateWareWebServiceException" />
+    </wsdl:operation>
+    <wsdl:operation name="DensityRateShipmentMultiple">
+      <wsdl:input name="DensityRateShipmentMultipleRequest" message="tns:DensityRateShipmentMultipleRequest" />
+      <wsdl:output name="DensityRateShipmentMultipleResponse" message="tns:DensityRateShipmentMultipleResponse" />
+      <wsdl:fault name="DataModuleException" message="tns:DataModuleException" />
+      <wsdl:fault name="RateWareWebServiceException" message="tns:RateWareWebServiceException" />
+    </wsdl:operation>
+    <wsdl:operation name="DensityRateShipment">
+      <wsdl:input name="DensityRateShipmentRequest" message="tns:DensityRateShipmentRequest" />
+      <wsdl:output name="DensityRateShipmentResponse" message="tns:DensityRateShipmentResponse" />
+      <wsdl:fault name="DataModuleException" message="tns:DataModuleException" />
+      <wsdl:fault name="RateWareWebServiceException" message="tns:RateWareWebServiceException" />
+    </wsdl:operation>
+    <wsdl:operation name="AvailableTariffs">
+      <wsdl:input name="AvailableTariffsRequest" message="tns:AvailableTariffsRequest" />
+      <wsdl:output name="AvailableTariffsResponse" message="tns:AvailableTariffsResponse" />
+      <wsdl:fault name="DataModuleException" message="tns:DataModuleException" />
+    </wsdl:operation>
+    <wsdl:operation name="LTLRateShipment">
+      <wsdl:input name="LTLRateShipmentRequest" message="tns:LTLRateShipmentRequest" />
+      <wsdl:output name="LTLRateShipmentResponse" message="tns:LTLRateShipmentResponse" />
+      <wsdl:fault name="DataModuleException" message="tns:DataModuleException" />
+      <wsdl:fault name="RateWareWebServiceException" message="tns:RateWareWebServiceException" />
+    </wsdl:operation>
+    <wsdl:operation name="DensityRateShipmentMultipleOpt">
+      <wsdl:input name="DensityRateShipmentMultipleOptRequest" message="tns:DensityRateShipmentMultipleOptRequest" />
+      <wsdl:output name="DensityRateShipmentMultipleOptResponse" message="tns:DensityRateShipmentMultipleOptResponse" />
+      <wsdl:fault name="DataModuleException" message="tns:DataModuleException" />
+      <wsdl:fault name="RateWareWebServiceException" message="tns:RateWareWebServiceException" />
+    </wsdl:operation>
+    <wsdl:operation name="ErrorCodesLookup">
+      <wsdl:input name="ErrorCodesLookupRequest" message="tns:ErrorCodesLookupRequest" />
+      <wsdl:output name="ErrorCodesLookupResponse" message="tns:ErrorCodesLookupResponse" />
+      <wsdl:fault name="RateWareWebServiceException" message="tns:RateWareWebServiceException" />
+    </wsdl:operation>
+    <wsdl:operation name="LTLRateShipmentMultiple">
+      <wsdl:input name="LTLRateShipmentMultipleRequest" message="tns:LTLRateShipmentMultipleRequest" />
+      <wsdl:output name="LTLRateShipmentMultipleResponse" message="tns:LTLRateShipmentMultipleResponse" />
+      <wsdl:fault name="DataModuleException" message="tns:DataModuleException" />
+      <wsdl:fault name="RateWareWebServiceException" message="tns:RateWareWebServiceException" />
+    </wsdl:operation>
+    <wsdl:operation name="LTLRateShipmentSimple">
+      <wsdl:input name="LTLRateShipmentSimpleRequest" message="tns:LTLRateShipmentSimpleRequest" />
+      <wsdl:output name="LTLRateShipmentSimpleResponse" message="tns:LTLRateShipmentSimpleResponse" />
+      <wsdl:fault name="DataModuleException" message="tns:DataModuleException" />
+      <wsdl:fault name="RateWareWebServiceException" message="tns:RateWareWebServiceException" />
+    </wsdl:operation>
+    <wsdl:operation name="ErrorCodeLookup">
+      <wsdl:input name="ErrorCodeLookupRequest" message="tns:ErrorCodeLookupRequest" />
+      <wsdl:output name="ErrorCodeLookupResponse" message="tns:ErrorCodeLookupResponse" />
+      <wsdl:fault name="RateWareWebServiceException" message="tns:RateWareWebServiceException" />
+    </wsdl:operation>
+    <wsdl:operation name="LTLPointList">
+      <wsdl:input name="LTLPointListRequest" message="tns:LTLPointListRequest" />
+      <wsdl:output name="LTLPointListResponse" message="tns:LTLPointListResponse" />
+      <wsdl:fault name="DataModuleException" message="tns:DataModuleException" />
+      <wsdl:fault name="RateWareWebServiceException" message="tns:RateWareWebServiceException" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="RateWareXLHttpBinding" type="tns:RateWareXLPortType">
+    <wsdlsoap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="isReady">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="isReadyRequest">
+        <wsdlsoap:body use="literal" />
+        <wsdlsoap:header message="tns:isReadyRequestHeaders" part="AuthenticationToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output name="isReadyResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LTLRateShipmentMultipleOpt">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="LTLRateShipmentMultipleOptRequest">
+        <wsdlsoap:body use="literal" />
+        <wsdlsoap:header message="tns:LTLRateShipmentMultipleOptRequestHeaders" part="AuthenticationToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output name="LTLRateShipmentMultipleOptResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="DataModuleException">
+        <wsdlsoap:fault use="literal" name="DataModuleException" namespace="" />
+      </wsdl:fault>
+      <wsdl:fault name="RateWareWebServiceException">
+        <wsdlsoap:fault use="literal" name="RateWareWebServiceException" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="DensityRateShipmentSimple">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="DensityRateShipmentSimpleRequest">
+        <wsdlsoap:body use="literal" />
+        <wsdlsoap:header message="tns:DensityRateShipmentSimpleRequestHeaders" part="AuthenticationToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DensityRateShipmentSimpleResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="DataModuleException">
+        <wsdlsoap:fault use="literal" name="DataModuleException" namespace="" />
+      </wsdl:fault>
+      <wsdl:fault name="RateWareWebServiceException">
+        <wsdlsoap:fault use="literal" name="RateWareWebServiceException" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="DensityRateShipmentMultiple">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="DensityRateShipmentMultipleRequest">
+        <wsdlsoap:body use="literal" />
+        <wsdlsoap:header message="tns:DensityRateShipmentMultipleRequestHeaders" part="AuthenticationToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DensityRateShipmentMultipleResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="DataModuleException">
+        <wsdlsoap:fault use="literal" name="DataModuleException" namespace="" />
+      </wsdl:fault>
+      <wsdl:fault name="RateWareWebServiceException">
+        <wsdlsoap:fault use="literal" name="RateWareWebServiceException" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="DensityRateShipment">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="DensityRateShipmentRequest">
+        <wsdlsoap:body use="literal" />
+        <wsdlsoap:header message="tns:DensityRateShipmentRequestHeaders" part="AuthenticationToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DensityRateShipmentResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="DataModuleException">
+        <wsdlsoap:fault use="literal" name="DataModuleException" namespace="" />
+      </wsdl:fault>
+      <wsdl:fault name="RateWareWebServiceException">
+        <wsdlsoap:fault use="literal" name="RateWareWebServiceException" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AvailableTariffs">
+      <wsdlsoap:operation soapAction="urn:AvailableTariffs" />
+      <wsdl:input name="AvailableTariffsRequest">
+        <wsdlsoap:body use="literal" />
+        <wsdlsoap:header message="tns:AvailableTariffsRequestHeaders" part="AuthenticationToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output name="AvailableTariffsResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="DataModuleException">
+        <wsdlsoap:fault use="literal" name="DataModuleException" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="LTLRateShipment">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="LTLRateShipmentRequest">
+        <wsdlsoap:body use="literal" />
+        <wsdlsoap:header message="tns:LTLRateShipmentRequestHeaders" part="AuthenticationToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output name="LTLRateShipmentResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="DataModuleException">
+        <wsdlsoap:fault use="literal" name="DataModuleException" namespace="" />
+      </wsdl:fault>
+      <wsdl:fault name="RateWareWebServiceException">
+        <wsdlsoap:fault use="literal" name="RateWareWebServiceException" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="DensityRateShipmentMultipleOpt">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="DensityRateShipmentMultipleOptRequest">
+        <wsdlsoap:body use="literal" />
+        <wsdlsoap:header message="tns:DensityRateShipmentMultipleOptRequestHeaders" part="AuthenticationToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output name="DensityRateShipmentMultipleOptResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="DataModuleException">
+        <wsdlsoap:fault use="literal" name="DataModuleException" namespace="" />
+      </wsdl:fault>
+      <wsdl:fault name="RateWareWebServiceException">
+        <wsdlsoap:fault use="literal" name="RateWareWebServiceException" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ErrorCodesLookup">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="ErrorCodesLookupRequest">
+        <wsdlsoap:body use="literal" />
+        <wsdlsoap:header message="tns:ErrorCodesLookupRequestHeaders" part="AuthenticationToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ErrorCodesLookupResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="RateWareWebServiceException">
+        <wsdlsoap:fault use="literal" name="RateWareWebServiceException" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="LTLRateShipmentMultiple">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="LTLRateShipmentMultipleRequest">
+        <wsdlsoap:body use="literal" />
+        <wsdlsoap:header message="tns:LTLRateShipmentMultipleRequestHeaders" part="AuthenticationToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output name="LTLRateShipmentMultipleResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="DataModuleException">
+        <wsdlsoap:fault use="literal" name="DataModuleException" namespace="" />
+      </wsdl:fault>
+      <wsdl:fault name="RateWareWebServiceException">
+        <wsdlsoap:fault use="literal" name="RateWareWebServiceException" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="LTLRateShipmentSimple">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="LTLRateShipmentSimpleRequest">
+        <wsdlsoap:body use="literal" />
+        <wsdlsoap:header message="tns:LTLRateShipmentSimpleRequestHeaders" part="AuthenticationToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output name="LTLRateShipmentSimpleResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="DataModuleException">
+        <wsdlsoap:fault use="literal" name="DataModuleException" namespace="" />
+      </wsdl:fault>
+      <wsdl:fault name="RateWareWebServiceException">
+        <wsdlsoap:fault use="literal" name="RateWareWebServiceException" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ErrorCodeLookup">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="ErrorCodeLookupRequest">
+        <wsdlsoap:body use="literal" />
+        <wsdlsoap:header message="tns:ErrorCodeLookupRequestHeaders" part="AuthenticationToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ErrorCodeLookupResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="RateWareWebServiceException">
+        <wsdlsoap:fault use="literal" name="RateWareWebServiceException" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="LTLPointList">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="LTLPointListRequest">
+        <wsdlsoap:body use="literal" />
+        <wsdlsoap:header message="tns:LTLPointListRequestHeaders" part="AuthenticationToken" use="literal" />
+      </wsdl:input>
+      <wsdl:output name="LTLPointListResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="DataModuleException">
+        <wsdlsoap:fault use="literal" name="DataModuleException" namespace="" />
+      </wsdl:fault>
+      <wsdl:fault name="RateWareWebServiceException">
+        <wsdlsoap:fault use="literal" name="RateWareWebServiceException" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="RateWareXL">
+    <wsdl:port name="RateWareXLHttpPort" binding="tns:RateWareXLHttpBinding">
+      <wsdlsoap:address location="http://applications.smc3.com/AdminManager/services/RateWareXL" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

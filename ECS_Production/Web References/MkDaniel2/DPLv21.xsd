@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="https://www.mkdenial.com/types" elementFormDefault="qualified" targetNamespace="https://www.mkdenial.com/types" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="DPLv2Credentials">
+    <xs:sequence>
+      <xs:element name="Password" nillable="true" type="xs:string" />
+      <xs:element name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DPLv2Credentials" nillable="true" type="tns:DPLv2Credentials" />
+  <xs:complexType name="DPLv2Entry">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="City" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Code" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Country" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DelistDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="EndDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IDNUM" type="xs:int" />
+      <xs:element minOccurs="0" name="LastUpdate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Notes" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Source" type="tns:DPLv2ListSource" />
+      <xs:element minOccurs="0" name="StartDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="State" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Street" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Url" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DPLv2Entry" nillable="true" type="tns:DPLv2Entry" />
+  <xs:simpleType name="DPLv2ListSource">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="DeniedPartyList" />
+      <xs:enumeration value="GreyList" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DPLv2ListSource" nillable="true" type="tns:DPLv2ListSource" />
+  <xs:complexType name="Search">
+    <xs:sequence>
+      <xs:element name="AlwaysIncludeUnknownCountry" type="xs:boolean" />
+      <xs:element name="Connect" type="tns:ConnectType" />
+      <xs:element name="ExcludeCommonWords" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Groups" nillable="true" type="tns:ArrayOfGroup" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Search" nillable="true" type="tns:Search" />
+  <xs:simpleType name="ConnectType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="and" />
+      <xs:enumeration value="or" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ConnectType" nillable="true" type="tns:ConnectType" />
+  <xs:complexType name="ArrayOfGroup">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Group" nillable="true" type="tns:Group" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfGroup" nillable="true" type="tns:ArrayOfGroup" />
+  <xs:complexType name="Group">
+    <xs:sequence>
+      <xs:element name="Connect" type="tns:ConnectType" />
+      <xs:element minOccurs="0" name="Matches" nillable="true" type="tns:ArrayOfMatch" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Group" nillable="true" type="tns:Group" />
+  <xs:complexType name="ArrayOfMatch">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Match" nillable="true" type="tns:Match" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMatch" nillable="true" type="tns:ArrayOfMatch" />
+  <xs:complexType name="Match">
+    <xs:sequence>
+      <xs:element name="Field" type="tns:FieldType" />
+      <xs:element name="Keyword" nillable="true" type="xs:string" />
+      <xs:element name="Level" type="xs:int" />
+      <xs:element name="Scope" type="tns:MatchScope" />
+      <xs:element name="Type" type="tns:MatchType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Match" nillable="true" type="tns:Match" />
+  <xs:simpleType name="FieldType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Name" />
+      <xs:enumeration value="Street" />
+      <xs:enumeration value="City" />
+      <xs:enumeration value="State" />
+      <xs:enumeration value="Country" />
+      <xs:enumeration value="Code" />
+      <xs:enumeration value="Notes" />
+      <xs:enumeration value="IDNUM" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="FieldType" nillable="true" type="tns:FieldType" />
+  <xs:simpleType name="MatchScope">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Phrase" />
+      <xs:enumeration value="Word" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="MatchScope" nillable="true" type="tns:MatchScope" />
+  <xs:simpleType name="MatchType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Is" />
+      <xs:enumeration value="Contains" />
+      <xs:enumeration value="IsSimilarTo" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="MatchType" nillable="true" type="tns:MatchType" />
+  <xs:complexType name="DPLv2Report">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Hits" nillable="true" type="tns:ArrayOfDPLv2Entry" />
+      <xs:element name="ReportDateTimeUTC" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DPLv2Report" nillable="true" type="tns:DPLv2Report" />
+  <xs:complexType name="ArrayOfDPLv2Entry">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DPLv2Entry" nillable="true" type="tns:DPLv2Entry" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDPLv2Entry" nillable="true" type="tns:ArrayOfDPLv2Entry" />
+  <xs:simpleType name="GroupFilterType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="RestrictToCodesBySourceCountry" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="GroupFilterType" nillable="true" type="tns:GroupFilterType" />
+</xs:schema>

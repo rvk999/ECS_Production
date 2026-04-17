@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DiscoveryClientResultsFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Results>
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="https://www.mkdenial.com/DPLv2.svc?xsd=xsd0" filename="DPLv2.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.ContractReference" url="file:///C:/Documents and Settings/p.gopikrishna/Desktop/wsdl-files-mkdaneil/DPLv2.wsdl" filename="DPLv2.wsdl" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="https://www.mkdenial.com/DPLv2.svc?xsd=xsd4" filename="DPLv20.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="https://www.mkdenial.com/DPLv2.svc?xsd=xsd1" filename="DPLv21.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="https://www.mkdenial.com/DPLv2.svc?xsd=xsd2" filename="DPLv22.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.ContractReference" url="https://www.mkdenial.com/DPLv2.svc?wsdl=wsdl0" filename="DPLv20.wsdl" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.ContractReference" url="https://www.mkdenial.com/DPLv2.svc?wsdl=wsdl1" filename="DPLv21.wsdl" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="https://www.mkdenial.com/DPLv2.svc?xsd=xsd3" filename="DPLv23.xsd" />
+  </Results>
+</DiscoveryClientResultsFile>

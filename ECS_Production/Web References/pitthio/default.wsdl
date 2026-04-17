@@ -1,0 +1,699 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://www.pittohio.com/ground/sse" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://www.pittohio.com/ground/sse" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://www.pittohio.com/ground/sse">
+      <s:element name="GetVersion">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetVersionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetVersionResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OpenTransaction">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AccountNum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AccountKey" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OpenTransactionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OpenTransactionResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CloseTransaction">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TransactionID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="UseDocLabel" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CloseTransactionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CloseTransactionResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitPackage">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TransactionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="OrderNum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PickupDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipFromName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipFromAddress1" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipFromAddress2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipFromAddress3" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipFromCity" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipFromState" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipFromZip" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipFromContact" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipFromPhone" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipFromEmail" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipToName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipToAddress1" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipToAddress2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipToAddress3" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipToCity" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipToState" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipToZip" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipToContact" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipToPhone" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipToEmail" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Reference1" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Reference2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Reference3" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Reference4" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Reference5" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="PackageWeight" type="s:decimal" />
+            <s:element minOccurs="1" maxOccurs="1" name="PackageNumber" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="PackageCount" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="DimWidth" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="DimLength" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="DimHeight" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="CODFlag" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="CODAmount" type="s:decimal" />
+            <s:element minOccurs="1" maxOccurs="1" name="CODType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="DeclaredValue" type="s:decimal" />
+            <s:element minOccurs="1" maxOccurs="1" name="Handling" type="s:decimal" />
+            <s:element minOccurs="1" maxOccurs="1" name="SignatureType" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="HazardousCode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="EmailConfirmation" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="UseDocLabel" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitPackageResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SubmitPackageResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="VoidPackage">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TransactionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TrackingNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="VoidPackageResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="VoidPackageResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RateShipment">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TransactionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AccountNum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AccountKey" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipToAddress1" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipToZip" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Weight" type="s:decimal" />
+            <s:element minOccurs="1" maxOccurs="1" name="PackageCount" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="IsWeightTotal" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="DimWidth" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="DimLength" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="DimHeight" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="CODFlag" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="CODAmount" type="s:decimal" />
+            <s:element minOccurs="1" maxOccurs="1" name="CODType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="DeclaredValue" type="s:decimal" />
+            <s:element minOccurs="1" maxOccurs="1" name="Handling" type="s:decimal" />
+            <s:element minOccurs="1" maxOccurs="1" name="SignatureType" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="HazardousCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RateShipmentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RateShipmentResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="string" nillable="true" type="s:string" />
+      <s:element name="int" type="s:int" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetVersionSoapIn">
+    <wsdl:part name="parameters" element="tns:GetVersion" />
+  </wsdl:message>
+  <wsdl:message name="GetVersionSoapOut">
+    <wsdl:part name="parameters" element="tns:GetVersionResponse" />
+  </wsdl:message>
+  <wsdl:message name="OpenTransactionSoapIn">
+    <wsdl:part name="parameters" element="tns:OpenTransaction" />
+  </wsdl:message>
+  <wsdl:message name="OpenTransactionSoapOut">
+    <wsdl:part name="parameters" element="tns:OpenTransactionResponse" />
+  </wsdl:message>
+  <wsdl:message name="CloseTransactionSoapIn">
+    <wsdl:part name="parameters" element="tns:CloseTransaction" />
+  </wsdl:message>
+  <wsdl:message name="CloseTransactionSoapOut">
+    <wsdl:part name="parameters" element="tns:CloseTransactionResponse" />
+  </wsdl:message>
+  <wsdl:message name="SubmitPackageSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitPackage" />
+  </wsdl:message>
+  <wsdl:message name="SubmitPackageSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitPackageResponse" />
+  </wsdl:message>
+  <wsdl:message name="VoidPackageSoapIn">
+    <wsdl:part name="parameters" element="tns:VoidPackage" />
+  </wsdl:message>
+  <wsdl:message name="VoidPackageSoapOut">
+    <wsdl:part name="parameters" element="tns:VoidPackageResponse" />
+  </wsdl:message>
+  <wsdl:message name="RateShipmentSoapIn">
+    <wsdl:part name="parameters" element="tns:RateShipment" />
+  </wsdl:message>
+  <wsdl:message name="RateShipmentSoapOut">
+    <wsdl:part name="parameters" element="tns:RateShipmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetVersionHttpGetIn" />
+  <wsdl:message name="GetVersionHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="OpenTransactionHttpGetIn">
+    <wsdl:part name="AccountNum" type="s:string" />
+    <wsdl:part name="AccountKey" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OpenTransactionHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="CloseTransactionHttpGetIn">
+    <wsdl:part name="TransactionID" type="s:string" />
+    <wsdl:part name="UseDocLabel" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CloseTransactionHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="SubmitPackageHttpGetIn">
+    <wsdl:part name="TransactionID" type="s:string" />
+    <wsdl:part name="OrderNum" type="s:string" />
+    <wsdl:part name="PickupDate" type="s:string" />
+    <wsdl:part name="ShipFromName" type="s:string" />
+    <wsdl:part name="ShipFromAddress1" type="s:string" />
+    <wsdl:part name="ShipFromAddress2" type="s:string" />
+    <wsdl:part name="ShipFromAddress3" type="s:string" />
+    <wsdl:part name="ShipFromCity" type="s:string" />
+    <wsdl:part name="ShipFromState" type="s:string" />
+    <wsdl:part name="ShipFromZip" type="s:string" />
+    <wsdl:part name="ShipFromContact" type="s:string" />
+    <wsdl:part name="ShipFromPhone" type="s:string" />
+    <wsdl:part name="ShipFromEmail" type="s:string" />
+    <wsdl:part name="ShipToName" type="s:string" />
+    <wsdl:part name="ShipToAddress1" type="s:string" />
+    <wsdl:part name="ShipToAddress2" type="s:string" />
+    <wsdl:part name="ShipToAddress3" type="s:string" />
+    <wsdl:part name="ShipToCity" type="s:string" />
+    <wsdl:part name="ShipToState" type="s:string" />
+    <wsdl:part name="ShipToZip" type="s:string" />
+    <wsdl:part name="ShipToContact" type="s:string" />
+    <wsdl:part name="ShipToPhone" type="s:string" />
+    <wsdl:part name="ShipToEmail" type="s:string" />
+    <wsdl:part name="Reference1" type="s:string" />
+    <wsdl:part name="Reference2" type="s:string" />
+    <wsdl:part name="Reference3" type="s:string" />
+    <wsdl:part name="Reference4" type="s:string" />
+    <wsdl:part name="Reference5" type="s:string" />
+    <wsdl:part name="PackageWeight" type="s:string" />
+    <wsdl:part name="PackageNumber" type="s:string" />
+    <wsdl:part name="PackageCount" type="s:string" />
+    <wsdl:part name="DimWidth" type="s:string" />
+    <wsdl:part name="DimLength" type="s:string" />
+    <wsdl:part name="DimHeight" type="s:string" />
+    <wsdl:part name="CODFlag" type="s:string" />
+    <wsdl:part name="CODAmount" type="s:string" />
+    <wsdl:part name="CODType" type="s:string" />
+    <wsdl:part name="DeclaredValue" type="s:string" />
+    <wsdl:part name="Handling" type="s:string" />
+    <wsdl:part name="SignatureType" type="s:string" />
+    <wsdl:part name="HazardousCode" type="s:string" />
+    <wsdl:part name="EmailConfirmation" type="s:string" />
+    <wsdl:part name="UseDocLabel" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SubmitPackageHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="VoidPackageHttpGetIn">
+    <wsdl:part name="TransactionID" type="s:string" />
+    <wsdl:part name="TrackingNumber" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="VoidPackageHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="RateShipmentHttpGetIn">
+    <wsdl:part name="TransactionID" type="s:string" />
+    <wsdl:part name="AccountNum" type="s:string" />
+    <wsdl:part name="AccountKey" type="s:string" />
+    <wsdl:part name="ShipToAddress1" type="s:string" />
+    <wsdl:part name="ShipToZip" type="s:string" />
+    <wsdl:part name="Weight" type="s:string" />
+    <wsdl:part name="PackageCount" type="s:string" />
+    <wsdl:part name="IsWeightTotal" type="s:string" />
+    <wsdl:part name="DimWidth" type="s:string" />
+    <wsdl:part name="DimLength" type="s:string" />
+    <wsdl:part name="DimHeight" type="s:string" />
+    <wsdl:part name="CODFlag" type="s:string" />
+    <wsdl:part name="CODAmount" type="s:string" />
+    <wsdl:part name="CODType" type="s:string" />
+    <wsdl:part name="DeclaredValue" type="s:string" />
+    <wsdl:part name="Handling" type="s:string" />
+    <wsdl:part name="SignatureType" type="s:string" />
+    <wsdl:part name="HazardousCode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="RateShipmentHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="GetVersionHttpPostIn" />
+  <wsdl:message name="GetVersionHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="OpenTransactionHttpPostIn">
+    <wsdl:part name="AccountNum" type="s:string" />
+    <wsdl:part name="AccountKey" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OpenTransactionHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="CloseTransactionHttpPostIn">
+    <wsdl:part name="TransactionID" type="s:string" />
+    <wsdl:part name="UseDocLabel" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CloseTransactionHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="SubmitPackageHttpPostIn">
+    <wsdl:part name="TransactionID" type="s:string" />
+    <wsdl:part name="OrderNum" type="s:string" />
+    <wsdl:part name="PickupDate" type="s:string" />
+    <wsdl:part name="ShipFromName" type="s:string" />
+    <wsdl:part name="ShipFromAddress1" type="s:string" />
+    <wsdl:part name="ShipFromAddress2" type="s:string" />
+    <wsdl:part name="ShipFromAddress3" type="s:string" />
+    <wsdl:part name="ShipFromCity" type="s:string" />
+    <wsdl:part name="ShipFromState" type="s:string" />
+    <wsdl:part name="ShipFromZip" type="s:string" />
+    <wsdl:part name="ShipFromContact" type="s:string" />
+    <wsdl:part name="ShipFromPhone" type="s:string" />
+    <wsdl:part name="ShipFromEmail" type="s:string" />
+    <wsdl:part name="ShipToName" type="s:string" />
+    <wsdl:part name="ShipToAddress1" type="s:string" />
+    <wsdl:part name="ShipToAddress2" type="s:string" />
+    <wsdl:part name="ShipToAddress3" type="s:string" />
+    <wsdl:part name="ShipToCity" type="s:string" />
+    <wsdl:part name="ShipToState" type="s:string" />
+    <wsdl:part name="ShipToZip" type="s:string" />
+    <wsdl:part name="ShipToContact" type="s:string" />
+    <wsdl:part name="ShipToPhone" type="s:string" />
+    <wsdl:part name="ShipToEmail" type="s:string" />
+    <wsdl:part name="Reference1" type="s:string" />
+    <wsdl:part name="Reference2" type="s:string" />
+    <wsdl:part name="Reference3" type="s:string" />
+    <wsdl:part name="Reference4" type="s:string" />
+    <wsdl:part name="Reference5" type="s:string" />
+    <wsdl:part name="PackageWeight" type="s:string" />
+    <wsdl:part name="PackageNumber" type="s:string" />
+    <wsdl:part name="PackageCount" type="s:string" />
+    <wsdl:part name="DimWidth" type="s:string" />
+    <wsdl:part name="DimLength" type="s:string" />
+    <wsdl:part name="DimHeight" type="s:string" />
+    <wsdl:part name="CODFlag" type="s:string" />
+    <wsdl:part name="CODAmount" type="s:string" />
+    <wsdl:part name="CODType" type="s:string" />
+    <wsdl:part name="DeclaredValue" type="s:string" />
+    <wsdl:part name="Handling" type="s:string" />
+    <wsdl:part name="SignatureType" type="s:string" />
+    <wsdl:part name="HazardousCode" type="s:string" />
+    <wsdl:part name="EmailConfirmation" type="s:string" />
+    <wsdl:part name="UseDocLabel" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SubmitPackageHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="VoidPackageHttpPostIn">
+    <wsdl:part name="TransactionID" type="s:string" />
+    <wsdl:part name="TrackingNumber" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="VoidPackageHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="RateShipmentHttpPostIn">
+    <wsdl:part name="TransactionID" type="s:string" />
+    <wsdl:part name="AccountNum" type="s:string" />
+    <wsdl:part name="AccountKey" type="s:string" />
+    <wsdl:part name="ShipToAddress1" type="s:string" />
+    <wsdl:part name="ShipToZip" type="s:string" />
+    <wsdl:part name="Weight" type="s:string" />
+    <wsdl:part name="PackageCount" type="s:string" />
+    <wsdl:part name="IsWeightTotal" type="s:string" />
+    <wsdl:part name="DimWidth" type="s:string" />
+    <wsdl:part name="DimLength" type="s:string" />
+    <wsdl:part name="DimHeight" type="s:string" />
+    <wsdl:part name="CODFlag" type="s:string" />
+    <wsdl:part name="CODAmount" type="s:string" />
+    <wsdl:part name="CODType" type="s:string" />
+    <wsdl:part name="DeclaredValue" type="s:string" />
+    <wsdl:part name="Handling" type="s:string" />
+    <wsdl:part name="SignatureType" type="s:string" />
+    <wsdl:part name="HazardousCode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="RateShipmentHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:portType name="PaceJetSoap">
+    <wsdl:operation name="GetVersion">
+      <wsdl:input message="tns:GetVersionSoapIn" />
+      <wsdl:output message="tns:GetVersionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OpenTransaction">
+      <wsdl:input message="tns:OpenTransactionSoapIn" />
+      <wsdl:output message="tns:OpenTransactionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CloseTransaction">
+      <wsdl:input message="tns:CloseTransactionSoapIn" />
+      <wsdl:output message="tns:CloseTransactionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitPackage">
+      <wsdl:input message="tns:SubmitPackageSoapIn" />
+      <wsdl:output message="tns:SubmitPackageSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="VoidPackage">
+      <wsdl:input message="tns:VoidPackageSoapIn" />
+      <wsdl:output message="tns:VoidPackageSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RateShipment">
+      <wsdl:input message="tns:RateShipmentSoapIn" />
+      <wsdl:output message="tns:RateShipmentSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="PaceJetHttpGet">
+    <wsdl:operation name="GetVersion">
+      <wsdl:input message="tns:GetVersionHttpGetIn" />
+      <wsdl:output message="tns:GetVersionHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OpenTransaction">
+      <wsdl:input message="tns:OpenTransactionHttpGetIn" />
+      <wsdl:output message="tns:OpenTransactionHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CloseTransaction">
+      <wsdl:input message="tns:CloseTransactionHttpGetIn" />
+      <wsdl:output message="tns:CloseTransactionHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitPackage">
+      <wsdl:input message="tns:SubmitPackageHttpGetIn" />
+      <wsdl:output message="tns:SubmitPackageHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="VoidPackage">
+      <wsdl:input message="tns:VoidPackageHttpGetIn" />
+      <wsdl:output message="tns:VoidPackageHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RateShipment">
+      <wsdl:input message="tns:RateShipmentHttpGetIn" />
+      <wsdl:output message="tns:RateShipmentHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="PaceJetHttpPost">
+    <wsdl:operation name="GetVersion">
+      <wsdl:input message="tns:GetVersionHttpPostIn" />
+      <wsdl:output message="tns:GetVersionHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OpenTransaction">
+      <wsdl:input message="tns:OpenTransactionHttpPostIn" />
+      <wsdl:output message="tns:OpenTransactionHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CloseTransaction">
+      <wsdl:input message="tns:CloseTransactionHttpPostIn" />
+      <wsdl:output message="tns:CloseTransactionHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SubmitPackage">
+      <wsdl:input message="tns:SubmitPackageHttpPostIn" />
+      <wsdl:output message="tns:SubmitPackageHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="VoidPackage">
+      <wsdl:input message="tns:VoidPackageHttpPostIn" />
+      <wsdl:output message="tns:VoidPackageHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RateShipment">
+      <wsdl:input message="tns:RateShipmentHttpPostIn" />
+      <wsdl:output message="tns:RateShipmentHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="PaceJetSoap" type="tns:PaceJetSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetVersion">
+      <soap:operation soapAction="http://www.pittohio.com/ground/sse/GetVersion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OpenTransaction">
+      <soap:operation soapAction="http://www.pittohio.com/ground/sse/OpenTransaction" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CloseTransaction">
+      <soap:operation soapAction="http://www.pittohio.com/ground/sse/CloseTransaction" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitPackage">
+      <soap:operation soapAction="http://www.pittohio.com/ground/sse/SubmitPackage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VoidPackage">
+      <soap:operation soapAction="http://www.pittohio.com/ground/sse/VoidPackage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RateShipment">
+      <soap:operation soapAction="http://www.pittohio.com/ground/sse/RateShipment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="PaceJetSoap12" type="tns:PaceJetSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetVersion">
+      <soap12:operation soapAction="http://www.pittohio.com/ground/sse/GetVersion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OpenTransaction">
+      <soap12:operation soapAction="http://www.pittohio.com/ground/sse/OpenTransaction" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CloseTransaction">
+      <soap12:operation soapAction="http://www.pittohio.com/ground/sse/CloseTransaction" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitPackage">
+      <soap12:operation soapAction="http://www.pittohio.com/ground/sse/SubmitPackage" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VoidPackage">
+      <soap12:operation soapAction="http://www.pittohio.com/ground/sse/VoidPackage" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RateShipment">
+      <soap12:operation soapAction="http://www.pittohio.com/ground/sse/RateShipment" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="PaceJetHttpGet" type="tns:PaceJetHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="GetVersion">
+      <http:operation location="/GetVersion" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OpenTransaction">
+      <http:operation location="/OpenTransaction" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CloseTransaction">
+      <http:operation location="/CloseTransaction" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitPackage">
+      <http:operation location="/SubmitPackage" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VoidPackage">
+      <http:operation location="/VoidPackage" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RateShipment">
+      <http:operation location="/RateShipment" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="PaceJetHttpPost" type="tns:PaceJetHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="GetVersion">
+      <http:operation location="/GetVersion" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OpenTransaction">
+      <http:operation location="/OpenTransaction" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CloseTransaction">
+      <http:operation location="/CloseTransaction" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitPackage">
+      <http:operation location="/SubmitPackage" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VoidPackage">
+      <http:operation location="/VoidPackage" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RateShipment">
+      <http:operation location="/RateShipment" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="PaceJet">
+    <wsdl:port name="PaceJetSoap" binding="tns:PaceJetSoap">
+      <soap:address location="http://www.pittohio.com/ground/sse/default.asmx" />
+    </wsdl:port>
+    <wsdl:port name="PaceJetSoap12" binding="tns:PaceJetSoap12">
+      <soap12:address location="http://www.pittohio.com/ground/sse/default.asmx" />
+    </wsdl:port>
+    <wsdl:port name="PaceJetHttpGet" binding="tns:PaceJetHttpGet">
+      <http:address location="http://www.pittohio.com/ground/sse/default.asmx" />
+    </wsdl:port>
+    <wsdl:port name="PaceJetHttpPost" binding="tns:PaceJetHttpPost">
+      <http:address location="http://www.pittohio.com/ground/sse/default.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

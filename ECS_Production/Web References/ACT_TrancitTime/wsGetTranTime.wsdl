@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:tns="http://tempuri.org/wsGetTranTime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="wsGetTranTime" targetNamespace="http://tempuri.org/wsGetTranTime/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/wsGetTranTime/">
+      <xsd:element name="GetTranTimeResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="OriginCity" type="xsd:string" />
+            <xsd:element name="OriginState" type="xsd:string" />
+            <xsd:element name="OriginZip" type="xsd:string" />
+            <xsd:element name="OriginCountry" type="xsd:string" />
+            <xsd:element name="DestinationCity" type="xsd:string" />
+            <xsd:element name="DestinationState" type="xsd:string" />
+            <xsd:element name="DestinationZip" type="xsd:string" />
+            <xsd:element name="DestinationCountry" type="xsd:string" />
+            <xsd:element name="DeliveryDate" type="xsd:string" />
+            <xsd:element name="TotalTransit" type="xsd:string" />
+            <xsd:element name="OriginTerminal" type="xsd:string" />
+            <xsd:element name="DestinTerminal" type="xsd:string" />
+            <xsd:element name="OriginTerminalName" type="xsd:string" />
+            <xsd:element name="DestinTerminalName" type="xsd:string" />
+            <xsd:element name="OriginTerminalAltState" type="xsd:string" />
+            <xsd:element name="DestinTerminalAltState" type="xsd:string" />
+            <xsd:element name="OriginSCAC" type="xsd:string" />
+            <xsd:element name="OriginCarrier" type="xsd:string" />
+            <xsd:element name="DestinSCAC" type="xsd:string" />
+            <xsd:element name="DestinCarrier" type="xsd:string" />
+            <xsd:element name="ShipDate" type="xsd:string" />
+            <xsd:element name="msgid" type="xsd:string" />
+            <xsd:element name="message" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetTranTimeRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="TokenID" type="xsd:string" />
+            <xsd:element name="OriginCity" type="xsd:string" />
+            <xsd:element name="OriginState" type="xsd:string" />
+            <xsd:element name="OriginZip" type="xsd:string" />
+            <xsd:element name="OriginCountry" type="xsd:string" />
+            <xsd:element name="DestinationCity" type="xsd:string" />
+            <xsd:element name="DestinationState" type="xsd:string" />
+            <xsd:element name="DestinationZip" type="xsd:string" />
+            <xsd:element name="DestinationCountry" type="xsd:string" />
+            <xsd:element name="ShipDate" type="xsd:string" />
+            <xsd:element name="Customer" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="AAACooperException">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="errorcode" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="message" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="severity" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="GetTranTimeResponse">
+    <wsdl:part name="GetTranTimeResponse" element="tns:GetTranTimeResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTranTimeRequest">
+    <wsdl:part name="GetTranTimeRequest" element="tns:GetTranTimeRequest" />
+  </wsdl:message>
+  <wsdl:portType name="wsGetTranTime">
+    <wsdl:operation name="wsGetTranTime">
+      <wsdl:input message="tns:GetTranTimeRequest" />
+      <wsdl:output message="tns:GetTranTimeResponse" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="wsGetTranTimeSOAP" type="tns:wsGetTranTime">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="wsGetTranTime">
+      <soap:operation soapAction="http://tempuri.org/wsGetTranTime/NewOperation" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="wsGetTranTime">
+    <wsdl:port name="wsGetTranTimeSOAP" binding="tns:wsGetTranTimeSOAP">
+      <soap:address location="http://wsportal.aaacooper.com:8188/wsportal20/wsTranTime" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

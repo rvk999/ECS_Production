@@ -1,0 +1,2162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://dayrossgroup.com/web/public/webservices/shipmentServices" xmlns:s1="http://dayrossgroup.com/WebServices/Framework/ImageService" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:s2="http://www.dayrossgroup.com/web/common/webServices/OnlineShipping" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="http://dayrossgroup.com/web/public/webservices/shipmentServices" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://dayrossgroup.com/web/public/webservices/shipmentServices">
+      <s:import namespace="http://dayrossgroup.com/WebServices/Framework/ImageService" />
+      <s:import namespace="http://www.dayrossgroup.com/web/common/webServices/OnlineShipping" />
+      <s:element name="StartSession">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="divisionCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StartSessionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="StartSessionResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CloseSession">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionToken" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CloseSessionResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetShipmentStatusEx">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="divisionCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="probillNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="language" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="includeImages" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetShipmentStatusExResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetShipmentStatusExResult" type="tns:ShipmentStatus" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ShipmentStatus">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DataMapping">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="ProbillNumber" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="DeliveryDate" nillable="true" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="Consignee" type="tns:ShipmentAddress" />
+              <s:element minOccurs="1" maxOccurs="1" name="DeliveryDateType" type="tns:DeliveryDateType" />
+              <s:element minOccurs="0" maxOccurs="1" name="Shipper" type="tns:ShipmentAddress" />
+              <s:element minOccurs="1" maxOccurs="1" name="PickupDate" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="ReceivedBy" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="History" type="tns:ArrayOfShipmentHistory" />
+              <s:element minOccurs="1" maxOccurs="1" name="Status" type="tns:DeliveryStatus" />
+              <s:element minOccurs="0" maxOccurs="1" name="Images" type="s:base64Binary" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="DataMapping" abstract="true" />
+      <s:complexType name="ShipmentHistory">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DataMapping">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="EventDate" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="Location" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ShipmentAddress">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DataMapping">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Address1" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Address2" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="City" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Country" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="PostalCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Province" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="CompanyName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="EmailAddress" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="PhoneNumber" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:simpleType name="DeliveryDateType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="Estimated" />
+          <s:enumeration value="Appointment" />
+          <s:enumeration value="Actual" />
+          <s:enumeration value="Tendered" />
+          <s:enumeration value="Refused" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="ArrayOfShipmentHistory">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ShipmentHistory" nillable="true" type="tns:ShipmentHistory" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="DeliveryStatus">
+        <s:restriction base="s:string">
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="InTransit" />
+          <s:enumeration value="NoPOD" />
+          <s:enumeration value="Delivered" />
+          <s:enumeration value="Refused" />
+          <s:enumeration value="PickedUpNoFreight" />
+          <s:enumeration value="Cancelled" />
+          <s:enumeration value="PickedUpAnotherProbill" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetShipmentStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionToken" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="probillNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="language" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="includeImages" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetShipmentStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetShipmentStatusResult" type="tns:ShipmentStatus" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAvailableImages">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionToken" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="probillNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAvailableImagesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAvailableImagesResult" type="tns:ArrayOfImageIndexEntry" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfImageIndexEntry">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ImageIndexEntry" nillable="true" type="tns:ImageIndexEntry" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ImageIndexEntry">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DataMapping">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Probill" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ImageType" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="DocumentId" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="FolderId" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="PageCount" type="s:int" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="GetPODImages">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="division" type="s1:Division" />
+            <s:element minOccurs="0" maxOccurs="1" name="EmailAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="probillNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="language" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPODImagesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPODImagesResult" type="tns:ArrayOfPodImage" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfPodImage">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="PodImage" nillable="true" type="tns:PodImage" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="PodImage">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ImageType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Image" type="s:base64Binary" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProbillNumber" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetImagePdf">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionToken" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="probillNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="imageType" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="documentId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="folderId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="language" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetImagePdfResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetImagePdfResult" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetImagePdfEx">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="divisionCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="probillNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="imageType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="language" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetImagePdfExResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetImagePdfExResult" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetShipment">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="division" type="s2:Division" />
+            <s:element minOccurs="0" maxOccurs="1" name="emailAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="shipmentNumber" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="criteria" type="s2:ShipmentInquirySearchType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetShipmentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetShipmentResult" type="tns:ArrayOfShipmentStatus" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfShipmentStatus">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ShipmentStatus" nillable="true" type="s2:ShipmentStatus" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetRate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="division" type="s2:Division" />
+            <s:element minOccurs="0" maxOccurs="1" name="emailAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="shipment" type="tns:Shipment" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="Shipment">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DataMapping">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="ShipperAddress" type="tns:ShipmentAddress" />
+              <s:element minOccurs="0" maxOccurs="1" name="ConsigneeAddress" type="tns:ShipmentAddress" />
+              <s:element minOccurs="0" maxOccurs="1" name="BillToAccount" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Items" type="tns:ArrayOfShipmentItem" />
+              <s:element minOccurs="0" maxOccurs="1" name="ServiceLevel" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="SpecialServices" type="tns:ArrayOfShipmentSpecialService" />
+              <s:element minOccurs="1" maxOccurs="1" name="ShipmentType" type="tns:ShipmentType" />
+              <s:element minOccurs="0" maxOccurs="1" name="ReadyTime" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ClosingTime" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="PaymentType" type="tns:PaymentType" />
+              <s:element minOccurs="0" maxOccurs="1" name="ProbillNumber" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ShipmentStatus" type="tns:OrderStatus" />
+              <s:element minOccurs="1" maxOccurs="1" name="MeasurementSystem" type="tns:MeasurementSystem" />
+              <s:element minOccurs="0" maxOccurs="1" name="Charges" type="tns:ArrayOfShipmentCharge" />
+              <s:element minOccurs="1" maxOccurs="1" name="ExpiryDate" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="Division" type="tns:Division" />
+              <s:element minOccurs="0" maxOccurs="1" name="SpecialInstructions" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ReferenceNumbers" type="tns:ArrayOfString" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfShipmentItem">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ShipmentItem" nillable="true" type="tns:ShipmentItem" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ShipmentItem">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DataMapping">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Height" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Length" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="LengthUnit" type="tns:LengthUnit" />
+              <s:element minOccurs="1" maxOccurs="1" name="Pieces" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Weight" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="WeightUnit" type="tns:WeightUnit" />
+              <s:element minOccurs="1" maxOccurs="1" name="Width" type="s:int" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:simpleType name="LengthUnit">
+        <s:restriction base="s:string">
+          <s:enumeration value="Inches" />
+          <s:enumeration value="Feet" />
+          <s:enumeration value="Centimeters" />
+          <s:enumeration value="Meters" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="WeightUnit">
+        <s:restriction base="s:string">
+          <s:enumeration value="Pounds" />
+          <s:enumeration value="Kilograms" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="ArrayOfShipmentSpecialService">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ShipmentSpecialService" nillable="true" type="tns:ShipmentSpecialService" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ShipmentSpecialService">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DataMapping">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Code" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="AccessorialValue" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:simpleType name="ShipmentType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Regular" />
+          <s:enumeration value="Return" />
+          <s:enumeration value="ThirdParty" />
+          <s:enumeration value="Exchange" />
+          <s:enumeration value="Quote" />
+          <s:enumeration value="CapacityPRO" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="PaymentType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="Prepaid" />
+          <s:enumeration value="CashPrepaid" />
+          <s:enumeration value="Collect" />
+          <s:enumeration value="CashCollect" />
+          <s:enumeration value="ThirdParty" />
+          <s:enumeration value="CreditCard" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="OrderStatus">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="StatusCode" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="InternalStatus" type="s:boolean" />
+              <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="OrderEntryState" type="tns:OrderEntryState" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="DataEntity" abstract="true">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DataMapping">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Id" nillable="true" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="RowVersion" type="s:long" />
+              <s:element minOccurs="1" maxOccurs="1" name="DataActions" type="tns:DataActions" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:simpleType name="DataActions">
+        <s:list>
+          <s:simpleType>
+            <s:restriction base="s:string">
+              <s:enumeration value="Default" />
+              <s:enumeration value="Insert" />
+              <s:enumeration value="Associate" />
+              <s:enumeration value="Update" />
+              <s:enumeration value="Disassociate" />
+              <s:enumeration value="Delete" />
+              <s:enumeration value="InsertAndAssociate" />
+              <s:enumeration value="UpdateAndAssociate" />
+              <s:enumeration value="UpdateAndDisassociate" />
+              <s:enumeration value="DisassociateAndDelete" />
+            </s:restriction>
+          </s:simpleType>
+        </s:list>
+      </s:simpleType>
+      <s:complexType name="ShipmentCharge">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="IdentityValue" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ServiceLevelCode" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Sequence" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="ChargeCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Amount" type="s:decimal" />
+              <s:element minOccurs="1" maxOccurs="1" name="Currency" type="tns:Currency" />
+              <s:element minOccurs="1" maxOccurs="1" name="AlternateExchangeRate" type="s:decimal" />
+              <s:element minOccurs="1" maxOccurs="1" name="AlternateCurrency" type="tns:Currency" />
+              <s:element minOccurs="0" maxOccurs="1" name="Result" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="AdditionalInfo" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="ExpectedDeliveryDate" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="TransitTime" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="TotalAmount" type="s:decimal" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:simpleType name="Currency">
+        <s:restriction base="s:string">
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="CAD" />
+          <s:enumeration value="USD" />
+          <s:enumeration value="Mixed" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="OrderEntryState">
+        <s:restriction base="s:string">
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="Open" />
+          <s:enumeration value="ReadyForPickup" />
+          <s:enumeration value="PickupRequested" />
+          <s:enumeration value="PickedUp" />
+          <s:enumeration value="Canceled" />
+          <s:enumeration value="QuoteSubmitted" />
+          <s:enumeration value="QuoteAccepted" />
+          <s:enumeration value="QuoteShipped" />
+          <s:enumeration value="QuoteExpired" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="MeasurementSystem">
+        <s:restriction base="s:string">
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="MixedImperial" />
+          <s:enumeration value="Imperial" />
+          <s:enumeration value="Metric" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="ArrayOfShipmentCharge">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ShipmentCharge" nillable="true" type="tns:ShipmentCharge" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="Division">
+        <s:restriction base="s:string">
+          <s:enumeration value="Testing" />
+          <s:enumeration value="All" />
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="GeneralFreight" />
+          <s:enumeration value="Sameday" />
+          <s:enumeration value="Fastrax" />
+          <s:enumeration value="Intranet" />
+          <s:enumeration value="DayRossGroup" />
+          <s:enumeration value="DayRossDedicated" />
+          <s:enumeration value="Sable" />
+          <s:enumeration value="Ottaway" />
+          <s:enumeration value="BrokerRecruitment" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfShipmentServiceLevel">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ShipmentServiceLevel" nillable="true" type="s2:ShipmentServiceLevel" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetRateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRateResult" type="tns:ArrayOfShipmentServiceLevel" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateShipment">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="division" type="tns:Division" />
+            <s:element minOccurs="0" maxOccurs="1" name="emailAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="shipment" type="tns:Shipment" />
+            <s:element minOccurs="0" maxOccurs="1" name="language" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfServiceLevels">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ServiceLevels" nillable="true" type="tns:ServiceLevels" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ServiceLevels">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DataMapping">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Division" type="tns:Division" />
+              <s:element minOccurs="0" maxOccurs="1" name="ServiceLevelCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ShipmentCharges" type="tns:ArrayOfShipmentCharge" />
+              <s:element minOccurs="1" maxOccurs="1" name="ExpectedDeliveryDate" nillable="true" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="TotalAmount" type="s:decimal" />
+              <s:element minOccurs="0" maxOccurs="1" name="TransitTime" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="CreateShipmentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateShipmentResult" type="tns:ChargesAndLabels" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ChargesAndLabels">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:DataMapping">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Charges" type="tns:ArrayOfServiceLevels" />
+              <s:element minOccurs="0" maxOccurs="1" name="Labels" type="s:base64Binary" />
+              <s:element minOccurs="0" maxOccurs="1" name="Probill" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="GetRate2">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="division" type="tns:Division" />
+            <s:element minOccurs="0" maxOccurs="1" name="emailAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="shipment" type="tns:Shipment" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRate2Response">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRate2Result" type="tns:ArrayOfServiceLevels" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMovementHistory">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="division" type="s2:Division" />
+            <s:element minOccurs="0" maxOccurs="1" name="emailAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="shipmentNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfShipmentStatusHistory">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ShipmentStatusHistory" nillable="true" type="s2:ShipmentStatusHistory" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetMovementHistoryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetMovementHistoryResult" type="tns:ArrayOfShipmentStatusHistory" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetImagePDF2">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="division" type="s1:Division" />
+            <s:element minOccurs="0" maxOccurs="1" name="emailAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="probillNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="imageType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="language" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetImagePDF2Response">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetImagePDF2Result" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://dayrossgroup.com/WebServices/Framework/ImageService">
+      <s:simpleType name="Division">
+        <s:restriction base="s:string">
+          <s:enumeration value="Testing" />
+          <s:enumeration value="All" />
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="GeneralFreight" />
+          <s:enumeration value="Sameday" />
+          <s:enumeration value="Fastrax" />
+          <s:enumeration value="Intranet" />
+          <s:enumeration value="DayRossGroup" />
+          <s:enumeration value="DayRossDedicated" />
+          <s:enumeration value="Sable" />
+          <s:enumeration value="Ottaway" />
+          <s:enumeration value="BrokerRecruitment" />
+        </s:restriction>
+      </s:simpleType>
+    </s:schema>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://www.dayrossgroup.com/web/common/webServices/OnlineShipping">
+      <s:simpleType name="Division">
+        <s:restriction base="s:string">
+          <s:enumeration value="Testing" />
+          <s:enumeration value="All" />
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="GeneralFreight" />
+          <s:enumeration value="Sameday" />
+          <s:enumeration value="Fastrax" />
+          <s:enumeration value="Intranet" />
+          <s:enumeration value="DayRossGroup" />
+          <s:enumeration value="DayRossDedicated" />
+          <s:enumeration value="Sable" />
+          <s:enumeration value="Ottaway" />
+          <s:enumeration value="BrokerRecruitment" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="ShipmentInquirySearchType">
+        <s:restriction base="s:string">
+          <s:enumeration value="ByProbill" />
+          <s:enumeration value="ByReference" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="ShipmentStatus">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Division" type="s2:Division" />
+              <s:element minOccurs="0" maxOccurs="1" name="Probill" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ServiceLevelCode" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="PickupDate" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="DeliveryDate" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="DeliveryDateType" type="s2:ServiceDateType" />
+              <s:element minOccurs="0" maxOccurs="1" name="ReceivedBy" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Pieces" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="ActualWeight" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="WeightUnit" type="s2:WeightUnit" />
+              <s:element minOccurs="0" maxOccurs="1" name="ReferenceNumber" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="BilledAmount" type="s:decimal" />
+              <s:element minOccurs="1" maxOccurs="1" name="Currency" type="s2:Currency" />
+              <s:element minOccurs="1" maxOccurs="1" name="BilledWeight" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Shipper" type="s2:Address" />
+              <s:element minOccurs="0" maxOccurs="1" name="Consignee" type="s2:Address" />
+              <s:element minOccurs="0" maxOccurs="1" name="Billto" type="s2:Address" />
+              <s:element minOccurs="0" maxOccurs="1" name="CargoName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="CargoNumber" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="StatusCode" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="PaymentTypeCode" type="s2:PaymentType" />
+              <s:element minOccurs="1" maxOccurs="1" name="PiecesDelivered" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="HasImages" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="dispType" type="s2:ShipStatusType" />
+              <s:element minOccurs="0" maxOccurs="1" name="BillToAccount" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="BolImage" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="PodImage" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="DataEntity" abstract="true">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataMapping">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Id" nillable="true" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="RowVersion" type="s:long" />
+              <s:element minOccurs="1" maxOccurs="1" name="DataActions" type="s2:DataActions" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="DataMapping" abstract="true" />
+      <s:simpleType name="DataActions">
+        <s:list>
+          <s:simpleType>
+            <s:restriction base="s:string">
+              <s:enumeration value="Default" />
+              <s:enumeration value="Insert" />
+              <s:enumeration value="Associate" />
+              <s:enumeration value="Update" />
+              <s:enumeration value="Disassociate" />
+              <s:enumeration value="Delete" />
+              <s:enumeration value="InsertAndAssociate" />
+              <s:enumeration value="UpdateAndAssociate" />
+              <s:enumeration value="UpdateAndDisassociate" />
+              <s:enumeration value="DisassociateAndDelete" />
+            </s:restriction>
+          </s:simpleType>
+        </s:list>
+      </s:simpleType>
+      <s:complexType name="ProbillOrder">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="ProbillNumber" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="PickupNumber" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="OrderNumber" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Pickup">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="AccountID" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="UserID" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="CallTakerName" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="CallDate" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="PickupDate" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="ReadyTime" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="ClosingTime" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="SpecialInstructions" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Division" type="s2:Division" />
+              <s:element minOccurs="1" maxOccurs="1" name="TwoManPickup" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="HazardousGoods" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="TailgatePickup" type="s:boolean" />
+              <s:element minOccurs="0" maxOccurs="1" name="Requestor" type="s2:Contact" />
+              <s:element minOccurs="0" maxOccurs="1" name="RequestorBy" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="CreateDate" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="PurchaseOrder" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ShipperRefNo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="SpotQuote" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="CashAmount" type="s:double" />
+              <s:element minOccurs="0" maxOccurs="1" name="CashCurrency" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="GST" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="PaymentType" type="s2:PaymentType" />
+              <s:element minOccurs="0" maxOccurs="1" name="Orders" type="s2:ArrayOfOrder" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Contact">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="ContactName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ContactTitle" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="CompanyName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="EmailAddress" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="FaxNumber" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="PhoneNumber" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="PhoneExtension" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="AccountNumber" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:simpleType name="PaymentType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="Prepaid" />
+          <s:enumeration value="CashPrepaid" />
+          <s:enumeration value="Collect" />
+          <s:enumeration value="CashCollect" />
+          <s:enumeration value="ThirdParty" />
+          <s:enumeration value="CreditCard" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="ArrayOfOrder">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Order" nillable="true" type="s2:Order" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Order">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="CustomerId" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="AddressId" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="ContactId" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Division" type="s2:Division" />
+              <s:element minOccurs="0" maxOccurs="1" name="OrderNumber" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ProbillNumber" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="OrderType" type="s2:OrderType" />
+              <s:element minOccurs="1" maxOccurs="1" name="ShipmentClass" type="s2:ShipmentClass" />
+              <s:element minOccurs="0" maxOccurs="1" name="TerminalCode" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Canceled" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="Dispatched" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="WorkDone" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="DeclaredValue" nillable="true" type="s:decimal" />
+              <s:element minOccurs="1" maxOccurs="1" name="CodAmount" nillable="true" type="s:decimal" />
+              <s:element minOccurs="1" maxOccurs="1" name="CashAmount" nillable="true" type="s:decimal" />
+              <s:element minOccurs="1" maxOccurs="1" name="TotalPieces" nillable="true" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="TotalWeight" nillable="true" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="TotalVolume" nillable="true" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="WebAgentAccountName" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="AgentInterlinerAccountNumber" nillable="true" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="UnitRequirements" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="AdditionalStops" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Notes" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="CreateDate" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="ServiceDateEnd" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="ServiceDateStart" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="ServiceDateType" type="s2:ServiceDateType" />
+              <s:element minOccurs="0" maxOccurs="1" name="Customer" type="s2:Customer" />
+              <s:element minOccurs="0" maxOccurs="1" name="Address" type="s2:Address" />
+              <s:element minOccurs="0" maxOccurs="1" name="Shipments" type="s2:ArrayOfShipmentSummary" />
+              <s:element minOccurs="0" maxOccurs="1" name="OrderHistory" type="s2:ArrayOfOrderEvent" />
+              <s:element minOccurs="0" maxOccurs="1" name="OrderNotes" type="s2:ArrayOfOrderNotes" />
+              <s:element minOccurs="0" maxOccurs="1" name="BOLLineItems" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="SpecialInstructions" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:simpleType name="OrderType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="Pickup" />
+          <s:enumeration value="SpotAndSwitch" />
+          <s:enumeration value="Delivery" />
+          <s:enumeration value="Multistop" />
+          <s:enumeration value="Direct" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="ShipmentClass">
+        <s:restriction base="s:string">
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="CourierLTL" />
+          <s:enumeration value="TL" />
+          <s:enumeration value="DRCapacity" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="ServiceDateType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="RequestedPickup" />
+          <s:enumeration value="AppointmentPickup" />
+          <s:enumeration value="ActualPickup" />
+          <s:enumeration value="EstimatedDelivery" />
+          <s:enumeration value="AppointmentDelivery" />
+          <s:enumeration value="ActualDelivery" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="Customer">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Division" type="s2:Division" />
+              <s:element minOccurs="0" maxOccurs="1" name="AccountNumber" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="DoNotCall" type="s:boolean" />
+              <s:element minOccurs="0" maxOccurs="1" name="Notes" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="UnitRequirements" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="DefaultOpenTime" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="DefaultCloseTime" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="CreditStatus" type="s2:CreditStatus" />
+              <s:element minOccurs="0" maxOccurs="1" name="Address" type="s2:Address" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:simpleType name="CreditStatus">
+        <s:restriction base="s:string">
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="Active" />
+          <s:enumeration value="Billto" />
+          <s:enumeration value="Legal" />
+          <s:enumeration value="Cash" />
+          <s:enumeration value="CashCertified" />
+          <s:enumeration value="Good" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="Address">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:City">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Address1" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Address2" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="CompanyName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="GeoCode" type="s2:GeoCode" />
+              <s:element minOccurs="0" maxOccurs="1" name="Contact" type="s2:Contact" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="City">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="CityKey" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="CityName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ProvinceStateCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="CountyName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="CountryCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="PostalCode" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="DeliveryCity">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:City">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Division" type="s2:Division" />
+              <s:element minOccurs="0" maxOccurs="1" name="LegacyKey" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="RatedAsLegacyKey" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ServicedByLegacyKey" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ShortName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="AlternateName" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Latitude" type="s:float" />
+              <s:element minOccurs="1" maxOccurs="1" name="Longitude" type="s:float" />
+              <s:element minOccurs="0" maxOccurs="1" name="PreferredCityKey" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="MatchConfidence" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="MatchedByPostalCode" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="MatchedByName" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="MatchedByAliasName" type="s:boolean" />
+              <s:element minOccurs="0" maxOccurs="1" name="PostalZone" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="PostalCodes" type="s2:ArrayOfPostalCode" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfPostalCode">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="PostalCode" nillable="true" type="s2:PostalCode" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="PostalCode">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Code" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="PostalAddresses" type="s2:ArrayOfPostalStreetRange" />
+              <s:element minOccurs="0" maxOccurs="1" name="PostalArea" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfPostalStreetRange">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="PostalStreetRange" nillable="true" type="s2:PostalStreetRange" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="PostalStreetRange">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="PostalCode" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="StreetDirectionPrefix" type="s2:StreetDirection" />
+              <s:element minOccurs="0" maxOccurs="1" name="StreetName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="StreetType" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="StreetDirectionSuffix" type="s2:StreetDirection" />
+              <s:element minOccurs="0" maxOccurs="1" name="StreetNumberLow" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="StreetNumberLowSuffix" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="StreetNumberHigh" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="StreetNumberHighSuffix" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="StreetNumberSubrange" type="s2:StreetSubrange" />
+              <s:element minOccurs="0" maxOccurs="1" name="UnitNumberLow" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="UnitNumberHigh" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:simpleType name="StreetDirection">
+        <s:restriction base="s:string">
+          <s:enumeration value="North" />
+          <s:enumeration value="South" />
+          <s:enumeration value="East" />
+          <s:enumeration value="West" />
+          <s:enumeration value="Northeast" />
+          <s:enumeration value="Northwest" />
+          <s:enumeration value="Southeast" />
+          <s:enumeration value="Southwest" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="StreetSubrange">
+        <s:restriction base="s:string">
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="Odd" />
+          <s:enumeration value="Even" />
+          <s:enumeration value="Both" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="GeoCode">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Latitude" type="s:float" />
+          <s:element minOccurs="1" maxOccurs="1" name="Longitude" type="s:float" />
+          <s:element minOccurs="1" maxOccurs="1" name="Score" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Warnings" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="AddressBookEntry">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:Address">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="IndexName" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfShipmentSummary">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ShipmentSummary" nillable="true" type="s2:ShipmentSummary" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ShipmentSummary">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="ShipmentId" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="CreateDate" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="CreateUserId" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="UpdateDate" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="UpdateUserId" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="ExpiryDate" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="ProbillNumber" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ShipmentStatus" type="s2:OrderStatus" />
+              <s:element minOccurs="0" maxOccurs="1" name="Addresses" type="s2:ArrayOfShipmentAddress" />
+              <s:element minOccurs="1" maxOccurs="1" name="MeasurementSystem" type="s2:MeasurementSystem" />
+              <s:element minOccurs="1" maxOccurs="1" name="Currency" type="s2:Currency" />
+              <s:element minOccurs="1" maxOccurs="1" name="Division" type="s2:Division" />
+              <s:element minOccurs="0" maxOccurs="1" name="QuoteNumber" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ServiceLevel" type="s2:ShipmentServiceLevel" />
+              <s:element minOccurs="1" maxOccurs="1" name="ShipmentType" type="s2:ShipmentType" />
+              <s:element minOccurs="0" maxOccurs="1" name="Billto" type="s2:Customer" />
+              <s:element minOccurs="1" maxOccurs="1" name="TotalPieces" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="TotalActualWeight" type="s:float" />
+              <s:element minOccurs="1" maxOccurs="1" name="TotalBilledWeight" type="s:float" />
+              <s:element minOccurs="1" maxOccurs="1" name="TotalCharges" type="s:decimal" />
+              <s:element minOccurs="0" maxOccurs="1" name="ShipmentItems" type="s2:ArrayOfShipmentItem" />
+              <s:element minOccurs="0" maxOccurs="1" name="StatusDescription" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="SpecialServices" type="s2:ArrayOfShipmentSpecialService" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="OrderStatus">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="StatusCode" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="InternalStatus" type="s:boolean" />
+              <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="OrderEntryState" type="s2:OrderEntryState" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:simpleType name="OrderEntryState">
+        <s:restriction base="s:string">
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="Open" />
+          <s:enumeration value="ReadyForPickup" />
+          <s:enumeration value="PickupRequested" />
+          <s:enumeration value="PickedUp" />
+          <s:enumeration value="Canceled" />
+          <s:enumeration value="QuoteSubmitted" />
+          <s:enumeration value="QuoteAccepted" />
+          <s:enumeration value="QuoteShipped" />
+          <s:enumeration value="QuoteExpired" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="OrderEvent">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:OrderStatus">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="EventDate" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="Comment" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Location" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfShipmentAddress">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ShipmentAddress" nillable="true" type="s2:ShipmentAddress" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ShipmentAddress">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="OrderId" nillable="true" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="CustomerId" nillable="true" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="StopNumber" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="AddressType" type="s2:ShipmentAddressType" />
+              <s:element minOccurs="0" maxOccurs="1" name="Order" type="s2:Order" />
+              <s:element minOccurs="0" maxOccurs="1" name="Customer" type="s2:Customer" />
+              <s:element minOccurs="1" maxOccurs="1" name="AddressBookEntryId" nillable="true" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Address" type="s2:Address" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:simpleType name="ShipmentAddressType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="Requestor" />
+          <s:enumeration value="Pickup" />
+          <s:enumeration value="Shipper" />
+          <s:enumeration value="Delivery" />
+          <s:enumeration value="Consignee" />
+          <s:enumeration value="Billto" />
+          <s:enumeration value="CreditCard" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="MeasurementSystem">
+        <s:restriction base="s:string">
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="MixedImperial" />
+          <s:enumeration value="Imperial" />
+          <s:enumeration value="Metric" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="Currency">
+        <s:restriction base="s:string">
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="CAD" />
+          <s:enumeration value="USD" />
+          <s:enumeration value="Mixed" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="ShipmentServiceLevel">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:ServiceLevel">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="TransitTime" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="ExpectedDeliveryDate" nillable="true" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="Selected" type="s:boolean" />
+              <s:element minOccurs="0" maxOccurs="1" name="ShipmentCharges" type="s2:ArrayOfShipmentCharge" />
+              <s:element minOccurs="1" maxOccurs="1" name="TotalAmount" type="s:decimal" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ServiceLevel">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Division" type="s2:Division" />
+              <s:element minOccurs="0" maxOccurs="1" name="ServiceLevelCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfShipmentCharge">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ShipmentCharge" nillable="true" type="s2:ShipmentCharge" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ShipmentCharge">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="IdentityValue" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ServiceLevelCode" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Sequence" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="ChargeCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Amount" type="s:decimal" />
+              <s:element minOccurs="1" maxOccurs="1" name="Currency" type="s2:Currency" />
+              <s:element minOccurs="1" maxOccurs="1" name="AlternateExchangeRate" type="s:decimal" />
+              <s:element minOccurs="1" maxOccurs="1" name="AlternateCurrency" type="s2:Currency" />
+              <s:element minOccurs="0" maxOccurs="1" name="Result" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="AdditionalInfo" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="ExpectedDeliveryDate" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="TransitTime" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="TotalAmount" type="s:decimal" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:simpleType name="ShipmentType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Regular" />
+          <s:enumeration value="Return" />
+          <s:enumeration value="ThirdParty" />
+          <s:enumeration value="Exchange" />
+          <s:enumeration value="Quote" />
+          <s:enumeration value="CapacityPRO" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="ArrayOfShipmentItem">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ShipmentItem" nillable="true" type="s2:ShipmentItem" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ShipmentItem">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Pieces" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Weight" type="s:float" />
+              <s:element minOccurs="1" maxOccurs="1" name="Width" nillable="true" type="s:float" />
+              <s:element minOccurs="1" maxOccurs="1" name="Length" nillable="true" type="s:float" />
+              <s:element minOccurs="1" maxOccurs="1" name="Height" nillable="true" type="s:float" />
+              <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="WeightUnit" type="s2:WeightUnit" />
+              <s:element minOccurs="1" maxOccurs="1" name="LengthUnit" type="s2:LengthUnit" />
+              <s:element minOccurs="0" maxOccurs="1" name="FreightClass" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Nmfc" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Skidded" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="Stackable" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="PickupStop" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="DeliveryStop" type="s:int" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:simpleType name="WeightUnit">
+        <s:restriction base="s:string">
+          <s:enumeration value="Pounds" />
+          <s:enumeration value="Kilograms" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="LengthUnit">
+        <s:restriction base="s:string">
+          <s:enumeration value="Inches" />
+          <s:enumeration value="Feet" />
+          <s:enumeration value="Centimeters" />
+          <s:enumeration value="Meters" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="ArrayOfShipmentSpecialService">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ShipmentSpecialService" nillable="true" type="s2:ShipmentSpecialService" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ShipmentSpecialService">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:SpecialService">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="AccessorialId" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Selected" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="Locked" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="Currency" nillable="true" type="s2:Currency" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="SpecialService">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="SpecialServiceCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="UnitRequirements" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="ValueRequired" type="s:boolean" />
+              <s:element minOccurs="0" maxOccurs="1" name="ValueType" type="s2:DataProperty" />
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="DataProperty">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="DataType" type="s2:ApplicationPropertyDataType" />
+          <s:element minOccurs="1" maxOccurs="1" name="Decimals" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="DefaultValue" />
+          <s:element minOccurs="0" maxOccurs="1" name="Enumerations" type="s2:ArrayOfApplicationPropertyEnumeration" />
+          <s:element minOccurs="0" maxOccurs="1" name="HelpText" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsEnumerated" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="MaxOccurrences" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="MaxLength" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="MaxValue" />
+          <s:element minOccurs="1" maxOccurs="1" name="MinOccurrences" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="MinLength" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="MinValue" />
+          <s:element minOccurs="1" maxOccurs="1" name="Overrideable" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExcludeSelected" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ApplicationPropertyDataType">
+        <s:restriction base="s:string">
+          <s:enumeration value="String" />
+          <s:enumeration value="Integer" />
+          <s:enumeration value="Decimal" />
+          <s:enumeration value="DateTime" />
+          <s:enumeration value="Boolean" />
+          <s:enumeration value="BillingAccount" />
+          <s:enumeration value="PostalCode" />
+          <s:enumeration value="CurrencyAmount" />
+          <s:enumeration value="Temperature" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="ArrayOfApplicationPropertyEnumeration">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ApplicationPropertyEnumeration" nillable="true" type="s2:ApplicationPropertyEnumeration" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ApplicationPropertyEnumeration">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:ApplicationPropertyValue">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Sequence" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ApplicationPropertyValue">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Division" type="s2:Division" />
+              <s:element minOccurs="0" maxOccurs="1" name="ApplicationName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="PropertyName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfOrderEvent">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="OrderEvent" nillable="true" type="s2:OrderEvent" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfOrderNotes">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="OrderNotes" nillable="true" type="s2:OrderNotes" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="OrderNotes">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="CreateDate" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="DomainUserName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Comment" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Tarrif">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="CustomerName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Origin" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Destination" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="MinimumRate" type="s:double" />
+              <s:element minOccurs="1" maxOccurs="1" name="Discount" type="s:double" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ShipmentCreditCard">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="CreditCardId" nillable="true" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="AddressId" nillable="true" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="CreditCardNumber" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="CreditCardHolderName" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="CreditCardExpiryDate" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="AuthorizationCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Address" type="s2:Address" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="BillingAccount">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Division" type="s2:Division" />
+              <s:element minOccurs="0" maxOccurs="1" name="AccountNumber" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="CompanyName" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ApplicationProperty">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Division" type="s2:Division" />
+              <s:element minOccurs="1" maxOccurs="1" name="Sequence" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="ApplicationName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="PropertyName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="PropertyType" type="s2:DataProperty" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ShipmentStatusHistory">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="EventTime" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="EventCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="EventCity" type="s2:DeliveryCity" />
+              <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="AdditionalInfo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="CityProv" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ShipmentStatusDetails">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Division" type="s2:Division" />
+              <s:element minOccurs="0" maxOccurs="1" name="Probill" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Pieces" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Weight" type="s:float" />
+              <s:element minOccurs="1" maxOccurs="1" name="WeightUnit" type="s2:WeightUnit" />
+              <s:element minOccurs="0" maxOccurs="1" name="ChargeCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Length" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Width" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Height" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="LengthUnit" type="s2:LengthUnit" />
+              <s:element minOccurs="1" maxOccurs="1" name="Skidded" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="Stackable" type="s:boolean" />
+              <s:element minOccurs="0" maxOccurs="1" name="Nmfc" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="FreightClass" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Charges" type="s:decimal" />
+              <s:element minOccurs="1" maxOccurs="1" name="Currency" type="s2:Currency" />
+              <s:element minOccurs="1" maxOccurs="1" name="ExchangeRate" type="s:decimal" />
+              <s:element minOccurs="1" maxOccurs="1" name="AlternateCurrency" type="s2:Currency" />
+              <s:element minOccurs="0" maxOccurs="1" name="AdditionalInformation" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ShipmentStatusSummary">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Division" type="s2:Division" />
+              <s:element minOccurs="0" maxOccurs="1" name="Probill" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ShipperAddress" type="s2:ShipmentAddress" />
+              <s:element minOccurs="0" maxOccurs="1" name="ConsigneeAddress" type="s2:ShipmentAddress" />
+              <s:element minOccurs="1" maxOccurs="1" name="Pieces" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Weight" type="s:float" />
+              <s:element minOccurs="1" maxOccurs="1" name="DeliveryDate" nillable="true" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="ShipDate" nillable="true" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="DeliveryDateType" type="s2:ServiceDateType" />
+              <s:element minOccurs="0" maxOccurs="1" name="ConsigneeName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ShipperName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ShipStatus" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ImageAvailable" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Charge" type="s:decimal" />
+              <s:element minOccurs="0" maxOccurs="1" name="PoNumber" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="OrgTerminal" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DestTerminal" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ReferenceNumber" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="BolImage" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="PodImage" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="QuoteSummary">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Division" type="s2:Division" />
+              <s:element minOccurs="0" maxOccurs="1" name="QuoteNumber" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="QuoteStatus" type="s2:OrderEntryState" />
+              <s:element minOccurs="1" maxOccurs="1" name="TotalCharges" type="s:decimal" />
+              <s:element minOccurs="1" maxOccurs="1" name="TotalPieces" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="TotalWeight" type="s:float" />
+              <s:element minOccurs="1" maxOccurs="1" name="CreateDate" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="ExpiryDate" type="s:dateTime" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="AddressBookIndex">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="AddressBookName" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="AddressBookType" type="s2:AddressBookType" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:simpleType name="AddressBookType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Other" />
+          <s:enumeration value="Shipper" />
+          <s:enumeration value="Consignee" />
+          <s:enumeration value="Shared" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="AddressBook">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:AddressBookIndex">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Entries" type="s2:ArrayOfAddressBookEntry" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfAddressBookEntry">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="AddressBookEntry" nillable="true" type="s2:AddressBookEntry" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Terminal">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Division" type="s2:Division" />
+              <s:element minOccurs="0" maxOccurs="1" name="TerminalCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="AgentCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="webAgentName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Address" type="s2:Address" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="OrderExceptionQueueItem">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="OrderNumber" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="ExceptionType" type="s2:ShipmentException" />
+              <s:element minOccurs="1" maxOccurs="1" name="CreateDate" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="ResolvedDate" nillable="true" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="ResolvedUser" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Comment" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="ProbillId" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="DeclaredValue" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:simpleType name="ShipmentException">
+        <s:restriction base="s:string">
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="BlindShipment" />
+          <s:enumeration value="Truckload" />
+          <s:enumeration value="DeclaredValue" />
+          <s:enumeration value="CreditStatus" />
+          <s:enumeration value="Multistop" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="Rate">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="ShipmentRate" type="s:double" />
+              <s:element minOccurs="1" maxOccurs="1" name="MinimumCharge" type="s:double" />
+              <s:element minOccurs="1" maxOccurs="1" name="FloorMinCharge" type="s:double" />
+              <s:element minOccurs="0" maxOccurs="1" name="ShipClass" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Weight" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Charge" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Length" type="s:double" />
+              <s:element minOccurs="1" maxOccurs="1" name="Width" type="s:double" />
+              <s:element minOccurs="1" maxOccurs="1" name="Height" type="s:double" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Invoice">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="InvoiceDate" nillable="true" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="DueDate" nillable="true" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="LastPaymentDate" nillable="true" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="Division" type="s2:Division" />
+              <s:element minOccurs="0" maxOccurs="1" name="InvoiceNumber" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="AccountNumber" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="InvoicedAmount" type="s:decimal" />
+              <s:element minOccurs="1" maxOccurs="1" name="Currency" type="s2:Currency" />
+              <s:element minOccurs="1" maxOccurs="1" name="LastPaymentAmount" type="s:decimal" />
+              <s:element minOccurs="1" maxOccurs="1" name="OutstandAmt" type="s:decimal" />
+              <s:element minOccurs="1" maxOccurs="1" name="AlternateCurrency" type="s2:Currency" />
+              <s:element minOccurs="1" maxOccurs="1" name="ExchangeRate" type="s:decimal" />
+              <s:element minOccurs="0" maxOccurs="1" name="Items" type="s2:ArrayOfInvoiceItem" />
+              <s:element minOccurs="0" maxOccurs="1" name="CustomerName" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfInvoiceItem">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="InvoiceItem" nillable="true" type="s2:InvoiceItem" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="InvoiceItem">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Sequence" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="ItemDate" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="ProbillNumber" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Amount" type="s:decimal" />
+              <s:element minOccurs="1" maxOccurs="1" name="Currency" type="s2:Currency" />
+              <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="ExchangeRate" type="s:decimal" />
+              <s:element minOccurs="1" maxOccurs="1" name="AlternateCurrency" type="s2:Currency" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="CustomerAccessorial">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="ChargeCode" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Charge" type="s:double" />
+              <s:element minOccurs="1" maxOccurs="1" name="MaxValue" type="s:double" />
+              <s:element minOccurs="1" maxOccurs="1" name="MinValue" type="s:double" />
+              <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Active" type="s:boolean" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ShipmentNotification">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="ContactId" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="StopNumber" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Contact" type="s2:Contact" />
+              <s:element minOccurs="1" maxOccurs="1" name="Notifications" type="s2:ShipmentNotifications" />
+              <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:simpleType name="ShipmentNotifications">
+        <s:list>
+          <s:simpleType>
+            <s:restriction base="s:string">
+              <s:enumeration value="None" />
+              <s:enumeration value="PickupComplete" />
+              <s:enumeration value="OutForDelivery" />
+              <s:enumeration value="DeliveryComplete" />
+            </s:restriction>
+          </s:simpleType>
+        </s:list>
+      </s:simpleType>
+      <s:complexType name="ShipmentReferenceNumber">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="ReferenceNumber" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="ReferenceNumberType" type="s2:ReferenceNumberType" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:simpleType name="ReferenceNumberType">
+        <s:restriction base="s:string">
+          <s:enumeration value="General" />
+          <s:enumeration value="ReturnAuthorization" />
+          <s:enumeration value="PurchaseOrder" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="Shipment">
+        <s:complexContent mixed="false">
+          <s:extension base="s2:DataEntity">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="BilltoCustomerId" nillable="true" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Division" type="s2:Division" />
+              <s:element minOccurs="1" maxOccurs="1" name="ShipmentType" type="s2:ShipmentType" />
+              <s:element minOccurs="1" maxOccurs="1" name="ShipmentClass" type="s2:ShipmentClass" />
+              <s:element minOccurs="0" maxOccurs="1" name="ProbillNumber" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="QuoteNumber" nillable="true" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="ExpiryDate" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="AccountId" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="PaymentType" type="s2:PaymentType" />
+              <s:element minOccurs="0" maxOccurs="1" name="CreditCardTransactionNumber" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="CreditCardTransactionId" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="SpecialInstructions" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="CreateDate" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="CreateUserId" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="CreateContactId" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="UpdateDate" type="s:dateTime" />
+              <s:element minOccurs="1" maxOccurs="1" name="UpdateUserId" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="ReturnAuthorization" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Billto" type="s2:Customer" />
+              <s:element minOccurs="0" maxOccurs="1" name="ServiceLevel" type="s2:ShipmentServiceLevel" />
+              <s:element minOccurs="0" maxOccurs="1" name="ServiceLevelCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ShipmentStatus" type="s2:OrderStatus" />
+              <s:element minOccurs="1" maxOccurs="1" name="MeasurementSystem" type="s2:MeasurementSystem" />
+              <s:element minOccurs="1" maxOccurs="1" name="Currency" type="s2:Currency" />
+              <s:element minOccurs="1" maxOccurs="1" name="OrderEntryState" type="s2:OrderEntryState" />
+              <s:element minOccurs="0" maxOccurs="1" name="ReferenceNumbers" type="s2:ArrayOfShipmentReferenceNumber" />
+              <s:element minOccurs="0" maxOccurs="1" name="Items" type="s2:ArrayOfShipmentItem" />
+              <s:element minOccurs="0" maxOccurs="1" name="Addresses" type="s2:ArrayOfShipmentAddress" />
+              <s:element minOccurs="0" maxOccurs="1" name="SpecialServices" type="s2:ArrayOfShipmentSpecialService" />
+              <s:element minOccurs="0" maxOccurs="1" name="Charges" type="s2:ArrayOfShipmentCharge" />
+              <s:element minOccurs="0" maxOccurs="1" name="Notifications" type="s2:ArrayOfShipmentNotification" />
+              <s:element minOccurs="0" maxOccurs="1" name="ReadyTime" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="CloseTime" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="EmailAddress" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ServiceType" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfShipmentReferenceNumber">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ShipmentReferenceNumber" nillable="true" type="s2:ShipmentReferenceNumber" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfShipmentNotification">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ShipmentNotification" nillable="true" type="s2:ShipmentNotification" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ShipStatusType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Pickup" />
+          <s:enumeration value="Exception" />
+          <s:enumeration value="Delivered" />
+          <s:enumeration value="MasterAirWayBill" />
+          <s:enumeration value="Cleared" />
+          <s:enumeration value="Rejected" />
+          <s:enumeration value="Requested" />
+          <s:enumeration value="AirwayBill" />
+          <s:enumeration value="LocationScan" />
+          <s:enumeration value="CustomStatus" />
+          <s:enumeration value="ProbillCancel" />
+          <s:enumeration value="Transferred" />
+        </s:restriction>
+      </s:simpleType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="StartSessionSoapIn">
+    <wsdl:part name="parameters" element="tns:StartSession" />
+  </wsdl:message>
+  <wsdl:message name="StartSessionSoapOut">
+    <wsdl:part name="parameters" element="tns:StartSessionResponse" />
+  </wsdl:message>
+  <wsdl:message name="CloseSessionSoapIn">
+    <wsdl:part name="parameters" element="tns:CloseSession" />
+  </wsdl:message>
+  <wsdl:message name="CloseSessionSoapOut">
+    <wsdl:part name="parameters" element="tns:CloseSessionResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetShipmentStatusExSoapIn">
+    <wsdl:part name="parameters" element="tns:GetShipmentStatusEx" />
+  </wsdl:message>
+  <wsdl:message name="GetShipmentStatusExSoapOut">
+    <wsdl:part name="parameters" element="tns:GetShipmentStatusExResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetShipmentStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:GetShipmentStatus" />
+  </wsdl:message>
+  <wsdl:message name="GetShipmentStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:GetShipmentStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAvailableImagesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAvailableImages" />
+  </wsdl:message>
+  <wsdl:message name="GetAvailableImagesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAvailableImagesResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPODImagesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPODImages" />
+  </wsdl:message>
+  <wsdl:message name="GetPODImagesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPODImagesResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetImagePdfSoapIn">
+    <wsdl:part name="parameters" element="tns:GetImagePdf" />
+  </wsdl:message>
+  <wsdl:message name="GetImagePdfSoapOut">
+    <wsdl:part name="parameters" element="tns:GetImagePdfResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetImagePdfExSoapIn">
+    <wsdl:part name="parameters" element="tns:GetImagePdfEx" />
+  </wsdl:message>
+  <wsdl:message name="GetImagePdfExSoapOut">
+    <wsdl:part name="parameters" element="tns:GetImagePdfExResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetShipmentSoapIn">
+    <wsdl:part name="parameters" element="tns:GetShipment" />
+  </wsdl:message>
+  <wsdl:message name="GetShipmentSoapOut">
+    <wsdl:part name="parameters" element="tns:GetShipmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRateSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRate" />
+  </wsdl:message>
+  <wsdl:message name="GetRateSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRateResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateShipmentSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateShipment" />
+  </wsdl:message>
+  <wsdl:message name="CreateShipmentSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateShipmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRate2SoapIn">
+    <wsdl:part name="parameters" element="tns:GetRate2" />
+  </wsdl:message>
+  <wsdl:message name="GetRate2SoapOut">
+    <wsdl:part name="parameters" element="tns:GetRate2Response" />
+  </wsdl:message>
+  <wsdl:message name="GetMovementHistorySoapIn">
+    <wsdl:part name="parameters" element="tns:GetMovementHistory" />
+  </wsdl:message>
+  <wsdl:message name="GetMovementHistorySoapOut">
+    <wsdl:part name="parameters" element="tns:GetMovementHistoryResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetImagePDF2SoapIn">
+    <wsdl:part name="parameters" element="tns:GetImagePDF2" />
+  </wsdl:message>
+  <wsdl:message name="GetImagePDF2SoapOut">
+    <wsdl:part name="parameters" element="tns:GetImagePDF2Response" />
+  </wsdl:message>
+  <wsdl:portType name="ShipmentServicesSoap">
+    <wsdl:operation name="StartSession">
+      <wsdl:input message="tns:StartSessionSoapIn" />
+      <wsdl:output message="tns:StartSessionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CloseSession">
+      <wsdl:input message="tns:CloseSessionSoapIn" />
+      <wsdl:output message="tns:CloseSessionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetShipmentStatus">
+      <wsdl:input name="GetShipmentStatusEx" message="tns:GetShipmentStatusExSoapIn" />
+      <wsdl:output name="GetShipmentStatusEx" message="tns:GetShipmentStatusExSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetShipmentStatus">
+      <wsdl:input message="tns:GetShipmentStatusSoapIn" />
+      <wsdl:output message="tns:GetShipmentStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAvailableImages">
+      <wsdl:input message="tns:GetAvailableImagesSoapIn" />
+      <wsdl:output message="tns:GetAvailableImagesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPODImages">
+      <wsdl:input message="tns:GetPODImagesSoapIn" />
+      <wsdl:output message="tns:GetPODImagesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetImagePdf">
+      <wsdl:input message="tns:GetImagePdfSoapIn" />
+      <wsdl:output message="tns:GetImagePdfSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetImagePdf">
+      <wsdl:input name="GetImagePdfEx" message="tns:GetImagePdfExSoapIn" />
+      <wsdl:output name="GetImagePdfEx" message="tns:GetImagePdfExSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetShipment">
+      <wsdl:input message="tns:GetShipmentSoapIn" />
+      <wsdl:output message="tns:GetShipmentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRate">
+      <wsdl:input message="tns:GetRateSoapIn" />
+      <wsdl:output message="tns:GetRateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateShipment">
+      <wsdl:input message="tns:CreateShipmentSoapIn" />
+      <wsdl:output message="tns:CreateShipmentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRate2">
+      <wsdl:input message="tns:GetRate2SoapIn" />
+      <wsdl:output message="tns:GetRate2SoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMovementHistory">
+      <wsdl:input message="tns:GetMovementHistorySoapIn" />
+      <wsdl:output message="tns:GetMovementHistorySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetImagePDF2">
+      <wsdl:input message="tns:GetImagePDF2SoapIn" />
+      <wsdl:output message="tns:GetImagePDF2SoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ShipmentServicesSoap" type="tns:ShipmentServicesSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="StartSession">
+      <soap:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/StartSession" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CloseSession">
+      <soap:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/CloseSession" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetShipmentStatus">
+      <soap:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/GetShipmentStatusEx" style="document" />
+      <wsdl:input name="GetShipmentStatusEx">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetShipmentStatusEx">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetShipmentStatus">
+      <soap:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/GetShipmentStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAvailableImages">
+      <soap:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/GetAvailableImages" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPODImages">
+      <soap:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/GetPODImages" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetImagePdf">
+      <soap:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/GetImagePdf" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetImagePdf">
+      <soap:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/GetImagePdfEx" style="document" />
+      <wsdl:input name="GetImagePdfEx">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetImagePdfEx">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetShipment">
+      <soap:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/GetShipment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRate">
+      <soap:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/GetRate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateShipment">
+      <soap:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/CreateShipment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRate2">
+      <soap:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/GetRate2" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMovementHistory">
+      <soap:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/GetMovementHistory" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetImagePDF2">
+      <soap:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/GetImagePDF2" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ShipmentServicesSoap12" type="tns:ShipmentServicesSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="StartSession">
+      <soap12:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/StartSession" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CloseSession">
+      <soap12:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/CloseSession" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetShipmentStatus">
+      <soap12:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/GetShipmentStatusEx" style="document" />
+      <wsdl:input name="GetShipmentStatusEx">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetShipmentStatusEx">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetShipmentStatus">
+      <soap12:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/GetShipmentStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAvailableImages">
+      <soap12:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/GetAvailableImages" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPODImages">
+      <soap12:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/GetPODImages" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetImagePdf">
+      <soap12:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/GetImagePdf" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetImagePdf">
+      <soap12:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/GetImagePdfEx" style="document" />
+      <wsdl:input name="GetImagePdfEx">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetImagePdfEx">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetShipment">
+      <soap12:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/GetShipment" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRate">
+      <soap12:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/GetRate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateShipment">
+      <soap12:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/CreateShipment" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRate2">
+      <soap12:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/GetRate2" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMovementHistory">
+      <soap12:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/GetMovementHistory" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetImagePDF2">
+      <soap12:operation soapAction="http://dayrossgroup.com/web/public/webservices/shipmentServices/GetImagePDF2" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ShipmentServices">
+    <wsdl:port name="ShipmentServicesSoap" binding="tns:ShipmentServicesSoap">
+      <soap:address location="http://dayross.ca/public/shipmentservices.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ShipmentServicesSoap12" binding="tns:ShipmentServicesSoap12">
+      <soap12:address location="http://dayross.ca/public/shipmentservices.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

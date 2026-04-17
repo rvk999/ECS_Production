@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://www.aaacooper.com/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="http://www.aaacooper.com/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://www.aaacooper.com/">
+      <s:element name="GetDocument">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ActImgSearchServiceRequestVO" type="tns:ActImgSearchServiceRequestVO" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ActImgSearchServiceRequestVO">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ProNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ImageType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ImageFormat" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetDocumentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDocumentResult" type="tns:ActImgSearchServiceResponseVO" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ActImgSearchServiceResponseVO">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ProNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ImageType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ImageFormat" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ImageUrl" />
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="UserCredentials" type="tns:UserCredentials" />
+      <s:complexType name="UserCredentials">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+        </s:sequence>
+        <s:anyAttribute />
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetDocumentSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDocument" />
+  </wsdl:message>
+  <wsdl:message name="GetDocumentSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDocumentResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDocumentUserCredentials">
+    <wsdl:part name="UserCredentials" element="tns:UserCredentials" />
+  </wsdl:message>
+  <wsdl:portType name="ActDocumentSearchSoap">
+    <wsdl:operation name="GetDocument">
+      <wsdl:input message="tns:GetDocumentSoapIn" />
+      <wsdl:output message="tns:GetDocumentSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ActDocumentSearchSoap" type="tns:ActDocumentSearchSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetDocument">
+      <soap:operation soapAction="http://www.aaacooper.com/GetDocument" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetDocumentUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ActDocumentSearchSoap12" type="tns:ActDocumentSearchSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetDocument">
+      <soap12:operation soapAction="http://www.aaacooper.com/GetDocument" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetDocumentUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ActDocumentSearch">
+    <wsdl:port name="ActDocumentSearchSoap" binding="tns:ActDocumentSearchSoap">
+      <soap:address location="http://www.aaacooper.com/ws/ActDocumentSearch.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ActDocumentSearchSoap12" binding="tns:ActDocumentSearchSoap12">
+      <soap12:address location="http://www.aaacooper.com/ws/ActDocumentSearch.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,2554 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="12.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{03FE0FD1-7640-473D-8137-CBAF78AAA405}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <StartupObject>ECS_Production.Module1</StartupObject>
+    <RootNamespace>ECS_Production</RootNamespace>
+    <AssemblyName>ECS_Production</AssemblyName>
+    <MyType>Console</MyType>
+    <ApplicationIcon>Resources\favicon.ico</ApplicationIcon>
+    <ManifestCertificateThumbprint>2301BF7B39AE5556415E52A794C5C87BD53EFDA9</ManifestCertificateThumbprint>
+    <ManifestKeyFile>ECS_Production_3_TemporaryKey.pfx</ManifestKeyFile>
+    <GenerateManifests>true</GenerateManifests>
+    <SignManifests>false</SignManifests>
+    <IsWebBootstrapper>true</IsWebBootstrapper>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>2.0</OldToolsVersion>
+    <TargetFrameworkProfile />
+    <PublishUrl>http://localhost/ECS_Production/</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Web</InstallFrom>
+    <UpdateEnabled>true</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>1</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>ECS_Production.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022,42353,42354,42355</NoWarn>
+    <PlatformTarget>x86</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>ECS_Production.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022,42353,42354,42355</NoWarn>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>false</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup />
+  <PropertyGroup>
+    <ApplicationManifest>My Project\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="3DTools, Version=1.0.2600.18638, Culture=neutral, processorArchitecture=MSIL" />
+    <Reference Include="AAACARGO_TRACKIN_SERVICE, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
+      <ExecutableExtension>.exe</ExecutableExtension>
+    </Reference>
+    <Reference Include="AA_TRACK_SERVICES, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\AACARGODLLS\AA_TRACK_SERVICES.dll</HintPath>
+    </Reference>
+    <Reference Include="AddressPrintTest, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <ExecutableExtension>.exe</ExecutableExtension>
+      <HintPath>..\..\..\AddressPrintTest\AddressPrintTest\bin\Debug\AddressPrintTest.exe</HintPath>
+    </Reference>
+    <Reference Include="ATSManifestRpt, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <ExecutableExtension>.exe</ExecutableExtension>
+      <HintPath>\\tulasirao\F$\Thread\ATS\ATSManifestRpt\ATSManifestRpt\ATSManifestRpt\bin\Debug\ATSManifestRpt.exe</HintPath>
+    </Reference>
+    <Reference Include="Aws4RequestSigner, Version=1.0.3.0, Culture=neutral, PublicKeyToken=fb1dbf8e1f0f1924, processorArchitecture=MSIL">
+      <HintPath>..\packages\Aws4RequestSigner.1.0.3\lib\net45\Aws4RequestSigner.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="BarcodeLib.Barcode, Version=4.0.3.19, Culture=neutral, PublicKeyToken=6b2b1bba50bb2e01, processorArchitecture=MSIL" />
+    <Reference Include="Bluegrace, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\Bluegrace.dll</HintPath>
+    </Reference>
+    <Reference Include="Cartonization, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <ExecutableExtension>.exe</ExecutableExtension>
+    </Reference>
+    <Reference Include="Code128, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Code128.dll</HintPath>
+    </Reference>
+    <Reference Include="Converted Image, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Documents and Settings\FedExUser\Desktop\TNT_Label\TNT_Label\Converted Image.dll</HintPath>
+    </Reference>
+    <Reference Include="DSA">
+      <HintPath>..\..\FedexChina\DSA.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSManifest, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <ExecutableExtension>.exe</ExecutableExtension>
+      <HintPath>..\..\ICSManifest\ICSManifest\bin\Debug\ICSManifest.exe</HintPath>
+    </Reference>
+    <Reference Include="IKVM.OpenJDK.Core, Version=7.2.4630.5, Culture=neutral, PublicKeyToken=13235d27fcbfff58, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\FedexChina\IKVM.OpenJDK.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="IKVM.OpenJDK.Util, Version=7.2.4630.5, Culture=neutral, PublicKeyToken=13235d27fcbfff58, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\FedexChina\IKVM.OpenJDK.Util.dll</HintPath>
+    </Reference>
+    <Reference Include="IKVM.Runtime.JNI, Version=7.2.4630.5, Culture=neutral, PublicKeyToken=13235d27fcbfff58, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\FedexChina\IKVM.Runtime.JNI.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp">
+      <HintPath>..\..\..\..\..\2010_V4\ShippingEngine\Bin\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="manifest, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL" />
+    <Reference Include="messages, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.ReportViewer.Common, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Report.Viewer.11.0.0.0\lib\net\Microsoft.ReportViewer.Common.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Report.Viewer.11.0.0.0\lib\net\Microsoft.ReportViewer.ProcessingObjectModel.DLL</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WebForms, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Report.Viewer.11.0.0.0\lib\net\Microsoft.ReportViewer.WebForms.DLL</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="Neodynamic.SDK.Barcode, Version=3.0.2000.0, Culture=neutral, PublicKeyToken=c6b33c3093a0d4cd, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\2010_V4\ShippingEngine\Bin\Neodynamic.SDK.Barcode.dll</HintPath>
+    </Reference>
+    <Reference Include="Neodynamic.SDK.BarcodeBuilderUI">
+      <HintPath>..\..\..\..\..\2010_V4\ShippingEngine\Bin\Neodynamic.SDK.BarcodeBuilderUI.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\2010_V4\ShippingEngine\Bin\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NReco.PdfGenerator">
+      <HintPath>..\..\..\..\..\2015_V5\ShippingEngine\Bin\NReco.PdfGenerator.dll</HintPath>
+    </Reference>
+    <Reference Include="OnBarcode.Barcode.WinForms">
+      <HintPath>..\..\..\..\ShippingEngine\Bin\OnBarcode.Barcode.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="OnTracManifest, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <ExecutableExtension>.exe</ExecutableExtension>
+      <HintPath>..\..\OnTracManifest\OnTracManifest\bin\Debug\OnTracManifest.exe</HintPath>
+    </Reference>
+    <Reference Include="PDF417, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL" />
+    <Reference Include="PdfSharp, Version=1.32.2608.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\FedEx 2012\FedEx2012-integration\FedEx2012-integration\bin\Debug\PdfSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=x86" />
+    <Reference Include="PresentationFramework, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="QubeVu">
+      <HintPath>..\..\..\..\..\..\Users\Venkat\Documents\Visual Studio 2015\Projects\QubeTest\QubeTest\bin\Debug\QubeVu.dll</HintPath>
+    </Reference>
+    <Reference Include="rating, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\WSDL\rating.dll</HintPath>
+    </Reference>
+    <Reference Include="Renci.SshNet, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\KMT\ECS_PWS\Bin\Renci.SshNet.dll</HintPath>
+    </Reference>
+    <Reference Include="SameDayManifest, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <ExecutableExtension>.exe</ExecutableExtension>
+      <HintPath>\\tulasirao\f$\Thread\Sameday\SameDayManifest\bin\Debug\SameDayManifest.exe</HintPath>
+    </Reference>
+    <Reference Include="SHA256, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\2010_V4\ShippingEngine\Bin\SHA256.dll</HintPath>
+    </Reference>
+    <Reference Include="shipment, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\WSDL\shipment.dll</HintPath>
+    </Reference>
+    <Reference Include="Spire.License, Version=1.4.0.40, Culture=neutral, PublicKeyToken=b1144360237c8b3f, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\n.mastan\Desktop\SpireLicense\Spire.License.dll</HintPath>
+    </Reference>
+    <Reference Include="Spire.Pdf">
+      <HintPath>C:\Users\n.mastan\Desktop\SpireLicense\Spire.Pdf.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Configuration.Install" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Net, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Threading.Tasks" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL" />
+    <Reference Include="TNTManifest, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <ExecutableExtension>.exe</ExecutableExtension>
+      <HintPath>..\..\..\TNTManifestNew\TNTManifest\TNTManifest\bin\Debug\TNTManifest.exe</HintPath>
+    </Reference>
+    <Reference Include="TransGroup, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Debug\Debug\TransGroup.dll</HintPath>
+    </Reference>
+    <Reference Include="TransmitShipments, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <ExecutableExtension>.exe</ExecutableExtension>
+    </Reference>
+    <Reference Include="UPSCert, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Debug\UPSCert.dll</HintPath>
+    </Reference>
+    <Reference Include="UsbLibrary, Version=1.0.3289.34753, Culture=neutral, processorArchitecture=MSIL" />
+    <Reference Include="USPSSendKeys-Test, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <ExecutableExtension>.exe</ExecutableExtension>
+      <HintPath>..\..\USPSSendKeys-Test\USPSSendKeys-Test\bin\Debug\USPSSendKeys-Test.exe</HintPath>
+    </Reference>
+    <Reference Include="Walmart, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Walmart\Walmart\bin\Debug\Walmart.exe</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="WinSCPnet">
+      <HintPath>..\..\..\..\..\2015_V5\ShippingEngine\Bin\WinSCPnet.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AACargo.vb" />
+    <Compile Include="AACARGO_TRACKING.vb" />
+    <Compile Include="ABFFreight_Process.vb" />
+    <Compile Include="AES_TRACKINGPROCESS.vb" />
+    <Compile Include="AFSFreight_Process.vb" />
+    <Compile Include="AIT_PROCESS.vb" />
+    <Compile Include="AmazonSellerAPI_Process.vb" />
+    <Compile Include="AMOZON_LABEL.vb" />
+    <Compile Include="ATC_New.vb" />
+    <Compile Include="ATS.vb" />
+    <Compile Include="AWBSticker.vb" />
+    <Compile Include="BluegraceProcess.vb" />
+    <Compile Include="CanadaPost.vb" />
+    <Compile Include="CanadaPostV1.vb" />
+    <Compile Include="Canadapost_xCarrierNewProcess.vb" />
+    <Compile Include="Canpar_Process.vb" />
+    <Compile Include="Checker.vb" />
+    <Compile Include="ChicagoFaucets_Process.vb" />
+    <Compile Include="ClsAAACooper.vb" />
+    <Compile Include="ClsDpdParcelLabel.vb" />
+    <Compile Include="clsFedExRestAPI_Process.vb" />
+    <Compile Include="ClsIVAG.vb" />
+    <Compile Include="ClsMercuryGate.vb" />
+    <Compile Include="clsOntour_Process.vb" />
+    <Compile Include="ClsPurolatorProcess.vb" />
+    <Compile Include="ClsUPSFreight.vb" />
+    <Compile Include="ClsUPSGemini.vb" />
+    <Compile Include="CNW_Process.vb" />
+    <Compile Include="Compress.vb" />
+    <Compile Include="ConWayFreight_Process.vb" />
+    <Compile Include="ConWayProcess.vb" />
+    <Compile Include="Cope_Process.vb" />
+    <Compile Include="CP_EOD.vb" />
+    <Compile Include="Credential_Intra_Process.vb" />
+    <Compile Include="CustomLabel.vb" />
+    <Compile Include="CustomLabels_Process.vb" />
+    <Compile Include="CUSTOMSPECIFICLABEL_Process.vb" />
+    <Compile Include="CUSTOM_LTL_LABELPROCESSS.vb" />
+    <Compile Include="Dachser_Label.vb" />
+    <Compile Include="Dascher_Process.vb" />
+    <Compile Include="DataSet1.designer.vb">
+      <DependentUpon>DataSet1.xsd</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="DataSet1.vb">
+      <DependentUpon>DataSet1.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="DATELABEL.vb" />
+    <Compile Include="DaviesProcess.vb" />
+    <Compile Include="DAYANDROSSProcess.vb" />
+    <Compile Include="DHLBBX.vb" />
+    <Compile Include="DHLBBX1.vb" />
+    <Compile Include="DHLBROKER_PROCESS.vb" />
+    <Compile Include="DHLFreight.vb" />
+    <Compile Include="DHLGLOBALFORWARDING_PROCESS.vb" />
+    <Compile Include="DHLINTTRASHIP_Process.vb" />
+    <Compile Include="DHLLabel.vb" />
+    <Compile Include="DHLLabelQORVO.vb" />
+    <Compile Include="DHLPakket_Process.vb" />
+    <Compile Include="DHLXMLPI.vb" />
+    <Compile Include="DHLXMLPIQORVO.vb" />
+    <Compile Include="Dicom_Process.vb" />
+    <Compile Include="Direct_FedExProcess.vb" />
+    <Compile Include="DocLabel.vb" />
+    <Compile Include="DPDUKPARCEL_Process.vb" />
+    <Compile Include="DPDUK_Process.vb" />
+    <Compile Include="DryIceSticker.vb" />
+    <Compile Include="DSV_APIDK_Process.vb" />
+    <Compile Include="DX1man_Process.vb" />
+    <Compile Include="DXFREIGHTResponseXml.vb" />
+    <Compile Include="DXFREIGHT_TWOMAN_Process.vb" />
+    <Compile Include="EasternConnection.vb" />
+    <Compile Include="ECSETT_Process.vb" />
+    <Compile Include="ECSPWL.vb" />
+    <Compile Include="ECSVOID_Process.vb" />
+    <Compile Include="ECS_RATE_ALL_Transaction.vb" />
+    <Compile Include="ECS_RATE_TRANSACTION.vb" />
+    <Compile Include="ECS_SHIP_TRANSACTION.vb" />
+    <Compile Include="EDI_204.vb" />
+    <Compile Include="Endicia_ScanProcess.vb" />
+    <Compile Include="ErrorLabelProcess.vb" />
+    <Compile Include="ESTES_RATEPROCESS.vb" />
+    <Compile Include="EUROPE_VALIDATE_PROCESS.vb" />
+    <Compile Include="Fedex2003_V25_Process.vb" />
+    <Compile Include="Fedex2003_V26_Process.vb" />
+    <Compile Include="FedEx2010Process.vb" />
+    <Compile Include="FedEx2017_Process.vb" />
+    <Compile Include="FedEx2017_V25_Process.vb" />
+    <Compile Include="FedEx2017_V26_Process.vb" />
+    <Compile Include="FedExAddressValidation.vb" />
+    <Compile Include="FedExDGCLose.vb" />
+    <Compile Include="FedExFreight.vb" />
+    <Compile Include="FedExOpen_Process.vb" />
+    <Compile Include="FedExRatesModule.vb" />
+    <Compile Include="FedExRatesModuleNew.vb" />
+    <Compile Include="FedExRatesModuleNew_V28.vb" />
+    <Compile Include="FedExRestAPINew_Process.vb" />
+    <Compile Include="FedExSmartpost.vb" />
+    <Compile Include="FedExSmartpost_V25.vb" />
+    <Compile Include="FedExSmartpost_V26.vb" />
+    <Compile Include="FedExTracking.vb" />
+    <Compile Include="FedEx_2011_Process.vb" />
+    <Compile Include="FedEx_2012_Process.vb" />
+    <Compile Include="FEDEX_UPLOAD_Process.vb" />
+    <Compile Include="FEDEX_UPLOAD_V11_Process.vb" />
+    <Compile Include="FedEx_V25_2011_Process.vb" />
+    <Compile Include="FedEx_V25_2012_Process.vb" />
+    <Compile Include="FEDEX_V25_ZPL_Process.vb" />
+    <Compile Include="FedEx_V26_2011_Process.vb" />
+    <Compile Include="FedEx_V26_2012_Process.vb" />
+    <Compile Include="FEDEX_V26_ZPL_Process.vb" />
+    <Compile Include="FEDEX_ZPL_Process.vb" />
+    <Compile Include="FirstExpressCouriers_Process.vb" />
+    <Compile Include="FsmsV2_Process.vb" />
+    <Compile Include="Galiker_Process.vb" />
+    <Compile Include="GIFtoPDF.vb" />
+    <Compile Include="GLS.vb" />
+    <Compile Include="GLSDEAPI_Process.vb" />
+    <Compile Include="GLSDE_Process.vb" />
+    <Compile Include="GLSUSA_Process.vb" />
+    <Compile Include="GOLogistics_Process.vb" />
+    <Compile Include="HandleCare.vb" />
+    <Compile Include="History.vb" />
+    <Compile Include="Holand_Process.vb" />
+    <Compile Include="ICS.vb" />
+    <Compile Include="ImagePrint_Process.vb" />
+    <Compile Include="INFO_LABEL_PROCESS.vb" />
+    <Compile Include="INTERNATIONAL_LABEL.vb" />
+    <Compile Include="IntraProcess.vb" />
+    <Compile Include="IPDOpenMaster.vb" />
+    <Compile Include="JCL_Process.vb" />
+    <Compile Include="JPW_CUSTOMLABELS.vb" />
+    <Compile Include="JPW_Freight_Process.vb" />
+    <Compile Include="jpw_process.vb" />
+    <Compile Include="KEGAWB_PROCESS.vb" />
+    <Compile Include="KUEHNE_LABEL.vb" />
+    <Compile Include="LabelPathForm.designer.vb">
+      <DependentUpon>LabelPathForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="LabelPathForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LabelSizing.vb" />
+    <Compile Include="LABEL_PDF_ATTACH.vb" />
+    <Compile Include="LamareeSticker.vb" />
+    <Compile Include="LanguageSticker.vb" />
+    <Compile Include="LinnWorksAPI_Process.vb" />
+    <Compile Include="LoomisExpress_Process.vb" />
+    <Compile Include="MainFreight_PROCESS.vb" />
+    <Compile Include="MDT.vb" />
+    <Compile Include="MIDLAND_Process.vb" />
+    <Compile Include="NACEX_PROCESS.vb" />
+    <Compile Include="NewgisticsShipment.vb" />
+    <Compile Include="NewZealandCouriers_Process.vb" />
+    <Compile Include="NOBEL_GENLABEL.vb" />
+    <Compile Include="NUTRICIONAL_LABEL.vb" />
+    <Compile Include="OLDDomain.vb" />
+    <Compile Include="OntracProcess.vb" />
+    <Compile Include="PacurateService.vb" />
+    <Compile Include="PBT_Process.vb" />
+    <Compile Include="PEP_Transport_Process.vb" />
+    <Compile Include="PILOT_PROCESS.vb" />
+    <Compile Include="PITGProcess.vb" />
+    <Compile Include="PITTOHIOFREIGHT_PROCESS.vb" />
+    <Compile Include="PrinterConfiguration.Designer.vb">
+      <DependentUpon>PrinterConfiguration.vb</DependentUpon>
+    </Compile>
+    <Compile Include="PrinterConfiguration.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PurolatorESHIP_Process.vb" />
+    <Compile Include="PurolatorLabels_reprintProcess.vb" />
+    <Compile Include="Purolator_CA_LTL.vb" />
+    <Compile Include="Purolator_CA_LTL_OLD1.vb" />
+    <Compile Include="Purolator_CA_LTL_old.vb" />
+    <Compile Include="Purolator_OLS3_Process.vb" />
+    <Compile Include="Purolator_Shipment.vb" />
+    <Compile Include="Purolator_Shipment_V2.vb" />
+    <Compile Include="PWC_LabelProcess.vb" />
+    <Compile Include="PWL_NEBLabel.vb" />
+    <Compile Include="QUIKX_Process.vb" />
+    <Compile Include="RawPrinterHelper.vb" />
+    <Compile Include="SameDay.vb" />
+    <Compile Include="SameDay_RateQuote.vb" />
+    <Compile Include="SAP_Canpar.vb" />
+    <Compile Include="SAP_ConwayRate.vb" />
+    <Compile Include="SAP_DayAndRoss.vb" />
+    <Compile Include="SAP_DBSCHENKER_BARCODELABEL.vb" />
+    <Compile Include="SAP_DBSEHENKER_Web.vb" />
+    <Compile Include="SAP_DHL.vb" />
+    <Compile Include="SAP_DHLINTTRA.vb" />
+    <Compile Include="SAP_Direct.vb" />
+    <Compile Include="SAP_Direct_FedExFreight.vb" />
+    <Compile Include="SAP_DPD.vb" />
+    <Compile Include="SAP_FedexChinaprocess.vb" />
+    <Compile Include="SAP_FTPProcess.vb" />
+    <Compile Include="SAP_GELExpress.vb" />
+    <Compile Include="SAP_GLSWEBSERVICES.vb" />
+    <Compile Include="SAP_IPARCEL_Shipment.vb" />
+    <Compile Include="SAP_IPD.vb" />
+    <Compile Include="SAP_LabelProcess.vb" />
+    <Compile Include="SAP_LOOMIS_Process.vb" />
+    <Compile Include="SAP_LTLProcess.vb" />
+    <Compile Include="SAP_ONTRACProcess.vb" />
+    <Compile Include="SAP_PACKAGE_REPRINT.vb" />
+    <Compile Include="SAP_PrintAll.vb" />
+    <Compile Include="SAP_PUROLATOR.vb" />
+    <Compile Include="SAP_PUROLATOR_FREIGHTProcess.vb" />
+    <Compile Include="SAP_RLProcess.vb" />
+    <Compile Include="SAP_SCHENKER_LABELPROCESS.vb" />
+    <Compile Include="SAP_SEKOPROCESS.vb" />
+    <Compile Include="SAP_SFTP_Transactions.vb" />
+    <Compile Include="SAP_TNT_AUS.vb" />
+    <Compile Include="SAP_TNT_Italy.vb" />
+    <Compile Include="SAP_TransGroup.vb" />
+    <Compile Include="SAP_USFHolland.vb" />
+    <Compile Include="SAP_USPS.vb" />
+    <Compile Include="SAP_USPSeVS.vb" />
+    <Compile Include="SAP_USPSStamps.vb" />
+    <Compile Include="SAP_YRCRate.vb" />
+    <Compile Include="Scaling.designer.vb">
+      <DependentUpon>Scaling.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Scaling.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SEAFOOD_Process.vb" />
+    <Compile Include="SerialScale.vb" />
+    <Compile Include="Settings.vb" />
+    <Compile Include="SfxProcess.vb" />
+    <Compile Include="SmartPostClose.vb" />
+    <Compile Include="SpeedRateShop.vb" />
+    <Compile Include="Spirepdf_Printprocess.vb" />
+    <Compile Include="StarttrackAPI_Process.vb" />
+    <Compile Include="TestInttraProcess.vb" />
+    <Compile Include="TNTCONNOTE_DirectPrint.vb" />
+    <Compile Include="TNTLabel.vb" />
+    <Compile Include="TNTLabel123.vb" />
+    <Compile Include="TNTLabelGenerator.vb" />
+    <Compile Include="TNTLabelGenerator123.vb" />
+    <Compile Include="TNTRatesModule123.vb" />
+    <Compile Include="TNTV3RATE_Process.vb" />
+    <Compile Include="TNT_EDI_UPLOAD.vb" />
+    <Compile Include="TNT_LABELProcess.vb" />
+    <Compile Include="TOLLPriority_Process.vb" />
+    <Compile Include="TOLL_Process.vb" />
+    <Compile Include="TransactionFilePath.designer.vb">
+      <DependentUpon>TransactionFilePath.vb</DependentUpon>
+    </Compile>
+    <Compile Include="TransactionFilePath.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TransGroup.vb" />
+    <Compile Include="TransportationInsight_Freight.vb" />
+    <Compile Include="Tuffnells_Process.vb" />
+    <Compile Include="TXTFilePrintProcess.vb" />
+    <Compile Include="UPSErrorcodes.vb" />
+    <Compile Include="UPSFREIGHTPICKUP.vb" />
+    <Compile Include="UPSFREIGHT_SHIPPROCESS.vb" />
+    <Compile Include="UPSHazmatOpen_Process.vb" />
+    <Compile Include="UPSOfflineWEMIReportPrint_SAP.vb" />
+    <Compile Include="UPSOfflineWEReportPrint_SAP.vb" />
+    <Compile Include="UPSOfflineWE_SAP.vb" />
+    <Compile Include="UPSOffline_SAP.vb" />
+    <Compile Include="UPSRestAPINew_Process.vb" />
+    <Compile Include="UrgentCourier_Process.vb" />
+    <Compile Include="UserImpersonation.vb" />
+    <Compile Include="FsmsProcess.vb" />
+    <Compile Include="Installer1.Designer.vb">
+      <DependentUpon>Installer1.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Installer1.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Module1.vb" />
+    <Compile Include="Module_Thread.vb" />
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="USBSCALE.vb" />
+    <Compile Include="USFHollandFreight_Process.vb" />
+    <Compile Include="USPSeVS_FreightProcess.vb" />
+    <Compile Include="USPSPBShipment.vb" />
+    <Compile Include="Victas_Process.vb" />
+    <Compile Include="WACKERLTL.vb" />
+    <Compile Include="Web References\ACTImaging\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\ACTQuickRate\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\Act_Tracking\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\ACT_TrancitTime\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\ca.dayross\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\CanadaPostShipment\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\com.endicia.www\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\com.gls-italy.weblabeling\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\com.pittohio.www\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\DGCLOSE\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\endicia\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\FedEx2010\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\FedEx2011\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\FedEx2012\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\FedEx2019_V25\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\FedEx2020RatesReference\Reference.vb" />
+    <Compile Include="Web References\FedEx2020RatesReference\Reference1.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\FedEx2020RatesReference_V28\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\FedEx2020_V26\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\FedExAddressValidationReference\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\com.smc3.demo\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\comLive.smc3.applications\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\FedExRatesReference\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\FedExTrack\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\FEDEX_UPLOAD\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\FEDEX_UPLOAD_V11\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\glsitaly\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\MexicoDHLQuote\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\MexicoDHL\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\MKDaniel1\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\MkDaniel2\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\MKDaniel3\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\OLDDM\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\pitthio\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\Purolator\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\Purolator_Documents\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\Purolator_Documents_2016\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\Purolator_Documents_V2\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\Purolator_Estimate\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\Purolator_Estimate_V2\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\Purolator_Estimate_V2_NEW\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\Purolator_Pickup\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\Purolator_Pickup_V2\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\Purolator_Services\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\Purolator_Services_V2\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\Purolator_Services_V2_NEW\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\Purolator_Tracking\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\Purolator_V2\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\Purolator_V2_NEW\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\SmartClose\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\smc3\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\UF_PICKUP\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\UPSFreight_RateServices\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\UPSFRSHIP\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\UPSGEMINILive\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\UPSGEMINITest\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\UPSWSDL\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\WebReferenceNew\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\WebReference\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\WebTNTItaly\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\WFEDEX2017\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="WebPagePrinter.vb" />
+    <Compile Include="WimbosmanProcess.vb" />
+    <Compile Include="WorldShipKeys.vb" />
+    <Compile Include="WorldWideExpress.vb" />
+    <Compile Include="WSCanadaPost.vb" />
+    <Compile Include="WSCanadaPost123.vb" />
+    <Compile Include="WUPS_MultiProcess.vb" />
+    <Compile Include="WUPS_PROCESS.vb" />
+    <Compile Include="XGLTL_Process.vb" />
+    <Compile Include="YRC.vb" />
+    <Compile Include="YRC1.vb" />
+    <Compile Include="YRCFREIGHT_PROCESS.vb" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="LabelPathForm.resx">
+      <DependentUpon>LabelPathForm.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PrinterConfiguration.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>PrinterConfiguration.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Scaling.resx">
+      <DependentUpon>Scaling.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TransactionFilePath.resx">
+      <DependentUpon>TransactionFilePath.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ECS_Production_2_TemporaryKey.pfx" />
+    <None Include="ECS_Production_3_TemporaryKey.pfx" />
+    <None Include="My Project\app.manifest" />
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="app.config">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="packages.config" />
+    <None Include="Resources\favicon.ico" />
+    <None Include="Web References\ACTImaging\ActDocumentSearch.wsdl" />
+    <None Include="Web References\ACTImaging\ActImgSearchServiceResponseVO.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\ACTImaging\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\ACTQuickRate\RateEstimate.wsdl" />
+    <None Include="Web References\ACTQuickRate\RateEstimateResponseVO.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\ACTQuickRate\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\Act_Tracking\GetTrackingResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Act_Tracking\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\Act_Tracking\WsGetTracking.wsdl" />
+    <None Include="Web References\ACT_TrancitTime\GetTranTimeResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\ACT_TrancitTime\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\ACT_TrancitTime\wsGetTranTime.wsdl" />
+    <None Include="Web References\com.pittohio.www\default.wsdl" />
+    <None Include="Web References\endicia\ELSServices.wsdl" />
+    <None Include="Web References\endicia\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\FedEx2010\CancelPendingShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedEx2010\CreatePendingShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedEx2010\ProcessShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedEx2010\ProcessTagReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedEx2010\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\FedEx2010\ShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedEx2010\ShipServiceDefinitions.wsdl" />
+    <None Include="Web References\FedEx2011\CancelPendingShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedEx2011\CreatePendingShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedEx2011\ProcessShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedEx2011\ProcessTagReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedEx2011\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\FedEx2011\ShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedEx2011\ShipServiceDefinitions.wsdl" />
+    <None Include="Web References\FedEx2019_V25\ProcessShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedEx2019_V25\ProcessTagReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedEx2019_V25\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\FedEx2019_V25\ShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedEx2019_V25\ShipServiceDefinitions.wsdl" />
+    <None Include="Web References\FedEx2020RatesReference\ECS_Production.FedEx2020RatesReference.getRatesResponse.datasource" />
+    <None Include="Web References\FedEx2020RatesReference\ECS_Production.FedEx2020RatesReference.RateReply.datasource" />
+    <None Include="Web References\FedEx2020RatesReference\RateServiceDefinitions.wsdl" />
+    <None Include="Web References\FedEx2020RatesReference_V28\RateReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedEx2020RatesReference_V28\RateServiceDefinitions.wsdl" />
+    <None Include="Web References\FedEx2020RatesReference_V28\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\FedEx2020_V26\ProcessShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedEx2020_V26\ProcessTagReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedEx2020_V26\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\FedEx2020_V26\ShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedEx2020_V26\ShipServiceDefinitions.wsdl" />
+    <None Include="Web References\FedExAddressValidationReference\AddressValidationReply1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedExAddressValidationReference\AddressValidationServiceDefinitions.wsdl" />
+    <None Include="Web References\FedExAddressValidationReference\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\com.smc3.demo\DataModule.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.smc3.demo\DensityRateShipmentResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.smc3.demo\DensityRateShipmentSimpleResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.smc3.demo\LTLPointListResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.smc3.demo\LTLRateShipmentResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.smc3.demo\LTLRateShipmentSimpleResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.smc3.demo\ProductError.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.smc3.demo\RateWareXL.wsdl" />
+    <None Include="Web References\com.smc3.demo\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\comLive.smc3.applications\DataModule.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\comLive.smc3.applications\DensityRateShipmentResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\comLive.smc3.applications\DensityRateShipmentSimpleResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\comLive.smc3.applications\LTLPointListResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\comLive.smc3.applications\LTLRateShipmentResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\comLive.smc3.applications\LTLRateShipmentSimpleResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\comLive.smc3.applications\ProductError.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\comLive.smc3.applications\RateWareXL.wsdl" />
+    <None Include="Web References\comLive.smc3.applications\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\FedExRatesReference\RateReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedExRatesReference\RateServiceDefinitions.wsdl" />
+    <None Include="Web References\FedExRatesReference\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\FedExTrack\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\FedExTrack\SignatureProofOfDeliveryFaxReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedExTrack\SignatureProofOfDeliveryLetterReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedExTrack\TrackNotificationReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedExTrack\TrackReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedExTrack\TrackServiceDefinitions.wsdl" />
+    <None Include="Web References\FEDEX_UPLOAD_V11\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\FEDEX_UPLOAD_V11\UploadDocumentServiceDefinitions.wsdl" />
+    <None Include="Web References\FEDEX_UPLOAD_V11\UploadDocumentsReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FEDEX_UPLOAD_V11\UploadImagesReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\glsitaly\IlsWebService.wsdl" />
+    <None Include="Web References\glsitaly\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\MexicoDHLQuote\anyType2anyTypeMapEntry.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\MexicoDHLQuote\CotizacionVO.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\MexicoDHLQuote\Quoting.wsdl" />
+    <None Include="Web References\MexicoDHLQuote\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\MexicoDHL\Manifest.wsdl" />
+    <None Include="Web References\MexicoDHL\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\MKDaniel1\code.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\MKDaniel1\country.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\MKDaniel1\DPLv2.wsdl" />
+    <None Include="Web References\MKDaniel1\DPLv2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\MKDaniel1\DPLv20.wsdl" />
+    <None Include="Web References\MKDaniel1\DPLv20.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\MKDaniel1\DPLv21.wsdl" />
+    <None Include="Web References\MKDaniel1\DPLv21.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\MKDaniel1\DPLv22.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\MKDaniel1\DPLv23.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\MKDaniel1\DPLv2Entry.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\MKDaniel1\DPLv2Report.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\MKDaniel1\DPLv2User.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\MKDaniel1\DynamicScreeningEntity.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\MKDaniel1\Group.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\MKDaniel1\LinceseRequiredResult.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\MKDaniel1\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\MkDaniel2\DPLv2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\MkDaniel2\DPLv20.wsdl" />
+    <None Include="Web References\MkDaniel2\DPLv20.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\MkDaniel2\DPLv21.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\MkDaniel2\DPLv22.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\MkDaniel2\DPLv23.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\MkDaniel2\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\MKDaniel3\code.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\MKDaniel3\country.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\MKDaniel3\DPLv2.wsdl" />
+    <None Include="Web References\MKDaniel3\DPLv2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\MKDaniel3\DPLv20.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\MKDaniel3\DPLv21.wsdl" />
+    <None Include="Web References\MKDaniel3\DPLv21.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\MKDaniel3\DPLv22.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\MKDaniel3\DPLv23.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\MKDaniel3\DPLv2Entry.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\MKDaniel3\DPLv2Report.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\MKDaniel3\DPLv2User.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\MKDaniel3\DynamicScreeningEntity.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\MKDaniel3\Group.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\MKDaniel3\LinceseRequiredResult.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\MKDaniel3\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\OLDDM\ODRate-v1.wsdl" />
+    <None Include="Web References\OLDDM\RateResult.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\OLDDM\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\pitthio\default.wsdl" />
+    <None Include="Web References\pitthio\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\Purolator\CreateShipmentResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\Purolator\ShippingService.wsdl" />
+    <None Include="Web References\Purolator\ValidateShipmentResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator\VoidShipmentResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Documents\GetDocumentsResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Documents\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\Purolator_Documents\ShippingDocumentsService.wsdl" />
+    <None Include="Web References\Purolator_Documents_2016\GetDocumentsResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Documents_2016\GetShipmentManifestDocumentResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Documents_2016\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\Purolator_Documents_2016\ShippingDocumentsService.wsdl" />
+    <None Include="Web References\Purolator_Estimate\EstimatingService.wsdl" />
+    <None Include="Web References\Purolator_Estimate\GetFullEstimateResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Estimate\GetQuickEstimateResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Estimate\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\Purolator_Estimate_V2_NEW\EstimatingService.wsdl" />
+    <None Include="Web References\Purolator_Estimate_V2_NEW\GetFullEstimateResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Estimate_V2_NEW\GetQuickEstimateResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Estimate_V2_NEW\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\Purolator_Services\GetServiceRulesResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Services\GetServicesOptionsResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Services\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\Purolator_Services\ServiceAvailabilityService.wsdl" />
+    <None Include="Web References\Purolator_Services\ValidateCityPostalCodeZipResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Services_V2_NEW\GetServiceRulesResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Services_V2_NEW\GetServicesOptionsResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Services_V2_NEW\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\Purolator_Services_V2_NEW\ServiceAvailabilityService.wsdl" />
+    <None Include="Web References\Purolator_Services_V2_NEW\ValidateCityPostalCodeZipResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Tracking\GetDeliveryDetailsResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Tracking\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\Purolator_Tracking\TrackingService.wsdl" />
+    <None Include="Web References\Purolator_Tracking\TrackPackagesByPinResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Tracking\TrackPackagesByReferenceResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_V2_NEW\ConsolidateResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_V2_NEW\CreateShipmentResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_V2_NEW\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\Purolator_V2_NEW\ShippingService.wsdl" />
+    <None Include="Web References\Purolator_V2_NEW\ValidateShipmentResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_V2_NEW\VoidShipmentResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\SmartClose\CloseServiceDefinitions.wsdl" />
+    <None Include="Web References\SmartClose\GroundCloseReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\SmartClose\GroundCloseReportsReprintReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\SmartClose\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\SmartClose\SmartPostCloseReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\smc3\DataModule.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\smc3\DensityRateShipmentResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\smc3\DensityRateShipmentSimpleResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\smc3\LTLPointListResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\smc3\LTLRateShipmentResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\smc3\LTLRateShipmentSimpleResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\smc3\ProductError.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\smc3\RateWareXL.wsdl" />
+    <None Include="Web References\smc3\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\UPSFreight_RateServices\common.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\UPSFreight_RateServices\Error1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\UPSFreight_RateServices\FreightRate.wsdl" />
+    <None Include="Web References\UPSFreight_RateServices\FreightRateResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\UPSFreight_RateServices\FreightRateWebServiceSchema.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\UPSFreight_RateServices\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\UPSFreight_RateServices\UPSSecurity.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\UPSGEMINILive\GeminiAPI_2007.wsdl" />
+    <None Include="Web References\UPSGEMINILive\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\WebReferenceNew\CancelPendingShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\WebReferenceNew\CreatePendingShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\WebReferenceNew\ProcessShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\WebReferenceNew\ProcessTagReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\WebReferenceNew\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\WebReferenceNew\ShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\WebReferenceNew\ShipServiceDefinitions.wsdl" />
+    <None Include="Web References\WebReference\CancelEMailLabelReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\WebReference\CloseReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\WebReference\ProcessEMailLabelReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\WebReference\ProcessShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\WebReference\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\WebReference\ShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\WebReference\ShipServiceDefinitions.wsdl" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferenceUrl Include="C:\A\ShipServiceDefinitions.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\FedEx2010\</RelPath>
+      <UpdateFromURL>C:\A\ShipServiceDefinitions.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_FedEx2010_ShipService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\A\TrackServiceDefinitions.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\FedExTrack\</RelPath>
+      <UpdateFromURL>C:\A\TrackServiceDefinitions.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_FedExTrack_TrackService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\CHROMEDOWNLOAD\UploadDocumentService_v1.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\FEDEX_UPLOAD\</RelPath>
+      <UpdateFromURL>C:\CHROMEDOWNLOAD\UploadDocumentService_v1.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_FEDEX_UPLOAD_UploadDocumentService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Documents and Settings\FedExUser\Desktop\CARRIER-PDF-DOCS\Shipping_Pkg_Gnd\Shipping GROUND FREIGHT Web Service\SCHEMA-WSDLs\FreightShip.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\UPSFRSHIP\</RelPath>
+      <UpdateFromURL>C:\Documents and Settings\FedExUser\Desktop\CARRIER-PDF-DOCS\Shipping_Pkg_Gnd\Shipping GROUND FREIGHT Web Service\SCHEMA-WSDLs\FreightShip.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_UPSFRSHIP_FreightShipService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Documents and Settings\FedExUser\Desktop\CARRIER-PDF-DOCS\Shipping_Pkg_Gnd\Shipping PACKAGE\PACKAGE Web Services\SCHEMA-WSDLs\Ship.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\UPSWSDL\</RelPath>
+      <UpdateFromURL>C:\Documents and Settings\FedExUser\Desktop\CARRIER-PDF-DOCS\Shipping_Pkg_Gnd\Shipping PACKAGE\PACKAGE Web Services\SCHEMA-WSDLs\Ship.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_UPSWSDL_ShipService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Documents and Settings\FedExUser\Desktop\PurolatorEshipWS_PickUp_wsdl %281%29\Development\PickUpService.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\Purolator_Pickup\</RelPath>
+      <UpdateFromURL>C:\Documents and Settings\FedExUser\Desktop\PurolatorEshipWS_PickUp_wsdl %281%29\Development\PickUpService.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_Purolator_Pickup_PickUpService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Documents and Settings\FedExUser\My Documents\Visual Studio 2005\Projects\FedEx2011ShipmentsIntegration\FedEx2011ShipmentsIntegration\Web References\FedEx2011\ShipServiceDefinitions.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\FedEx2011\</RelPath>
+      <UpdateFromURL>C:\Documents and Settings\FedExUser\My Documents\Visual Studio 2005\Projects\FedEx2011ShipmentsIntegration\FedEx2011ShipmentsIntegration\Web References\FedEx2011\ShipServiceDefinitions.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_FedEx2011_ShipService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Documents and Settings\p.gopikrishna\Desktop\CloseService_v2.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\SmartClose\</RelPath>
+      <UpdateFromURL>C:\Documents and Settings\p.gopikrishna\Desktop\CloseService_v2.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_SmartClose_CloseService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Documents and Settings\p.gopikrishna\Desktop\wsdl-files-mkdaneil\DPLv2.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\MKDaniel1\</RelPath>
+      <UpdateFromURL>C:\Documents and Settings\p.gopikrishna\Desktop\wsdl-files-mkdaneil\DPLv2.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_MKDaniel1_DPLv2</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Documents and Settings\p.gopikrishna\Desktop\wsdl-files-mkdaneil\DPLv20.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\MkDaniel2\</RelPath>
+      <UpdateFromURL>C:\Documents and Settings\p.gopikrishna\Desktop\wsdl-files-mkdaneil\DPLv20.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>
+      </CachedAppSettingsObjectName>
+      <CachedSettingsPropName>
+      </CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Documents and Settings\p.gopikrishna\Desktop\wsdl-files-mkdaneil\DPLv21.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\MKDaniel3\</RelPath>
+      <UpdateFromURL>C:\Documents and Settings\p.gopikrishna\Desktop\wsdl-files-mkdaneil\DPLv21.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>
+      </CachedAppSettingsObjectName>
+      <CachedSettingsPropName>
+      </CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\FedEx 2012\FedEx2012-integration\FedEx2012-integration\Web References\FedEx_2012\ShipServiceDefinitions.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\FedEx2012\</RelPath>
+      <UpdateFromURL>C:\FedEx 2012\FedEx2012-integration\FedEx2012-integration\Web References\FedEx_2012\ShipServiceDefinitions.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_FedEx2012_ShipService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\fedEx-WS-V10.0 Documents\CloseService_v2.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\DGCLOSE\</RelPath>
+      <UpdateFromURL>C:\fedEx-WS-V10.0 Documents\CloseService_v2.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_DGCLOSE_CloseService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\ODRate-v1.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\OLDDM\</RelPath>
+      <UpdateFromURL>C:\ODRate-v1.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_OLDDM_ODRate_v1_0</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\SAP\2010_V4\ShippingEngine\App_WebReferences\Purolator_documents_2016\ShippingDocumentsService.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\Purolator_Documents_2016\</RelPath>
+      <UpdateFromURL>C:\SAP\2010_V4\ShippingEngine\App_WebReferences\Purolator_documents_2016\ShippingDocumentsService.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_Purolator_Documents_2016_ShippingDocumentsService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\SAP\2010_V4\ShippingEngine\App_WebReferences\WebTNTItaly\ResiServiceImpl.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\WebTNTItaly\</RelPath>
+      <UpdateFromURL>C:\SAP\2010_V4\ShippingEngine\App_WebReferences\WebTNTItaly\ResiServiceImpl.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_WebTNTItaly_ResiServiceImplService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\SAP\2013_v6\IMC_AllUsers\IMC_DRIVE\ECS_Production\ECS_Production19-jan-18\ECS_Production\Web References\com.endicia.www\ELSServices.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\endicia\</RelPath>
+      <UpdateFromURL>C:\SAP\2013_v6\IMC_AllUsers\IMC_DRIVE\ECS_Production\ECS_Production19-jan-18\ECS_Production\Web References\com.endicia.www\ELSServices.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_endicia_ELSServicesService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\SAP\2013_v6\IMC_AllUsers\IMC_DRIVE\ECS_Production\ECS_Production19-jan-18\ECS_Production\Web References\com.gls-italy.weblabeling\IlsWebService.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\glsitaly\</RelPath>
+      <UpdateFromURL>C:\SAP\2013_v6\IMC_AllUsers\IMC_DRIVE\ECS_Production\ECS_Production19-jan-18\ECS_Production\Web References\com.gls-italy.weblabeling\IlsWebService.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_glsitaly_IlsWebService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\SAP\2013_v6\IMC_AllUsers\IMC_DRIVE\ECS_Production\ECS_Production19-jan-18\ECS_Production\Web References\com.pittohio.www\default.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\pitthio\</RelPath>
+      <UpdateFromURL>C:\SAP\2013_v6\IMC_AllUsers\IMC_DRIVE\ECS_Production\ECS_Production19-jan-18\ECS_Production\Web References\com.pittohio.www\default.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_pitthio_PaceJet</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\SAP\2013_v6\IMC_AllUsers\IMC_DRIVE\ECS_Production\ECS_Production19-jan-18\ECS_Production\Web References\com.smc3.demo\RateWareXL.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\smc3\</RelPath>
+      <UpdateFromURL>C:\SAP\2013_v6\IMC_AllUsers\IMC_DRIVE\ECS_Production\ECS_Production19-jan-18\ECS_Production\Web References\com.smc3.demo\RateWareXL.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_smc3_RateWareXL</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\SAP\UPS_Freight_WSDLs\FreightRate.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\UPSFreight_RateServices\</RelPath>
+      <UpdateFromURL>C:\SAP\UPS_Freight_WSDLs\FreightRate.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_UPSFreight_RateServices_FreightRateService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\SCHEMAS-WSDLS\FreightPickup.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\UF_PICKUP\</RelPath>
+      <UpdateFromURL>C:\SCHEMAS-WSDLS\FreightPickup.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_UF_PICKUP_FreightPickupService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Schemas\WSDL_GRv2015\ShipService_v17.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\WFEDEX2017\</RelPath>
+      <UpdateFromURL>C:\Schemas\WSDL_GRv2015\ShipService_v17.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_WFEDEX2017_ShipService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\shipping\New folder\ShipService_v26.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\FedEx2020_V26\</RelPath>
+      <UpdateFromURL>C:\shipping\New folder\ShipService_v26.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_FedEx2020_V26_ShipService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\shipping\New folder\UploadDocumentService_v11.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\FEDEX_UPLOAD_V11\</RelPath>
+      <UpdateFromURL>C:\shipping\New folder\UploadDocumentService_v11.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_FEDEX_UPLOAD_V11_UploadDocumentService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Users\n.mastan\Downloads\RateService_v28.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\FedEx2020RatesReference_V28\</RelPath>
+      <UpdateFromURL>C:\Users\n.mastan\Downloads\RateService_v28.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_FedEx2020RatesReference_V28_RateService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Users\Processweaver\Desktop\dump-2\CarrierDocs\Purolater\Production\EstimatingService.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\Purolator_Estimate\</RelPath>
+      <UpdateFromURL>C:\Users\Processweaver\Desktop\dump-2\CarrierDocs\Purolater\Production\EstimatingService.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_Purolator_Estimate_EstimatingService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Users\Processweaver\Desktop\dump-2\CarrierDocs\Purolater\Production\ServiceAvailabilityService.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\Purolator_Services\</RelPath>
+      <UpdateFromURL>C:\Users\Processweaver\Desktop\dump-2\CarrierDocs\Purolater\Production\ServiceAvailabilityService.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_Purolator_Services_ServiceAvailabilityService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Users\Processweaver\Desktop\dump-2\CarrierDocs\Purolater\Production\ShippingDocumentsService.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\Purolator_Documents\</RelPath>
+      <UpdateFromURL>C:\Users\Processweaver\Desktop\dump-2\CarrierDocs\Purolater\Production\ShippingDocumentsService.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_Purolator_Documents_ShippingDocumentsService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Users\Processweaver\Desktop\dump-2\CarrierDocs\Purolater\Production\ShippingService.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\Purolator\</RelPath>
+      <UpdateFromURL>C:\Users\Processweaver\Desktop\dump-2\CarrierDocs\Purolater\Production\ShippingService.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_Purolator_ShippingService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Users\Processweaver\Desktop\dump-2\CarrierDocs\Purolater\Production\TrackingService.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\Purolator_Tracking\</RelPath>
+      <UpdateFromURL>C:\Users\Processweaver\Desktop\dump-2\CarrierDocs\Purolater\Production\TrackingService.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_Purolator_Tracking_TrackingService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Users\venkata\Desktop\Chary\Purolator Docs\Certification And Documents\Production\ShippingDocumentsService.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\Purolator_Documents_V2\</RelPath>
+      <UpdateFromURL>C:\Users\venkata\Desktop\Chary\Purolator Docs\Certification And Documents\Production\ShippingDocumentsService.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_Purolator_Documents_V2_ShippingDocumentsService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Users\venkata\Desktop\Chary\Purolator Docs\Estimate\Production\EstimatingService.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\Purolator_Estimate_V2\</RelPath>
+      <UpdateFromURL>C:\Users\venkata\Desktop\Chary\Purolator Docs\Estimate\Production\EstimatingService.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_Purolator_Estimate_V2_EstimatingService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Users\venkata\Desktop\Chary\Purolator Docs\Pickup\Production\PickUpService.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\Purolator_Pickup_V2\</RelPath>
+      <UpdateFromURL>C:\Users\venkata\Desktop\Chary\Purolator Docs\Pickup\Production\PickUpService.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_Purolator_Pickup_V2_PickUpService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Users\venkata\Desktop\Chary\Purolator Docs\Production\ServiceAvailabilityService.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\Purolator_Services_V2\</RelPath>
+      <UpdateFromURL>C:\Users\venkata\Desktop\Chary\Purolator Docs\Production\ServiceAvailabilityService.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_Purolator_Services_V2_ServiceAvailabilityService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Users\venkata\Desktop\Chary\Purolator Docs\Shipment\Production\ShippingService.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\Purolator_V2\</RelPath>
+      <UpdateFromURL>C:\Users\venkata\Desktop\Chary\Purolator Docs\Shipment\Production\ShippingService.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_Purolator_V2_ShippingService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Users\Venkat\Desktop\Puro\Purolator_Estimate_V2_NEW\EstimatingService.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\Purolator_Estimate_V2_NEW\</RelPath>
+      <UpdateFromURL>C:\Users\Venkat\Desktop\Puro\Purolator_Estimate_V2_NEW\EstimatingService.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_Purolator_Estimate_V2_NEW_EstimatingService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Users\Venkat\Desktop\Puro\Purolator_Services_V2_NEW\ServiceAvailabilityService.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\Purolator_Services_V2_NEW\</RelPath>
+      <UpdateFromURL>C:\Users\Venkat\Desktop\Puro\Purolator_Services_V2_NEW\ServiceAvailabilityService.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_Purolator_Services_V2_NEW_ServiceAvailabilityService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Users\Venkat\Desktop\Puro\Purolator_V2_NEW\ShippingService.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\Purolator_V2_NEW\</RelPath>
+      <UpdateFromURL>C:\Users\Venkat\Desktop\Puro\Purolator_V2_NEW\ShippingService.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_Purolator_V2_NEW_ShippingService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="C:\Users\Venkat\Desktop\ShipServiceDefinitions.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\FedEx2019_V25\</RelPath>
+      <UpdateFromURL>C:\Users\Venkat\Desktop\ShipServiceDefinitions.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_FedEx2019_V25_ShipService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="E:\FedEx_WebServices\AddressValidationService_v2.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\FedExAddressValidationReference\</RelPath>
+      <UpdateFromURL>E:\FedEx_WebServices\AddressValidationService_v2.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_AddressValidationReference_AddressValidationService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="E:\FedEx_WebServices\RateService_v7.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\FedExRatesReference\</RelPath>
+      <UpdateFromURL>E:\FedEx_WebServices\RateService_v7.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_FedExRatesReference_RateService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="E:\FedEx_WebServices\ShipService_v7.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\WebReferenceNew\</RelPath>
+      <UpdateFromURL>E:\FedEx_WebServices\ShipService_v7.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_WebReferenceNew_ShipService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="E:\ShipServiceDefinitions.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\WebReference\</RelPath>
+      <UpdateFromURL>E:\ShipServiceDefinitions.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_WebReference_ShipService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://201.175.39.6/Manifest/Webservices/Manifest%3fwsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\MexicoDHL\</RelPath>
+      <UpdateFromURL>http://201.175.39.6/Manifest/Webservices/Manifest%3fwsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_MexicoDHL_Manifest</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://201.175.39.6/Quoting/Webservices/Quoting%3fwsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\MexicoDHLQuote\</RelPath>
+      <UpdateFromURL>http://201.175.39.6/Quoting/Webservices/Quoting%3fwsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_MexicoDHLQuote_Quoting</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://applications.smc3.com/AdminManager/services/RateWareXL%3fWSDL">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\comLive.smc3.applications\</RelPath>
+      <UpdateFromURL>http://applications.smc3.com/AdminManager/services/RateWareXL%3fWSDL</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_comLive_smc3_applications_RateWareXL</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://dayross.ca/public/shipmentservices.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\ca.dayross\</RelPath>
+      <UpdateFromURL>http://dayross.ca/public/shipmentservices.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_ca_dayross_ShipmentServices</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://demo.smc3.com/AdminManager/services/RateWareXL%3fWSDL">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\com.smc3.demo\</RelPath>
+      <UpdateFromURL>http://demo.smc3.com/AdminManager/services/RateWareXL%3fWSDL</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_com_smc3_demo_RateWareXL</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://gemini.ams1907.com/GeminiAPI/GeminiAPI_2007.asmx%3fwsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\UPSGEMINITest\</RelPath>
+      <UpdateFromURL>http://gemini.ams1907.com/GeminiAPI/GeminiAPI_2007.asmx%3fwsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_UPSGEMINITest_web</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://gemini.ups-scs.com/GeminiAPI/GeminiAPI_2007.asmx%3fwsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\UPSGEMINILive\</RelPath>
+      <UpdateFromURL>http://gemini.ups-scs.com/GeminiAPI/GeminiAPI_2007.asmx%3fwsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_UPSGEMINILive_GeminiAPI</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://weblabeling.gls-italy.com/IlsWebService.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\com.gls-italy.weblabeling\</RelPath>
+      <UpdateFromURL>http://weblabeling.gls-italy.com/IlsWebService.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_com_gls_italy_weblabeling_IlsWebService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://wsportal.aaacooper.com:8188/wsgetTracking.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\Act_Tracking\</RelPath>
+      <UpdateFromURL>http://wsportal.aaacooper.com:8188/wsgetTracking.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_Act_Tracking_WsGetTracking</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://wsportal.aaacooper.com:8188/wsgettrantime.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\ACT_TrancitTime\</RelPath>
+      <UpdateFromURL>http://wsportal.aaacooper.com:8188/wsgettrantime.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_ACT_TrancitTime_wsGetTranTime</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://www.aaacooper.com/ws/ActDocumentSearch.asmx%3fwsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\ACTImaging\</RelPath>
+      <UpdateFromURL>http://www.aaacooper.com/ws/ActDocumentSearch.asmx%3fwsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_ACTImaging_ActDocumentSearch</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://www.aaacooper.com/ws/RateEstimate.asmx%3fwsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\ACTQuickRate\</RelPath>
+      <UpdateFromURL>http://www.aaacooper.com/ws/RateEstimate.asmx%3fwsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_ACTQuickRate_RateEstimate</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://www.pittohio.com/ground/sse/default.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\com.pittohio.www\</RelPath>
+      <UpdateFromURL>http://www.pittohio.com/ground/sse/default.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_com_pittohio_www_PaceJet</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="https://www.canadapost.ca/cpo/mc/assets/wsdl/developers/shipment.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\CanadaPostShipment\</RelPath>
+      <UpdateFromURL>https://www.canadapost.ca/cpo/mc/assets/wsdl/developers/shipment.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_CanadaPostShipment_ShipmentService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="https://www.endicia.com/ELS/ELSServices.cfc%3fwsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\com.endicia.www\</RelPath>
+      <UpdateFromURL>https://www.endicia.com/ELS/ELSServices.cfc%3fwsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ECS_Production_com_endicia_www_ELSServicesService</CachedSettingsPropName>
+    </WebReferenceUrl>
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="AxSHDocVw">
+      <Guid>{EAB22AC0-30C1-11CF-A7EB-0000C05BAE0B}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>1</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>aximp</WrapperTool>
+      <Isolated>False</Isolated>
+    </COMReference>
+    <COMReference Include="MSHTML">
+      <Guid>{3050F1C5-98B5-11CF-BB82-00AA00BDCE0B}</Guid>
+      <VersionMajor>4</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+    </COMReference>
+    <COMReference Include="SHDocVw">
+      <Guid>{EAB22AC0-30C1-11CF-A7EB-0000C05BAE0B}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>1</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataSet1.xsc">
+      <DependentUpon>DataSet1.xsd</DependentUpon>
+    </None>
+    <None Include="DataSet1.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DataSet1.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="DataSet1.xss">
+      <DependentUpon>DataSet1.xsd</DependentUpon>
+    </None>
+    <None Include="Web References\CanadaPostShipment\createshipmentresponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\CanadaPostShipment\getgroupsresponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\CanadaPostShipment\getshipmentdetailsresponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\CanadaPostShipment\getshipmentpriceresponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\CanadaPostShipment\getshipmentresponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\CanadaPostShipment\getshipmentsresponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\CanadaPostShipment\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\CanadaPostShipment\shipment.wsdl" />
+    <None Include="Web References\CanadaPostShipment\voidshipmentresponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.pittohio.www\default.disco" />
+    <None Include="Web References\com.pittohio.www\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\FedEx2012\CancelPendingShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedEx2012\CreatePendingShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedEx2012\ProcessShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedEx2012\ProcessTagReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedEx2012\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\FedEx2012\ShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FedEx2012\ShipServiceDefinitions.wsdl" />
+    <None Include="Web References\Purolator_Pickup\GetPickUpHistoryResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Pickup\ModifyPickUpResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Pickup\PickUpService.wsdl" />
+    <None Include="Web References\Purolator_Pickup\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\Purolator_Pickup\SchedulePickUpResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Pickup\ValidatePickUpResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Pickup\VoidPickUpResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Web References\ca.dayross\ChargesAndLabels.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\ca.dayross\ImageIndexEntry.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\ca.dayross\PodImage.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\ca.dayross\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\ca.dayross\ServiceLevels.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\ca.dayross\ShipmentServiceLevel.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\ca.dayross\shipmentservices.disco" />
+    <None Include="Web References\ca.dayross\shipmentservices.wsdl" />
+    <None Include="Web References\ca.dayross\ShipmentStatus.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\ca.dayross\ShipmentStatus1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\ca.dayross\ShipmentStatusHistory.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.endicia.www\ELSServices.wsdl" />
+    <None Include="Web References\com.endicia.www\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\DGCLOSE\CloseServiceDefinitions.wsdl" />
+    <None Include="Web References\DGCLOSE\GroundCloseDocumentsReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\DGCLOSE\GroundCloseReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\DGCLOSE\GroundCloseReportsReprintReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\DGCLOSE\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\DGCLOSE\SmartPostCloseReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\UF_PICKUP\common.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\UF_PICKUP\Error1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\UF_PICKUP\FreightCancelPickupResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\UF_PICKUP\FreightPickup.wsdl" />
+    <None Include="Web References\UF_PICKUP\FreightPickupResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\UF_PICKUP\FreightPickupWebServiceSchema.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\UF_PICKUP\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\UF_PICKUP\UPSSecurity.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\UPSFRSHIP\common.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\UPSFRSHIP\Error1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\UPSFRSHIP\FreightShip.wsdl" />
+    <None Include="Web References\UPSFRSHIP\FreightShipResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\UPSFRSHIP\FreightShipWebServiceSchema.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\UPSFRSHIP\IFWS.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\UPSFRSHIP\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\UPSFRSHIP\UPSSecurity.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\UPSWSDL\common.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\UPSWSDL\Error1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\UPSWSDL\IFWS.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\UPSWSDL\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\UPSWSDL\Ship.wsdl" />
+    <None Include="Web References\UPSWSDL\ShipAcceptResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\UPSWSDL\ShipConfirmResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\UPSWSDL\ShipmentResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\UPSWSDL\ShipWebServiceSchema.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\UPSWSDL\UPSSecurity.xsd">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ECS_Production_TemporaryKey.pfx" />
+    <None Include="Web References\com.gls-italy.weblabeling\IlsWebService.disco" />
+    <None Include="Web References\com.gls-italy.weblabeling\IlsWebService.wsdl" />
+    <None Include="Web References\com.gls-italy.weblabeling\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\FEDEX_UPLOAD\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\FEDEX_UPLOAD\UploadDocumentServiceDefinitions.wsdl" />
+    <None Include="Web References\FEDEX_UPLOAD\UploadDocumentsReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\FEDEX_UPLOAD\UploadImagesReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Documents_V2\GetDocumentsResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Documents_V2\GetShipmentManifestDocumentResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Documents_V2\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\Purolator_Documents_V2\ShippingDocumentsService.wsdl" />
+    <None Include="Web References\Purolator_Estimate_V2\EstimatingService.wsdl" />
+    <None Include="Web References\Purolator_Estimate_V2\GetFullEstimateResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Estimate_V2\GetQuickEstimateResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Estimate_V2\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\Purolator_Pickup_V2\GetPickUpHistoryResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Pickup_V2\ModifyPickUpResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Pickup_V2\PickUpService.wsdl" />
+    <None Include="Web References\Purolator_Pickup_V2\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\Purolator_Pickup_V2\SchedulePickUpResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Pickup_V2\ValidatePickUpResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Pickup_V2\VoidPickUpResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Services_V2\GetServiceRulesResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Services_V2\GetServicesOptionsResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_Services_V2\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\Purolator_Services_V2\ServiceAvailabilityService.wsdl" />
+    <None Include="Web References\Purolator_Services_V2\ValidateCityPostalCodeZipResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_V2\ConsolidateResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_V2\CreateShipmentResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_V2\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\Purolator_V2\ShippingService.wsdl" />
+    <None Include="Web References\Purolator_V2\ValidateShipmentResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Purolator_V2\VoidShipmentResponseContainer.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\UPSGEMINITest\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\UPSGEMINITest\web.wsdl" />
+    <None Include="Web References\WebTNTItaly\Document.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\WebTNTItaly\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\WebTNTItaly\ResiServiceImpl.wsdl" />
+    <None Include="Web References\WFEDEX2017\ProcessShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\WFEDEX2017\ProcessTagReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\WFEDEX2017\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\WFEDEX2017\ShipmentReply.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\WFEDEX2017\ShipServiceDefinitions.wsdl" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.2.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 2.0</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Web References\FedEx2020RatesReference\configuration.svcinfo" />
+    <Content Include="Web References\FedEx2020RatesReference\configuration91.svcinfo" />
+    <Content Include="Web References\FedEx2020RatesReference\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference1.vb</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

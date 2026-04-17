@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:tns="https://www.mkdenial.com/contract" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" targetNamespace="https://www.mkdenial.com/contract" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="https://www.mkdenial.com/contract/Imports">
+      <xsd:import schemaLocation="https://www.mkdenial.com/DPLv2.svc?xsd=xsd0" namespace="https://www.mkdenial.com/contract" />
+      <xsd:import schemaLocation="https://www.mkdenial.com/DPLv2.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="https://www.mkdenial.com/DPLv2.svc?xsd=xsd2" namespace="https://www.mkdenial.com/types" />
+      <xsd:import schemaLocation="https://www.mkdenial.com/DPLv2.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Dpl" />
+      <xsd:import schemaLocation="https://www.mkdenial.com/DPLv2.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="DPLv2_GetEntry_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetEntry" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_GetEntry_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetEntryResponse" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_LastUpdate_InputMessage">
+    <wsdl:part name="parameters" element="tns:LastUpdate" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_LastUpdate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LastUpdateResponse" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_SearchDpl_InputMessage">
+    <wsdl:part name="parameters" element="tns:SearchDpl" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_SearchDpl_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SearchDplResponse" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_LicenseRequired_InputMessage">
+    <wsdl:part name="parameters" element="tns:LicenseRequired" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_LicenseRequired_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LicenseRequiredResponse" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_IsCountryEmbargoed_InputMessage">
+    <wsdl:part name="parameters" element="tns:IsCountryEmbargoed" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_IsCountryEmbargoed_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IsCountryEmbargoedResponse" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_GetUserDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserDetails" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_GetUserDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_GetCodeDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCodeDetails" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_GetCodeDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCodeDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_GetCountryDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCountryDetails" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_GetCountryDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCountryDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_GetAliases_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAliases" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_GetAliases_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAliasesResponse" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_AddDynamicScreeningListEntry_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddDynamicScreeningListEntry" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_AddDynamicScreeningListEntry_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddDynamicScreeningListEntryResponse" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_GetDynamicScreeningListEntry_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDynamicScreeningListEntry" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_GetDynamicScreeningListEntry_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDynamicScreeningListEntryResponse" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_ClearMatch_InputMessage">
+    <wsdl:part name="parameters" element="tns:ClearMatch" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_ClearMatch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ClearMatchResponse" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_GroupFactory_InputMessage">
+    <wsdl:part name="parameters" element="tns:GroupFactory" />
+  </wsdl:message>
+  <wsdl:message name="DPLv2_GroupFactory_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GroupFactoryResponse" />
+  </wsdl:message>
+  <wsdl:portType name="DPLv2">
+    <wsdl:operation name="GetEntry">
+      <wsdl:input wsaw:Action="https://www.mkdenial.com/contract/DPLv2/GetEntry" message="tns:DPLv2_GetEntry_InputMessage" />
+      <wsdl:output wsaw:Action="https://www.mkdenial.com/contract/DPLv2/GetEntryResponse" message="tns:DPLv2_GetEntry_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="LastUpdate">
+      <wsdl:input wsaw:Action="https://www.mkdenial.com/contract/DPLv2/LastUpdate" message="tns:DPLv2_LastUpdate_InputMessage" />
+      <wsdl:output wsaw:Action="https://www.mkdenial.com/contract/DPLv2/LastUpdateResponse" message="tns:DPLv2_LastUpdate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchDpl">
+      <wsdl:input wsaw:Action="https://www.mkdenial.com/contract/DPLv2/SearchDpl" message="tns:DPLv2_SearchDpl_InputMessage" />
+      <wsdl:output wsaw:Action="https://www.mkdenial.com/contract/DPLv2/SearchDplResponse" message="tns:DPLv2_SearchDpl_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="LicenseRequired">
+      <wsdl:input wsaw:Action="https://www.mkdenial.com/contract/DPLv2/LicenseRequired" message="tns:DPLv2_LicenseRequired_InputMessage" />
+      <wsdl:output wsaw:Action="https://www.mkdenial.com/contract/DPLv2/LicenseRequiredResponse" message="tns:DPLv2_LicenseRequired_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="IsCountryEmbargoed">
+      <wsdl:input wsaw:Action="https://www.mkdenial.com/contract/DPLv2/IsCountryEmbargoed" message="tns:DPLv2_IsCountryEmbargoed_InputMessage" />
+      <wsdl:output wsaw:Action="https://www.mkdenial.com/contract/DPLv2/IsCountryEmbargoedResponse" message="tns:DPLv2_IsCountryEmbargoed_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserDetails">
+      <wsdl:input wsaw:Action="https://www.mkdenial.com/contract/DPLv2/GetUserDetails" message="tns:DPLv2_GetUserDetails_InputMessage" />
+      <wsdl:output wsaw:Action="https://www.mkdenial.com/contract/DPLv2/GetUserDetailsResponse" message="tns:DPLv2_GetUserDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCodeDetails">
+      <wsdl:input wsaw:Action="https://www.mkdenial.com/contract/DPLv2/GetCodeDetails" message="tns:DPLv2_GetCodeDetails_InputMessage" />
+      <wsdl:output wsaw:Action="https://www.mkdenial.com/contract/DPLv2/GetCodeDetailsResponse" message="tns:DPLv2_GetCodeDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCountryDetails">
+      <wsdl:input wsaw:Action="https://www.mkdenial.com/contract/DPLv2/GetCountryDetails" message="tns:DPLv2_GetCountryDetails_InputMessage" />
+      <wsdl:output wsaw:Action="https://www.mkdenial.com/contract/DPLv2/GetCountryDetailsResponse" message="tns:DPLv2_GetCountryDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAliases">
+      <wsdl:input wsaw:Action="https://www.mkdenial.com/contract/DPLv2/GetAliases" message="tns:DPLv2_GetAliases_InputMessage" />
+      <wsdl:output wsaw:Action="https://www.mkdenial.com/contract/DPLv2/GetAliasesResponse" message="tns:DPLv2_GetAliases_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddDynamicScreeningListEntry">
+      <wsdl:input wsaw:Action="https://www.mkdenial.com/contract/DPLv2/AddDynamicScreeningListEntry" message="tns:DPLv2_AddDynamicScreeningListEntry_InputMessage" />
+      <wsdl:output wsaw:Action="https://www.mkdenial.com/contract/DPLv2/AddDynamicScreeningListEntryResponse" message="tns:DPLv2_AddDynamicScreeningListEntry_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDynamicScreeningListEntry">
+      <wsdl:input wsaw:Action="https://www.mkdenial.com/contract/DPLv2/GetDynamicScreeningListEntry" message="tns:DPLv2_GetDynamicScreeningListEntry_InputMessage" />
+      <wsdl:output wsaw:Action="https://www.mkdenial.com/contract/DPLv2/GetDynamicScreeningListEntryResponse" message="tns:DPLv2_GetDynamicScreeningListEntry_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ClearMatch">
+      <wsdl:input wsaw:Action="https://www.mkdenial.com/contract/DPLv2/ClearMatch" message="tns:DPLv2_ClearMatch_InputMessage" />
+      <wsdl:output wsaw:Action="https://www.mkdenial.com/contract/DPLv2/ClearMatchResponse" message="tns:DPLv2_ClearMatch_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GroupFactory">
+      <wsdl:input wsaw:Action="https://www.mkdenial.com/contract/DPLv2/GroupFactory" message="tns:DPLv2_GroupFactory_InputMessage" />
+      <wsdl:output wsaw:Action="https://www.mkdenial.com/contract/DPLv2/GroupFactoryResponse" message="tns:DPLv2_GroupFactory_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>
